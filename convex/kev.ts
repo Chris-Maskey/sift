@@ -20,12 +20,12 @@ export const store = internalMutation({
     const wanted = new Set(cves);
     const existing = await ctx.db.query("kev").collect();
     const have = new Set(existing.map((row) => row.cveId));
-    for (const row of existing) if (!wanted.has(row.cveId)) await ctx.db.delete(row._id);
+    for (const row of existing) if (!wanted.has(row.cveId)) await ctx.db.delete("kev", row._id);
     for (const cveId of wanted) if (!have.has(cveId)) await ctx.db.insert("kev", { cveId });
 
     const feed = await ctx.db.query("feeds").withIndex("by_name", (q) => q.eq("name", "kev")).unique();
     const update = { name: "kev" as const, released, refreshedAt: Date.now() };
-    if (feed) await ctx.db.replace(feed._id, update);
+    if (feed) await ctx.db.replace("feeds", feed._id, update);
     else await ctx.db.insert("feeds", update);
   },
 });

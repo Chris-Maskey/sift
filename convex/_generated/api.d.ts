@@ -10,6 +10,8 @@
 
 import type * as crons from "../crons.js";
 import type * as kev from "../kev.js";
+import type * as projects from "../projects.js";
+import type * as scan from "../scan.js";
 
 import type {
   ApiFromModules,
@@ -20,6 +22,8 @@ import type {
 declare const fullApi: ApiFromModules<{
   crons: typeof crons;
   kev: typeof kev;
+  projects: typeof projects;
+  scan: typeof scan;
 }>;
 
 /**

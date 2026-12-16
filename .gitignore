@@ -2,3 +2,12 @@ node_modules/
 dist/
 .env*
 .DS_Store
+
+# Local agent tooling (installed by convex dev)
+.agents/
+.claude/
+skills-lock.json
+
+# Research, kept local
+reports/
+research_notes/

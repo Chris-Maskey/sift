@@ -18,6 +18,7 @@ type State =
 const MANAGER_FILE = { npm: "package-lock.json", pnpm: "pnpm-lock.yaml", uv: "uv.lock" } as const;
 const LOADER_DELAY_MS = 150;
 const LOADER_MIN_MS = 400;
+const CHECKING = "Checking packages against OSV.dev";
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function sha256(text: string): Promise<string> {
@@ -53,7 +54,9 @@ export function App() {
     let shownAt: number | undefined;
     const loaderTimer = setTimeout(() => {
       shownAt = Date.now();
-      if (run.current === id) setState({ kind: "checking", showLoader: true });
+      if (run.current !== id) return;
+      setState({ kind: "checking", showLoader: true });
+      announce(CHECKING);
     }, LOADER_DELAY_MS);
 
     let kevRefreshedAt = 0;
@@ -130,8 +133,9 @@ export function App() {
 
         {state.kind === "checking" && state.showLoader && (
           <div className="loader-enter flex items-center gap-3 text-muted">
-            <DotmSquare3 size={24} dotSize={4} ariaLabel="Checking packages against OSV.dev" />
-            <span className="text-body">Checking packages against OSV.dev</span>
+            {/* The page has one live region; the loader's own status region is hidden. */}
+            <span aria-hidden="true"><DotmSquare3 size={24} dotSize={4} /></span>
+            <span className="text-body">{CHECKING}</span>
           </div>
         )}
 

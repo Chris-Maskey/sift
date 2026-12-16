@@ -19,7 +19,12 @@ export type Verdict = {
   fine: { dev: Finding[]; lowLikelihood: Finding[] };
 };
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/** How the package gets into the project: "Direct dependency" or "Comes in through axios". */
+export function viaLine(pkg: Package): string {
+  return pkg.direct ? "Direct dependency" : `Comes in through ${[...new Set(pkg.parents.map((p) => p.name))].join(", ") || "another package"}`;
+}
 
 function actionItems(manager: Manager, findings: Finding[]): ActionItem[] {
   const byPackage = new Map<string, Finding[]>();

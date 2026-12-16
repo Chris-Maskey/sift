@@ -2,7 +2,7 @@ import { Collapsible } from "@base-ui/react/collapsible";
 import { ChevronRight } from "kubai-icons-react/line";
 import type { ReactNode } from "react";
 import type { Finding } from "../core/findings.ts";
-import type { ActionItem, Verdict } from "../core/verdict.ts";
+import { type ActionItem, type Verdict, viaLine } from "../core/verdict.ts";
 import { CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
 
 export type Proof = {
@@ -90,7 +90,6 @@ function PackageLine({ item }: { item: ActionItem }) {
 }
 
 function FindingCard({ item, announce }: { item: ActionItem; announce: Announce }) {
-  const via = item.pkg.direct ? "Direct dependency" : `Comes in through ${[...new Set(item.pkg.parents.map((p) => p.name))].join(", ") || "another package"}`;
   return (
     <article className={`card-enter space-y-4 rounded-card border border-l-[3px] border-border bg-surface p-5 ${statusRule(item.bucket)}`}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -103,7 +102,7 @@ function FindingCard({ item, announce }: { item: ActionItem; announce: Announce 
             {f.reason} <span className="text-meta text-muted">{f.summary ? `${f.summary} · ` : ""}<span className="font-mono">{f.osvId}</span></span>
           </p>
         ))}
-        <p className="text-meta text-muted">{via}. {item.pkg.scope === "prod" ? "Shipped." : "Dev-only."}</p>
+        <p className="text-meta text-muted">{viaLine(item.pkg)}. {item.pkg.scope === "prod" ? "Shipped." : "Dev-only."}</p>
       </div>
       <CommandBlock fix={item.fix} announce={announce} />
     </article>

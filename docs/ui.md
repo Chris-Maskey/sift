@@ -84,7 +84,7 @@ Defined once in `src/core/`. Every email subject, including alerts, is "Quiet De
 | Case | Headline (GitHub projects) | Headline (paste) |
 |---|---|---|
 | Act now, one item | "Act now: malicious package in api-server." / "Act now: known exploited vulnerability in api-server." | "Act now: malicious package in this lockfile." |
-| Act now, several | "Act now: 2 urgent issues in 2 projects." | "Act now: 2 urgent issues in this lockfile." |
+| Act now, several | "Act now: 2 issues in 2 projects." | "Act now: 2 issues in this lockfile." |
 | Act now plus fixes | Act now headline + " 2 more things to fix." | Same |
 | Things to fix | "1 thing to fix in api-server. 11 projects are fine." / "3 things to fix in 2 projects. 10 projects are fine." | "1 thing to fix in this lockfile." / "3 things to fix in this lockfile." |
 | Only Watching | "Nothing to fix. 2 things are being watched in 1 project. 11 projects are fine." | "Nothing to fix. 2 things are being watched." |

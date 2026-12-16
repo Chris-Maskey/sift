@@ -2,6 +2,10 @@ import { cronJobs } from "convex/server";
 import { internal } from "./_generated/api";
 
 const crons = cronJobs();
-// Every 6 hours, so several failed runs still stay inside the 72-hour freshness rule.
+
 crons.interval("refresh kev", { hours: 6 }, internal.kev.refresh);
+// Daily finds new Act now items (rules 1 and 2); weekly also writes the digests. Weekly runs an hour later on Mondays.
+crons.daily("daily scan", { hourUTC: 6, minuteUTC: 0 }, internal.scan.run, { kind: "daily" });
+crons.weekly("weekly scan", { dayOfWeek: "monday", hourUTC: 7, minuteUTC: 0 }, internal.scan.run, { kind: "weekly" });
+
 export default crons;

@@ -1,5 +1,5 @@
 import { Collapsible } from "@base-ui/react/collapsible";
-import { ChevronRight } from "kubai-icons-react";
+import { ChevronRight } from "kubai-icons-react/line";
 import type { ReactNode } from "react";
 import type { Finding } from "../core/findings.ts";
 import type { ActionItem, Verdict } from "../core/verdict.ts";

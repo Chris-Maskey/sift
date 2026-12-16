@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { CircleCheck, Clock, Copy, Eye, TriangleAlert } from "kubai-icons-react";
+import { CircleCheck, Clock, Copy, Eye, TriangleAlert } from "kubai-icons-react/line";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
 import type { Fix } from "../core/commands.ts";
 import type { Bucket } from "../core/rules.ts";

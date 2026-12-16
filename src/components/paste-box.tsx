@@ -36,7 +36,7 @@ export function PasteBox({ summary, onInput, onTooLarge, onClear, textareaRef }:
   if (summary) {
     return (
       <div className="flex items-center justify-between gap-4 rounded-card border border-border bg-surface px-4 py-3">
-        <p className="min-w-0 truncate font-mono text-meta">
+        <p className="min-w-0 break-words font-mono text-meta">
           {summary.label} · {formatBytes(summary.bytes)}
           {summary.packages !== undefined && ` · ${summary.packages} packages`}
         </p>

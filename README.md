@@ -4,7 +4,7 @@ A calm weekly email that answers one question: **do I need to act on my dependen
 
 For solo and indie developers on GitHub. Quiet Deps does not compete on detection. It gives a verdict: at most three items to fix, each with an exact command, a list of what is fine and why, and an explicit all-clear with proof of what was scanned.
 
-Status: step 1 (core) built and tested. Run `pnpm test`, `pnpm typecheck`, or `pnpm check <lockfile>` for a live verdict. Research: [`reports/Quiet Deps market research.md`](reports/Quiet%20Deps%20market%20research.md). Decisions: [`docs/adr/`](docs/adr/). UI, UX and email design: [`docs/ui.md`](docs/ui.md). Where this README and the report differ, this README is correct.
+Status: steps 1 to 3 built and tested (core, paste box, Convex scans). Run `pnpm test`, `pnpm typecheck`, or `pnpm check <lockfile>` for a live verdict. Research lives in `reports/` and `research_notes/`, which are kept local and not in git. Decisions: [`docs/adr/`](docs/adr/). UI, UX and email design: [`docs/ui.md`](docs/ui.md). Where this README and the report differ, this README is correct.
 
 ## How it works
 
@@ -50,8 +50,8 @@ The rules run in order. The first match wins.
 | Source | Use | Refresh |
 |---|---|---|
 | OSV.dev API | The only vulnerability source. `POST /v1/querybatch` with purls, then `GET /v1/vulns/{id}` | Records cached by `modified` |
-| CISA KEV JSON | Known-exploited CVEs, joined on OSV `aliases` | Daily |
-| FIRST EPSS API | Exploit likelihood, only for CVEs that users have | Daily |
+| CISA KEV JSON | Known-exploited CVEs, joined on OSV `aliases` | Every 6 hours, into the `kev` table |
+| FIRST EPSS API | Exploit likelihood, only for CVEs that users have | Fetched at each scan |
 
 - OSV compares versions, so we do not write version-range logic.
 - We use `semver` (npm, pnpm) and `@renovatebot/pep440` (uv) only to pick the smallest fixed version above the current one.
@@ -96,7 +96,7 @@ Sent through the [Convex Resend component](https://www.convex.dev/components/res
 
 ## Privacy and trust
 
-- We fetch only lockfile paths. We store only package lists (purl, scope, direct) and blob SHAs. **We never store a lockfile or any other file.**
+- We fetch only lockfile paths. We store only package lists (purl, scope, direct, and the names of the packages that bring each one in) and blob SHAs. **We never store a lockfile or any other file.**
 - We never request write permissions. We open no PRs.
 - GitHub cannot limit Contents read to some files. We say this plainly on the install page and in the email footer.
 
@@ -119,11 +119,11 @@ src/         React app: landing (paste box), /connect, /app (see docs/ui.md)
 | `users` | Clerk user ID, email, `allClearEmails` (default true) |
 | `installations` | userId, GitHub installationId |
 | `projects` | installationId, repo, lockfile path, ecosystem, blob SHA, status (`ok` / `not_scanned` + reason), lastScannedAt |
-| `packages` | projectId, purl, scope, direct |
-| `vulns` | osvId, modified, aliases, withdrawn, the fields the rules and email need |
+| `packages` | projectId, purl, name, version, scope, direct, parents (name, and the npm range when the lockfile records it) |
+| `vulns` | Not built yet: the OSV record cache (Scaling, lever 3). Scans fetch records live until volume needs it |
 | `findings` | projectId, purl, osvId, bucket, reason, firstSeen, resolvedAt |
 | `kev` | cveId, dateAdded |
-| `epss` | cveId, score, date |
+| `epss` | Not built yet: scans fetch EPSS live, which is always current. Add the daily copy when volume needs it |
 | `digests` | userId, sentAt, counts per rule, Resend email ID |
 
 ## Checks
@@ -138,7 +138,7 @@ Each layer works end to end before the next starts.
 
 1. **Core:** npm, pnpm and uv parsers, the OSV client, KEV and EPSS joins, the five rules, and tests.
 2. **Paste box:** the landing page runs the core in the browser.
-3. **Convex:** schema, the daily KEV/EPSS refresh, and weekly and daily scan crons over stored projects.
+3. **Convex:** schema, the KEV refresh, and weekly and daily scan crons over stored projects.
 4. **Email:** the digest and the immediate alerts through the Resend component.
 5. **GitHub App and Clerk:** sign-in, install, and lockfile fetch.
 

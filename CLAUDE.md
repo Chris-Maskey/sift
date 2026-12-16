@@ -5,7 +5,7 @@ A weekly verdict email on dependency vulnerabilities for solo developers. Read `
 ## Rules
 
 - `src/core/` is plain TypeScript. It imports nothing from `convex/`, Convex packages or the DOM.
-- Never store lockfile contents or any repo file. Store only purl, scope, direct, and the blob SHA.
+- Never store lockfile contents or any repo file. Store only the package list (purl, scope, direct, parents) and the blob SHA. See ADR 0002.
 - Never request GitHub write permissions or the OAuth `repo` scope.
 - No LLM decides or writes a verdict.
 - The OSV ID is the canonical key. Merge duplicates on `aliases` only.

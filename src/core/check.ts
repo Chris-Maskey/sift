@@ -8,14 +8,15 @@ export type CheckResult =
   | Exclude<ParseResult, { kind: "ok" }>;
 
 /**
- * Lockfile text to findings. KEV comes from the caller, who owns its daily refresh and the
- * 72-hour freshness rule. Network errors throw: the caller shows "no verdict", never a partial one.
+ * Lockfile text to findings. `kevLookup` returns which of the given CVEs are in KEV; the caller
+ * owns the KEV refresh and the 72-hour freshness rule, and throws a SourceError when stale.
+ * Any source error throws: the caller shows "no verdict", never a partial one.
  */
-export async function checkLockfile({ text, filename, fetch, kev, cache, now = () => new Date() }: {
+export async function checkLockfile({ text, filename, fetch, kevLookup, cache, now = () => new Date() }: {
   text: string;
   filename?: string;
   fetch: typeof globalThis.fetch;
-  kev: ReadonlySet<string>;
+  kevLookup: (cves: string[]) => Promise<ReadonlySet<string>>;
   cache?: ReadonlyMap<string, Vuln>;
   now?: () => Date;
 }): Promise<CheckResult> {
@@ -27,7 +28,7 @@ export async function checkLockfile({ text, filename, fetch, kev, cache, now = (
   const osv = await queryOsv({ fetch, purls: [...new Set(packages.map((p) => p.purl))].sort() });
   const vulns = await fetchVulns({ fetch, refs: [...osv.values()].flat(), ...(cache ? { cache } : {}) });
   const cves = [...vulns.values()].flatMap((v) => [v.id, ...v.aliases]).filter((id) => id.startsWith("CVE-"));
-  const epss = cves.length > 0 ? await fetchEpss({ fetch, cves }) : new Map<string, number>();
+  const [epss, kev] = cves.length > 0 ? await Promise.all([fetchEpss({ fetch, cves }), kevLookup([...new Set(cves)])]) : [new Map<string, number>(), new Set<string>()];
 
   const findings = buildFindings({ manager, packages, osv, vulns, kev, epss });
   return { kind: "ok", manager, packages, findings, checkedAt: now().toISOString() };

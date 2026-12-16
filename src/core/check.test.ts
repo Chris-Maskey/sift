@@ -20,7 +20,7 @@ function load(name: string): { http: Recording; kev: Set<string> } {
 
 async function verdict(lockfile: string, recording: string) {
   const { http, kev } = load(recording);
-  const result = await checkLockfile({ text: read(lockfile), fetch: replayFetch(http), kev, now: () => new Date("2026-12-16T00:00:00Z") });
+  const result = await checkLockfile({ text: read(lockfile), fetch: replayFetch(http), kevLookup: async (cves) => new Set(cves.filter((c) => kev.has(c))), now: () => new Date("2026-12-16T00:00:00Z") });
   if (result.kind !== "ok") throw new Error(result.kind);
   const act = result.findings.filter((f) => f.bucket === "act-now" || f.bucket === "fix-week");
   return { result, act: act.map((f) => `${f.pkg.name}@${f.pkg.version} -> ${f.fixed} ${f.fix?.kind === "run" ? f.fix.command : ""}`).sort() };
@@ -46,12 +46,12 @@ describe("checkLockfile on recorded OSV, KEV and EPSS data", () => {
   });
 
   it("returns the parse result for an unsupported file without calling the network", async () => {
-    const result = await checkLockfile({ text: "", filename: "yarn.lock", fetch: replayFetch([]), kev: new Set() });
+    const result = await checkLockfile({ text: "", filename: "yarn.lock", fetch: replayFetch([]), kevLookup: async () => new Set() });
     expect(result.kind).toBe("unsupported");
   });
 
   it("throws when OSV fails, so the caller can show 'no verdict'", async () => {
     const failing: typeof fetch = async () => new Response("down", { status: 503 });
-    await expect(checkLockfile({ text: read("uv.lock"), fetch: failing, kev: new Set() })).rejects.toThrow("HTTP 503");
+    await expect(checkLockfile({ text: read("uv.lock"), fetch: failing, kevLookup: async () => new Set() })).rejects.toMatchObject({ source: "osv" });
   });
 });

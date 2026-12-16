@@ -28,7 +28,7 @@ const kevResponse = await fetch(KEV_URL);
 const kevJson: unknown = await kevResponse.json();
 const kev = parseKev(kevJson);
 
-const result = await checkLockfile({ text: readFileSync(file, "utf8"), filename: basename(file), fetch: recordingFetch, kev: kev.cves });
+const result = await checkLockfile({ text: readFileSync(file, "utf8"), filename: basename(file), fetch: recordingFetch, kevLookup: async (cves) => new Set(cves.filter((c) => kev.cves.has(c))) });
 if (result.kind !== "ok") {
   console.log(result.kind === "unsupported" ? result.reason : "Not a supported lockfile.");
   process.exit(result.kind === "unsupported" ? 0 : 1);

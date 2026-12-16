@@ -22,11 +22,31 @@ export type Vuln = {
 const strings = (value: unknown): string[] => (Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : []);
 const records = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value.filter(isRecord) : []);
 
+export type Source = "osv" | "kev" | "epss";
+
+/** A failed or stale external source. The UI shows "no verdict" and names the source. */
+export class SourceError extends Error {
+  readonly source: Source;
+  constructor(source: Source, message: string) {
+    super(message);
+    this.source = source;
+  }
+}
+
 async function getJson({ fetch, url, init }: { fetch: Fetch; url: string; init?: RequestInit }): Promise<unknown> {
-  const response = await fetch(url, init);
-  if (!response.ok) throw new Error(`${init?.method ?? "GET"} ${url} failed: HTTP ${response.status}`);
+  const source: Source = url.startsWith(OSV_API) ? "osv" : url.startsWith(EPSS_API) ? "epss" : "kev";
+  let response: Response;
+  try {
+    response = await fetch(url, init);
+  } catch (error) {
+    throw new SourceError(source, `${init?.method ?? "GET"} ${url} failed: ${String(error)}`);
+  }
+  if (!response.ok) throw new SourceError(source, `${init?.method ?? "GET"} ${url} failed: HTTP ${response.status}`);
   return response.json();
 }
+
+/** KEV and EPSS older than this give no verdict (README, Data sources). */
+export const MAX_DATA_AGE_MS = 72 * 60 * 60 * 1000;
 
 export function parseVuln(json: unknown): Vuln {
   if (!isRecord(json) || typeof json.id !== "string" || typeof json.modified !== "string") {

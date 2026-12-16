@@ -104,8 +104,9 @@
 
 /* Motion table in docs/ui.md. Reduced motion: no transforms, no stagger, fades of 150ms or less. */
 @layer components {
+  /* Tailwind's hover: variant is already limited to (hover: hover) devices. */
   .press {
-    transition: transform 140ms var(--ease-out);
+    transition: transform 140ms var(--ease-out), background-color 150ms ease, color 150ms ease;
   }
   .press:active {
     transform: scale(0.97);
@@ -147,6 +148,21 @@
     transform: rotate(90deg);
   }
 
+  .copy-icon > * {
+    grid-area: 1 / 1;
+    transition: opacity 120ms var(--ease-out), filter 120ms var(--ease-out);
+  }
+  .copy-icon .copy-icon-to,
+  .copy-icon[data-copied] .copy-icon-from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  .copy-icon[data-copied] .copy-icon-to {
+    opacity: 1;
+    filter: none;
+    transition-duration: 160ms;
+  }
+
   .loader-enter {
     transition: opacity 150ms var(--ease-out);
     @starting-style {
@@ -155,14 +171,6 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .hover-surface {
-    transition: background-color 150ms ease, color 150ms ease;
-  }
-  .hover-surface:hover {
-    background-color: var(--surface-2);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .press:active { transform: none; }
@@ -172,4 +180,5 @@
     @starting-style { transform: none; }
   }
   .collapsible-panel, .chevron { transition-duration: 0ms; }
+  .copy-icon > * { filter: none !important; }
 }

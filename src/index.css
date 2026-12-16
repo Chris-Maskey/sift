@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Tokens from docs/ui.md. Light and dark follow the system; there is no toggle. */
+:root {
+  --bg: oklch(0.985 0.004 85);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.965 0.005 85);
+  --border: oklch(0.91 0.006 85);
+  --border-control: oklch(0.62 0.008 85);
+  --text: oklch(0.24 0.01 85);
+  --text-muted: oklch(0.5 0.01 85);
+  --accent: oklch(0.45 0.08 175);
+  --on-accent: oklch(1 0 0);
+  --act-now: oklch(0.5 0.17 27);
+  --fix-week: oklch(0.5 0.11 65);
+  --watching: oklch(0.48 0.04 250);
+  --fine: oklch(0.48 0.07 160);
+  --soft-l: 0.965;
+  --soft-c: 0.02;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: oklch(0.17 0.005 85);
+    --surface: oklch(0.205 0.005 85);
+    --surface-2: oklch(0.235 0.005 85);
+    --border: oklch(0.29 0.006 85);
+    --border-control: oklch(0.52 0.008 85);
+    --text: oklch(0.93 0.005 85);
+    --text-muted: oklch(0.7 0.008 85);
+    --accent: oklch(0.78 0.08 175);
+    --on-accent: oklch(0.17 0.005 85);
+    --act-now: oklch(0.75 0.13 27);
+    --fix-week: oklch(0.8 0.11 65);
+    --watching: oklch(0.76 0.04 250);
+    --fine: oklch(0.78 0.07 160);
+    --soft-l: 0.25;
+    --soft-c: 0.03;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-control: var(--border-control);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-act-now: var(--act-now);
+  --color-fix-week: var(--fix-week);
+  --color-watching: var(--watching);
+  --color-fine: var(--fine);
+  --color-act-now-soft: oklch(var(--soft-l) var(--soft-c) 27);
+  --color-fix-week-soft: oklch(var(--soft-l) var(--soft-c) 65);
+  --color-watching-soft: oklch(var(--soft-l) var(--soft-c) 250);
+  --color-fine-soft: oklch(var(--soft-l) var(--soft-c) 160);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-meta: 13px;
+  --text-meta--line-height: 18px;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-lead: 17px;
+  --text-lead--line-height: 26px;
+  --text-section: 22px;
+  --text-section--line-height: 28px;
+  --text-headline: 32px;
+  --text-headline--line-height: 38px;
+  --text-hero: 44px;
+  --text-hero--line-height: 48px;
+
+  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-badge: 6px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-body text-text antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 {
+    @apply font-semibold tracking-[-0.02em];
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Motion table in docs/ui.md. Reduced motion: no transforms, no stagger, fades of 150ms or less. */
+@layer components {
+  .press {
+    transition: transform 140ms var(--ease-out);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+
+  .verdict-enter {
+    transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .verdict-enter .card-enter {
+    transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  .verdict-enter .card-enter:nth-child(2) { transition-delay: 40ms; }
+  .verdict-enter .card-enter:nth-child(n + 3) { transition-delay: 70ms; }
+
+  .collapsible-panel {
+    overflow: hidden;
+    height: var(--collapsible-panel-height);
+    transition: height 200ms var(--ease-out);
+  }
+  .collapsible-panel[data-starting-style],
+  .collapsible-panel[data-ending-style] {
+    height: 0;
+  }
+  .collapsible-panel[data-ending-style] {
+    transition-duration: 160ms;
+  }
+  .chevron {
+    transition: transform 200ms var(--ease-out);
+  }
+  [data-panel-open] .chevron {
+    transform: rotate(90deg);
+  }
+
+  .loader-enter {
+    transition: opacity 150ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .hover-surface:hover {
+    background-color: var(--surface-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active { transform: none; }
+  .verdict-enter, .verdict-enter .card-enter {
+    transition: opacity 150ms ease;
+    transition-delay: 0ms !important;
+    @starting-style { transform: none; }
+  }
+  .collapsible-panel, .chevron { transition-duration: 0ms; }
+}

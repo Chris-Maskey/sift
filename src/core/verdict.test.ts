@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import type { Finding } from "./findings.ts";
+import type { Package } from "./types.ts";
+import { summarize } from "./verdict.ts";
+
+const pkg = (name: string): Package => ({
+  ecosystem: "npm", name, version: "1.0.0", purl: `pkg:npm/${name}@1.0.0`, scope: "prod", direct: true, parents: [],
+});
+const finding = (name: string, over: Partial<Finding>): Finding => ({
+  rule: 5, bucket: "fine", reason: "", pkg: pkg(name), osvId: `GHSA-${name}`, ids: [], summary: "", ...over,
+});
+const fixWeek = (name: string, fixed: string, epss: number) => finding(name, { rule: 4, bucket: "fix-week", fixed, epss });
+const headline = (findings: Finding[]) => summarize({ manager: "npm", findings }).headline;
+
+describe("summarize", () => {
+  it("makes one card per package, with the highest fixed version", () => {
+    const { actions } = summarize({ manager: "npm", findings: [fixWeek("axios", "1.2.0", 0.2), fixWeek("axios", "1.4.0", 0.1)] });
+    expect(actions).toHaveLength(1);
+    expect(actions[0]).toMatchObject({ fixed: "1.4.0", fix: { kind: "run", command: "npm install axios@1.4.0" } });
+  });
+
+  it("orders act-now first, then by EPSS, highest first", () => {
+    const { actions } = summarize({
+      manager: "npm",
+      findings: [fixWeek("low", "2.0.0", 0.11), fixWeek("high", "2.0.0", 0.9), finding("kev", { rule: 2, bucket: "act-now", fixed: "2.0.0" })],
+    });
+    expect(actions.map((a) => a.pkg.name)).toEqual(["kev", "high", "low"]);
+  });
+
+  it("removes malware even when other findings have fixes", () => {
+    const { actions } = summarize({ manager: "npm", findings: [finding("evil", { rule: 1, bucket: "act-now" }), fixWeek("evil", "2.0.0", 0.5)] });
+    expect(actions[0]).toMatchObject({ bucket: "act-now", fix: { kind: "run", command: "npm uninstall evil" } });
+  });
+
+  it("splits fine findings into dev-only and low likelihood", () => {
+    const { fine } = summarize({ manager: "npm", findings: [finding("a", { rule: 3 }), finding("b", { rule: 5 }), finding("c", { bucket: "watching" })] });
+    expect([fine.dev.length, fine.lowLikelihood.length]).toEqual([1, 1]);
+  });
+});
+
+describe("pasteHeadline", () => {
+  it.each<[string, Finding[], string]>([
+    ["all clear", [finding("a", {})], "Nothing to fix in this lockfile."],
+    ["only watching", [finding("a", { bucket: "watching" }), finding("b", { bucket: "watching" })], "Nothing to fix. 2 things are being watched."],
+    ["one to fix", [fixWeek("a", "2.0.0", 0.2)], "1 thing to fix in this lockfile."],
+    ["two packages to fix", [fixWeek("a", "2.0.0", 0.2), fixWeek("b", "2.0.0", 0.2)], "2 things to fix in this lockfile."],
+    ["malware", [finding("a", { rule: 1, bucket: "act-now" })], "Act now: malicious package in this lockfile."],
+    ["known exploited", [finding("a", { rule: 2, bucket: "act-now", fixed: "2.0.0" })], "Act now: known exploited vulnerability in this lockfile."],
+    ["two act now", [finding("a", { rule: 1, bucket: "act-now" }), finding("b", { rule: 2, bucket: "act-now" })], "Act now: 2 issues in this lockfile."],
+    ["act now plus fixes", [finding("a", { rule: 1, bucket: "act-now" }), fixWeek("b", "2.0.0", 0.2)], "Act now: malicious package in this lockfile. 1 more thing to fix."],
+  ])("%s", (_, findings, expected) => expect(headline(findings)).toBe(expected));
+});

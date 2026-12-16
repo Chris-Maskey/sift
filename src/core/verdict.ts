@@ -1,0 +1,75 @@
+import { type Fix, removeFix, upgradeFix } from "./commands.ts";
+import { type Finding, isGreater } from "./findings.ts";
+import type { Manager, Package } from "./types.ts";
+
+/** One card in "Needs action": every act-now and fix-week finding of one package. */
+export type ActionItem = {
+  pkg: Package;
+  bucket: "act-now" | "fix-week";
+  findings: Finding[];
+  /** The highest fixed version across the findings, so one upgrade fixes them all. */
+  fixed?: string;
+  fix: Fix;
+};
+
+export type Verdict = {
+  headline: string;
+  actions: ActionItem[];
+  watching: Finding[];
+  fine: { dev: Finding[]; lowLikelihood: Finding[] };
+};
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+function actionItems(manager: Manager, findings: Finding[]): ActionItem[] {
+  const byPackage = new Map<string, Finding[]>();
+  for (const f of findings) {
+    if (f.bucket === "act-now" || f.bucket === "fix-week") byPackage.set(f.pkg.purl, [...(byPackage.get(f.pkg.purl) ?? []), f]);
+  }
+  const items = [...byPackage.values()].flatMap((group): ActionItem[] => {
+    const [first] = group;
+    if (!first) return [];
+    const { pkg } = first;
+    const fixes = group.map((f) => f.fixed);
+    const fixed = fixes.every((v) => v !== undefined)
+      ? fixes.reduce<string | undefined>((max, v) => (max === undefined || isGreater(pkg.ecosystem, v, max) ? v : max), undefined)
+      : undefined;
+    const fix: Fix = group.some((f) => f.rule === 1) ? removeFix({ manager, pkg })
+      : fixed !== undefined ? upgradeFix({ manager, pkg, fixed })
+      : { kind: "advice", text: "No fixed version yet. Consider removing or replacing it." };
+    return [{ pkg, bucket: group.some((f) => f.bucket === "act-now") ? "act-now" : "fix-week", findings: group, ...(fixed !== undefined ? { fixed } : {}), fix }];
+  });
+  const topEpss = (item: ActionItem) => Math.max(0, ...item.findings.map((f) => f.epss ?? 0));
+  // Act now first, then by exploit likelihood, highest first.
+  return items.sort((a, b) => (a.bucket === b.bucket ? topEpss(b) - topEpss(a) : a.bucket === "act-now" ? -1 : 1));
+}
+
+/** Headline templates for a pasted lockfile (docs/ui.md, Headline templates). */
+export function pasteHeadline(actions: ActionItem[], watching: number): string {
+  const actNow = actions.filter((a) => a.bucket === "act-now");
+  const toFix = actions.length - actNow.length;
+  if (actNow.length > 0) {
+    const [only] = actNow;
+    const head = actNow.length > 1 || !only
+      ? `Act now: ${plural(actNow.length, "issue")} in this lockfile.`
+      : `Act now: ${only.findings.some((f) => f.rule === 1) ? "malicious package" : "known exploited vulnerability"} in this lockfile.`;
+    return toFix > 0 ? `${head} ${toFix} more ${toFix === 1 ? "thing" : "things"} to fix.` : head;
+  }
+  if (toFix > 0) return `${plural(toFix, "thing")} to fix in this lockfile.`;
+  if (watching > 0) return `Nothing to fix. ${plural(watching, "thing")} ${watching === 1 ? "is" : "are"} being watched.`;
+  return "Nothing to fix in this lockfile.";
+}
+
+export function summarize({ manager, findings }: { manager: Manager; findings: Finding[] }): Verdict {
+  const actions = actionItems(manager, findings);
+  const watching = findings.filter((f) => f.bucket === "watching");
+  return {
+    headline: pasteHeadline(actions, watching.length),
+    actions,
+    watching,
+    fine: {
+      dev: findings.filter((f) => f.bucket === "fine" && f.rule === 3),
+      lowLikelihood: findings.filter((f) => f.bucket === "fine" && f.rule === 5),
+    },
+  };
+}

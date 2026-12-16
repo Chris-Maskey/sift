@@ -41,22 +41,21 @@ export function groupByAlias(vulns: Vuln[]): Vuln[][] {
 const sameName = (ecosystem: Ecosystem, a: string, b: string) =>
   ecosystem === "PyPI" ? normalizePypiName(a) === normalizePypiName(b) : a === b;
 
+/** a > b in the ecosystem's version scheme. False when either version is invalid (both libraries reject or throw on those). */
+export function isGreater(ecosystem: Ecosystem, a: string, b: string): boolean {
+  return ecosystem === "npm"
+    ? valid(a) !== null && valid(b) !== null && semverGt(a, b)
+    : pepValid(a) !== null && pepValid(b) !== null && pepGt(a, b);
+}
+
 /** The smallest fixed version above the current one, or undefined if no fix exists. */
 export function smallestFix({ pkg, group }: { pkg: Package; group: Vuln[] }): string | undefined {
-  // Both comparators reject or throw on invalid versions, so check validity first.
-  const isAbove = (v: string) =>
-    pkg.ecosystem === "npm"
-      ? valid(v) !== null && valid(pkg.version) !== null && semverGt(v, pkg.version)
-      : pepValid(v) !== null && pepValid(pkg.version) !== null && pepGt(v, pkg.version);
-  const candidates = group
+  return group
     .flatMap((v) => v.affected)
     .filter((a) => a.ecosystem === pkg.ecosystem && sameName(pkg.ecosystem, a.name, pkg.name))
     .flatMap((a) => a.fixed)
-    .filter(isAbove);
-  return candidates.reduce<string | undefined>((min, v) => {
-    if (min === undefined) return v;
-    return (pkg.ecosystem === "npm" ? semverGt(min, v) : pepGt(min, v)) ? v : min;
-  }, undefined);
+    .filter((v) => isGreater(pkg.ecosystem, v, pkg.version))
+    .reduce<string | undefined>((min, v) => (min === undefined || isGreater(pkg.ecosystem, min, v) ? v : min), undefined);
 }
 
 export function buildFindings({ manager, packages, osv, vulns, kev, epss }: {

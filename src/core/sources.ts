@@ -1,0 +1,134 @@
+import { isRecord } from "./graph.ts";
+
+type Fetch = typeof fetch;
+
+export const OSV_API = "https://api.osv.dev/v1";
+export const KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
+export const EPSS_API = "https://api.first.org/data/v1/epss";
+
+/** The fields of an OSV record that the rules and the email use. Unknown fields are ignored. */
+export type Vuln = {
+  id: string;
+  modified: string;
+  aliases: string[];
+  summary: string;
+  withdrawn: boolean;
+  /** GHSA `database_specific.severity`: "CRITICAL", "HIGH", "MODERATE" or "LOW". */
+  severity?: string;
+  /** Every `fixed` version, per affected package. */
+  affected: { ecosystem: string; name: string; fixed: string[] }[];
+};
+
+const strings = (value: unknown): string[] => (Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : []);
+const records = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value.filter(isRecord) : []);
+
+async function getJson({ fetch, url, init }: { fetch: Fetch; url: string; init?: RequestInit }): Promise<unknown> {
+  const response = await fetch(url, init);
+  if (!response.ok) throw new Error(`${init?.method ?? "GET"} ${url} failed: HTTP ${response.status}`);
+  return response.json();
+}
+
+export function parseVuln(json: unknown): Vuln {
+  if (!isRecord(json) || typeof json.id !== "string" || typeof json.modified !== "string") {
+    throw new Error("OSV record without id or modified");
+  }
+  const severity = isRecord(json.database_specific) ? json.database_specific.severity : undefined;
+  return {
+    id: json.id,
+    modified: json.modified,
+    aliases: strings(json.aliases),
+    summary: typeof json.summary === "string" ? json.summary : "",
+    withdrawn: typeof json.withdrawn === "string",
+    ...(typeof severity === "string" ? { severity: severity.toUpperCase() } : {}),
+    affected: records(json.affected).flatMap((a) => {
+      if (!isRecord(a.package) || typeof a.package.ecosystem !== "string" || typeof a.package.name !== "string") return [];
+      const fixed = records(a.ranges).flatMap((r) => records(r.events).flatMap((e) => (typeof e.fixed === "string" ? [e.fixed] : [])));
+      return [{ ecosystem: a.package.ecosystem, name: a.package.name, fixed }];
+    }),
+  };
+}
+
+// shortcut: OSV publishes no batch limit; 500 per request is a guess well under the commonly cited 1,000.
+const OSV_BATCH = 500;
+
+/** OSV IDs (and their `modified` times) that affect each purl. Follows per-query paging. */
+export async function queryOsv({ fetch, purls }: { fetch: Fetch; purls: string[] }): Promise<Map<string, { id: string; modified: string }[]>> {
+  const found = new Map<string, { id: string; modified: string }[]>(purls.map((p) => [p, []]));
+  let pending: { purl: string; pageToken?: string }[] = purls.map((purl) => ({ purl }));
+  while (pending.length > 0) {
+    const next: typeof pending = [];
+    for (let i = 0; i < pending.length; i += OSV_BATCH) {
+      const batch = pending.slice(i, i + OSV_BATCH);
+      const body = { queries: batch.map(({ purl, pageToken }) => ({ package: { purl }, ...(pageToken ? { page_token: pageToken } : {}) })) };
+      const json = await getJson({ fetch, url: `${OSV_API}/querybatch`, init: { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } });
+      const results = isRecord(json) ? records(json.results) : [];
+      if (results.length !== batch.length) throw new Error("OSV querybatch returned the wrong number of results");
+      results.forEach((result, j) => {
+        const query = batch[j];
+        if (!query) return;
+        for (const v of records(result.vulns)) {
+          if (typeof v.id === "string" && typeof v.modified === "string") found.get(query.purl)?.push({ id: v.id, modified: v.modified });
+        }
+        if (typeof result.next_page_token === "string") next.push({ purl: query.purl, pageToken: result.next_page_token });
+      });
+    }
+    pending = next;
+  }
+  return found;
+}
+
+/** Full OSV records. A cached record is reused while its `modified` time is unchanged. */
+export async function fetchVulns({ fetch, refs, cache = new Map() }: {
+  fetch: Fetch;
+  refs: { id: string; modified: string }[];
+  cache?: ReadonlyMap<string, Vuln>;
+}): Promise<Map<string, Vuln>> {
+  const result = new Map<string, Vuln>();
+  const missing = [...new Map(refs.map((r) => [r.id, r])).values()].filter((r) => {
+    const cached = cache.get(r.id);
+    if (cached && cached.modified === r.modified) result.set(r.id, cached);
+    return !result.has(r.id);
+  });
+  // A few requests at a time, to stay polite to a free API.
+  for (let i = 0; i < missing.length; i += 8) {
+    const vulns = await Promise.all(
+      missing.slice(i, i + 8).map(async (r) => parseVuln(await getJson({ fetch, url: `${OSV_API}/vulns/${encodeURIComponent(r.id)}` }))),
+    );
+    for (const v of vulns) result.set(v.id, v);
+  }
+  return result;
+}
+
+export type Kev = { cves: Set<string>; released: string };
+
+export function parseKev(json: unknown): Kev {
+  if (!isRecord(json) || !Array.isArray(json.vulnerabilities) || typeof json.dateReleased !== "string") {
+    throw new Error("CISA KEV feed without vulnerabilities or dateReleased");
+  }
+  return {
+    cves: new Set(records(json.vulnerabilities).flatMap((v) => (typeof v.cveID === "string" ? [v.cveID] : []))),
+    released: json.dateReleased,
+  };
+}
+
+/**
+ * EPSS probability (0 to 1) for each CVE that has a score. The `cve` parameter must stay under
+ * 2,000 characters, and the API returns at most 100 rows per page by default.
+ */
+export async function fetchEpss({ fetch, cves }: { fetch: Fetch; cves: string[] }): Promise<Map<string, number>> {
+  const scores = new Map<string, number>();
+  const batches: string[][] = [[]];
+  for (const cve of [...new Set(cves)].sort()) {
+    const current = batches.at(-1) ?? [];
+    if (current.length >= 100 || [...current, cve].join(",").length > 1900) batches.push([cve]);
+    else current.push(cve);
+  }
+  for (const batch of batches.filter((b) => b.length > 0)) {
+    const json = await getJson({ fetch, url: `${EPSS_API}?cve=${batch.join(",")}` });
+    for (const row of isRecord(json) ? records(json.data) : []) {
+      const score = Number(row.epss);
+      if (typeof row.cve === "string" && Number.isFinite(score)) scores.set(row.cve, score);
+    }
+  }
+  return scores;
+}

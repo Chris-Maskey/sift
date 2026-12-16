@@ -13,7 +13,7 @@ Status: step 1 (core) built and tested. Run `pnpm test`, `pnpm typecheck`, or `p
 3. A weekly cron finds the lockfiles in each repo, parses them, matches the packages against OSV.dev, joins CISA KEV and EPSS, applies five rules, and sends one email.
 4. A daily cron re-checks the stored package lists and sends an alert immediately for rules 1 and 2 only (malicious package, known exploited).
 
-A paste box on the landing page parses a lockfile in the browser and shows a one-time verdict. No account. The lockfile never leaves the browser. The browser calls OSV.dev directly (OSV allows cross-origin calls, checked 2026-12-16). For KEV and EPSS, the browser calls a public Convex query with CVE IDs only. Package names never reach our server.
+A paste box on the landing page parses a lockfile in the browser and shows a one-time verdict. No account. The lockfile never leaves the browser. The browser calls OSV.dev directly (OSV allows cross-origin calls, checked 2026-12-16). The browser also calls the FIRST EPSS API directly (it allows cross-origin calls). CISA KEV does not, so for KEV the browser calls a public Convex query (`kev.lookup`) with CVE IDs only. Package names never reach our server.
 
 ## Supported lockfiles (v1)
 

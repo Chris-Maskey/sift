@@ -6,7 +6,7 @@ import { type Input, PasteBox, type Summary } from "./components/paste-box.tsx";
 import { Button } from "./components/primitives.tsx";
 import { type Proof, VerdictView } from "./components/verdict-view.tsx";
 import { checkLockfile } from "./core/check.ts";
-import { MAX_DATA_AGE_MS, SourceError } from "./core/sources.ts";
+import { kevLookupFrom, SourceError } from "./core/sources.ts";
 import { type Verdict, summarize } from "./core/verdict.ts";
 
 type State =
@@ -60,18 +60,10 @@ export function App() {
     }, LOADER_DELAY_MS);
 
     let kevRefreshedAt = 0;
-    const kevLookup = async (cves: string[]) => {
-      const known = new Set<string>();
-      for (let i = 0; i < cves.length; i += 2000) {
-        const result = await convex.query(api.kev.lookup, { cves: cves.slice(i, i + 2000) }).catch((error: unknown) => {
-          throw new SourceError("kev", String(error));
-        });
-        if (!result || Date.now() - result.refreshedAt > MAX_DATA_AGE_MS) throw new SourceError("kev", "KEV data is missing or older than 72 hours");
-        kevRefreshedAt = result.refreshedAt;
-        for (const cve of result.known) known.add(cve);
-      }
-      return known;
-    };
+    const kevLookup = kevLookupFrom({
+      lookup: (cves) => convex.query(api.kev.lookup, { cves }),
+      onRefreshedAt: (refreshedAt) => { kevRefreshedAt = refreshedAt; },
+    });
 
     try {
       const [result, hash] = await Promise.all([

@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { KEV_URL, parseKev } from "../src/core/sources.ts";
+import { KEV_LOOKUP_MAX, KEV_URL, parseKev } from "../src/core/sources.ts";
 import { internal } from "./_generated/api";
 import { internalAction, internalMutation, query } from "./_generated/server";
 
@@ -31,7 +31,6 @@ export const store = internalMutation({
 });
 
 const CVE = /^CVE-\d{4}-\d{4,}$/;
-const MAX_CVES = 2000;
 
 /**
  * Public: which of these CVE IDs are in KEV, and when the data was refreshed.
@@ -40,7 +39,7 @@ const MAX_CVES = 2000;
 export const lookup = query({
   args: { cves: v.array(v.string()) },
   handler: async (ctx, { cves }) => {
-    if (cves.length > MAX_CVES) throw new Error(`At most ${MAX_CVES} CVE IDs per lookup`);
+    if (cves.length > KEV_LOOKUP_MAX) throw new Error(`At most ${KEV_LOOKUP_MAX} CVE IDs per lookup`);
     if (!cves.every((cve) => CVE.test(cve))) throw new Error("Invalid CVE ID");
     const feed = await ctx.db.query("feeds").withIndex("by_name", (q) => q.eq("name", "kev")).unique();
     if (!feed) return null;

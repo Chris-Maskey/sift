@@ -152,3 +152,31 @@ export async function fetchEpss({ fetch, cves }: { fetch: Fetch; cves: string[] 
   }
   return scores;
 }
+
+/** Most CVE IDs one KEV lookup accepts. */
+export const KEV_LOOKUP_MAX = 2000;
+
+export type KevSnapshot = { known: string[]; refreshedAt: number } | null;
+
+/**
+ * A `kevLookup` for checkPackages over a stored KEV copy (Convex `kev.lookup`): batches the
+ * CVEs and applies the 72-hour rule. `onRefreshedAt` reports the data time for the proof footer.
+ */
+export function kevLookupFrom({ lookup, now = Date.now, onRefreshedAt }: {
+  lookup: (cves: string[]) => Promise<KevSnapshot>;
+  now?: () => number;
+  onRefreshedAt?: (refreshedAt: number) => void;
+}): (cves: string[]) => Promise<Set<string>> {
+  return async (cves) => {
+    const known = new Set<string>();
+    for (let i = 0; i < cves.length; i += KEV_LOOKUP_MAX) {
+      const snapshot = await lookup(cves.slice(i, i + KEV_LOOKUP_MAX)).catch((error: unknown) => {
+        throw new SourceError("kev", String(error));
+      });
+      if (!snapshot || now() - snapshot.refreshedAt > MAX_DATA_AGE_MS) throw new SourceError("kev", "KEV data is missing or older than 72 hours");
+      onRefreshedAt?.(snapshot.refreshedAt);
+      for (const cve of snapshot.known) known.add(cve);
+    }
+    return known;
+  };
+}

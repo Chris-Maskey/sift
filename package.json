@@ -1,0 +1,22 @@
+{
+  "name": "quiet-deps",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "check": "node scripts/check.ts"
+  },
+  "dependencies": {
+    "@renovatebot/pep440": "^6.0.1",
+    "semver": "^7.8.6",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/semver": "^7.8.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

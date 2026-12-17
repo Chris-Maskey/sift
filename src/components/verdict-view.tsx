@@ -3,6 +3,7 @@ import { ChevronRight } from "kubai-icons-react/line";
 import { type ReactNode, useState } from "react";
 import { type NotScanned, type ProjectVerdict, projectsHeadline } from "../core/email.ts";
 import type { Finding } from "../core/findings.ts";
+import { EPSS_THRESHOLD } from "../core/rules.ts";
 import { type ActionItem, advisoryId, epssMetric, formatDate, groupRows, maxEpss, type PackageRow, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
 import { CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
 
@@ -84,17 +85,25 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
       )}
 
       {watching.length > 0 && (
-        <Section title="Watching">
+        <Section title="Watching" bucket="watching" why="No fix is out yet, or the risk isn't scored yet. We check every week and tell you when that changes.">
           <div className="px-4">
-            <PackageList rows={watching} metric={(fs) => [...new Set(fs.map((f) => f.reason.replace(/\.$/, "")))].join(" · ")} />
+            <PackageList rows={watching} metric={(fs) => [...new Set(fs.map((f) => f.reason.replace(/\.$/, "")))].join(" · ")} muteMetric />
           </div>
         </Section>
       )}
 
       {(fine.dev.length > 0 || fine.lowLikelihood.length > 0) && (
-        <Section title="Fine, and why">
-          {fine.dev.length > 0 && <FineGroup title="Dev-only. Not shipped." rows={fine.dev} />}
-          {fine.lowLikelihood.length > 0 && <FineGroup title="Low exploit likelihood." rows={fine.lowLikelihood} metric={epssMetric} byEpss />}
+        <Section title="Fine, and why" bucket="fine" why="These packages have advisories, but none needs your time this week.">
+          {fine.dev.length > 0 && <FineGroup title="Dev-only. Not shipped." why="Used only to build and test, so they never reach your users." rows={fine.dev} />}
+          {fine.lowLikelihood.length > 0 && (
+            <FineGroup
+              title="Low exploit likelihood."
+              why={`Shipped, but each has under a ${EPSS_THRESHOLD * 100}% chance of being exploited in the next 30 days (EPSS), and none is on the known-exploited list.`}
+              rows={fine.lowLikelihood}
+              metric={epssMetric}
+              byEpss
+            />
+          )}
         </Section>
       )}
 
@@ -133,11 +142,16 @@ function FindingCard({ item, announce }: { item: Item; announce: Announce }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+const LEFT_RULE = { watching: "border-l-watching", fine: "border-l-fine" } as const;
+
+function Section({ title, why, bucket, children }: { title: string; why: string; bucket: "watching" | "fine"; children: ReactNode }) {
   return (
-    <section className="space-y-3">
-      <h3 className="text-meta font-medium tracking-normal text-muted uppercase">{title}</h3>
-      <div className="divide-y divide-border rounded-card border border-border bg-surface">{children}</div>
+    <section className="space-y-4">
+      <div className="space-y-1">
+        <h3 className="text-section">{title}</h3>
+        <p className="text-body text-muted">{why}</p>
+      </div>
+      <div className={`divide-y divide-border rounded-card border border-l-[3px] border-border bg-surface ${LEFT_RULE[bucket]}`}>{children}</div>
     </section>
   );
 }
@@ -162,7 +176,7 @@ const ADVISORIES_SHOWN = 3;
 /** Rows shown per project before "Show N more". A list one row longer than this shows whole. */
 const ROWS_SHOWN = 5;
 
-function PackageList({ rows, metric, byEpss = false }: { rows: Row[]; metric?: (findings: Finding[]) => string; byEpss?: boolean }) {
+function PackageList({ rows, metric, byEpss = false, muteMetric = false }: { rows: Row[]; metric?: (findings: Finding[]) => string; byEpss?: boolean; muteMetric?: boolean }) {
   return (
     <div className="space-y-6 py-2">
       {groupRows(rows).map(({ project, packages }) => (
@@ -171,13 +185,14 @@ function PackageList({ rows, metric, byEpss = false }: { rows: Row[]; metric?: (
           project={project}
           packages={byEpss ? [...packages].sort((a, b) => maxEpss(b.findings) - maxEpss(a.findings)) : packages}
           {...(metric ? { metric } : {})}
+          muteMetric={muteMetric}
         />
       ))}
     </div>
   );
 }
 
-function ProjectPackages({ project, packages, metric }: { project: string | undefined; packages: PackageRow[]; metric?: (findings: Finding[]) => string }) {
+function ProjectPackages({ project, packages, metric, muteMetric }: { project: string | undefined; packages: PackageRow[]; metric?: (findings: Finding[]) => string; muteMetric: boolean }) {
   const [open, setOpen] = useState(false);
   const capped = packages.length > ROWS_SHOWN + 1;
   const shown = capped && !open ? packages.slice(0, ROWS_SHOWN) : packages;
@@ -200,7 +215,7 @@ function ProjectPackages({ project, packages, metric }: { project: string | unde
                   {pkg.name}
                   <span className="ml-2 text-muted">{pkg.version}</span>
                 </span>
-                {metric && <span className="flex-none text-meta tabular-nums">{metric(findings)}</span>}
+                {metric && <span className={`flex-none text-meta tabular-nums ${muteMetric ? "text-muted" : ""}`}>{metric(findings)}</span>}
               </div>
               <p className="flex flex-wrap gap-x-3 font-mono text-meta text-muted">
                 {first.map((id) => <span key={id} className="whitespace-nowrap">{id}</span>)}
@@ -225,10 +240,11 @@ function ProjectPackages({ project, packages, metric }: { project: string | unde
   );
 }
 
-function FineGroup({ title, rows, metric, byEpss }: { title: string; rows: Row[]; metric?: (findings: Finding[]) => string; byEpss?: boolean }) {
+function FineGroup({ title, why, rows, metric, byEpss }: { title: string; why: string; rows: Row[]; metric?: (findings: Finding[]) => string; byEpss?: boolean }) {
   const packages = new Set(rows.map(({ project, finding }) => `${project ?? ""} ${finding.pkg.name}@${finding.pkg.version}`)).size;
   return (
     <Group title={title} count={plural(packages, "package")}>
+      <p className="pt-1 pb-2 text-meta text-muted">{why}</p>
       <PackageList rows={rows} {...(metric ? { metric } : {})} {...(byEpss ? { byEpss } : {})} />
     </Group>
   );

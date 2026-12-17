@@ -18,7 +18,7 @@ Sources: Emil Kowalski's design-engineering and animation rules (the `emil-desig
 
 The app has three screens and one callback route. There is no dashboard, no project list and no charts.
 
-**Top bar**, on every screen: the "Sift" wordmark on the left. On the right, signed out: a small secondary "Sign in with GitHub" button. Signed in: the GitHub avatar and `@login`, which open the account menu: the name, "Manage repos on GitHub" (the App's `/apps/<slug>/installations/new` page) and "Sign out". The primary "Sign in with GitHub" button at the end of the landing page shows only when signed out.
+**Top bar**, on every screen: the "Sift" wordmark on the left. On the right, signed out: a small secondary "Sign in with GitHub" button. Signed in: the GitHub avatar and `@login`, which open the account menu: the name with the email address under it (muted, one line, cut off with "…" if too long), "Manage repos on GitHub" (the App's `/apps/<slug>/installations/new` page) and "Sign out". The primary "Sign in with GitHub" button at the end of the landing page shows only when signed out.
 
 | Route | Screen | Content |
 |---|---|---|

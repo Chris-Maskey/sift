@@ -82,6 +82,7 @@ function AccountMenu() {
   const { user } = useUser();
   const { signOut } = useClerk();
   if (!user) return null;
+  const email = user.primaryEmailAddress?.emailAddress;
   const login = user.externalAccounts.find((account) => account.provider === "github")?.username ?? user.username;
 
   return (
@@ -92,10 +93,11 @@ function AccountMenu() {
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner side="bottom" align="end" sideOffset={6}>
-          <Menu.Popup className="menu-popup w-64 rounded-card border border-border bg-surface p-1 shadow-popup">
+          <Menu.Popup className="menu-popup w-max min-w-56 max-w-[min(20rem,calc(100vw-2rem))] rounded-card border border-border bg-surface p-1 shadow-popup">
             <Menu.Group>
               <Menu.GroupLabel className="block px-3 py-2">
                 <span className="block font-medium text-body">{user.fullName ?? login}</span>
+                {email && <span className="block truncate text-meta text-muted" title={email}>{email}</span>}
               </Menu.GroupLabel>
               <Menu.Separator className="my-1 h-px bg-border" />
               <Menu.LinkItem href={INSTALL_URL} className={MENU_ITEM}>

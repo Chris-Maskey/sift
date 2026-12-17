@@ -1,10 +1,10 @@
 import { Collapsible } from "@base-ui/react/collapsible";
 import { ChevronRight } from "kubai-icons-react/line";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { type NotScanned, type ProjectVerdict, projectsHeadline } from "../core/email.ts";
 import type { Finding } from "../core/findings.ts";
-import { type ActionItem, advisoryId, epssMetric, formatDate, groupRows, maxEpss, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
-import { CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
+import { type ActionItem, advisoryId, epssMetric, formatDate, groupRows, maxEpss, type PackageRow, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
+import { Button, CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
 
 export type Proof = {
   filename: string;
@@ -159,41 +159,63 @@ function Group({ title, count, children }: { title: string; count?: string; chil
 
 const ADVISORIES_SHOWN = 3;
 
+/** Rows shown per project before "Show N more". A list one row longer than this shows whole. */
+const ROWS_SHOWN = 5;
+
 function PackageList({ rows, metric, byEpss = false }: { rows: Row[]; metric?: (findings: Finding[]) => string; byEpss?: boolean }) {
   return (
     <div className="space-y-6 py-2">
       {groupRows(rows).map(({ project, packages }) => (
-        <section key={project ?? ""}>
-          {project && (
-            <h4 className="flex items-baseline justify-between gap-4 pb-1">
-              <span className="font-mono text-body font-medium">{project}</span>
-              <span className="text-meta text-muted tabular-nums">{plural(packages.length, "package")}</span>
-            </h4>
-          )}
-          <ul className="divide-y divide-border">
-            {(byEpss ? [...packages].sort((a, b) => maxEpss(b.findings) - maxEpss(a.findings)) : packages).map(({ key, pkg, findings }) => {
-              const ids = [...new Set(findings.map(advisoryId))];
-              const shown = ids.slice(0, ADVISORIES_SHOWN);
-              return (
-                <li key={key} className="space-y-1 py-3">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="min-w-0 truncate font-mono text-body">
-                      {pkg.name}
-                      <span className="ml-2 text-muted">{pkg.version}</span>
-                    </span>
-                    {metric && <span className="flex-none text-meta tabular-nums">{metric(findings)}</span>}
-                  </div>
-                  <p className="flex flex-wrap gap-x-3 font-mono text-meta text-muted">
-                    {shown.map((id) => <span key={id} className="whitespace-nowrap">{id}</span>)}
-                    {ids.length > shown.length && <span className="whitespace-nowrap">+{ids.length - shown.length} more</span>}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        <ProjectPackages
+          key={project ?? ""}
+          project={project}
+          packages={byEpss ? [...packages].sort((a, b) => maxEpss(b.findings) - maxEpss(a.findings)) : packages}
+          {...(metric ? { metric } : {})}
+        />
       ))}
     </div>
+  );
+}
+
+function ProjectPackages({ project, packages, metric }: { project: string | undefined; packages: PackageRow[]; metric?: (findings: Finding[]) => string }) {
+  const [open, setOpen] = useState(false);
+  const capped = packages.length > ROWS_SHOWN + 1;
+  const shown = capped && !open ? packages.slice(0, ROWS_SHOWN) : packages;
+  return (
+    <section>
+      {project && (
+        <h4 className="flex items-baseline justify-between gap-4 pb-1">
+          <span className="font-mono text-body font-medium">{project}</span>
+          <span className="text-meta text-muted tabular-nums">{plural(packages.length, "package")}</span>
+        </h4>
+      )}
+      <ul className="divide-y divide-border">
+        {shown.map(({ key, pkg, findings }) => {
+          const ids = [...new Set(findings.map(advisoryId))];
+          const first = ids.slice(0, ADVISORIES_SHOWN);
+          return (
+            <li key={key} className="space-y-1 py-3">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="min-w-0 truncate font-mono text-body">
+                  {pkg.name}
+                  <span className="ml-2 text-muted">{pkg.version}</span>
+                </span>
+                {metric && <span className="flex-none text-meta tabular-nums">{metric(findings)}</span>}
+              </div>
+              <p className="flex flex-wrap gap-x-3 font-mono text-meta text-muted">
+                {first.map((id) => <span key={id} className="whitespace-nowrap">{id}</span>)}
+                {ids.length > first.length && <span className="whitespace-nowrap">+{ids.length - first.length} more</span>}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+      {capped && (
+        <Button size="sm" aria-expanded={open} onClick={() => setOpen(!open)} className="mt-2">
+          {open ? "Show fewer" : `Show ${packages.length - ROWS_SHOWN} more`}
+        </Button>
+      )}
+    </section>
   );
 }
 

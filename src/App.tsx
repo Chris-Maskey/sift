@@ -1,6 +1,7 @@
 import { useConvex } from "convex/react";
 import { useRef, useState } from "react";
 import { api } from "../convex/_generated/api";
+import { SignInWithGitHub } from "./components/auth.tsx";
 import { DotmSquare3 } from "./components/dotmatrix/dotm-square-3.tsx";
 import { type Input, PasteBox, type Summary } from "./components/paste-box.tsx";
 import { Button } from "./components/primitives.tsx";
@@ -156,6 +157,8 @@ export function App() {
           Read access to the repos you pick, and we fetch only lockfiles. We store package names and versions, never your files. We never ask for write access.
         </p>
       </section>
+
+      <SignInWithGitHub />
     </main>
   );
 }

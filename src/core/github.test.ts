@@ -70,6 +70,13 @@ describe("GitHub installation calls", () => {
     expect(await userInstallationIds({ fetch, token: "t" })).toEqual([7, 9]);
   });
 
+  it("retries a server error once", async () => {
+    const tree = { sha: "t", truncated: false, tree: [{ path: "uv.lock", type: "blob", sha: "u1", size: 9 }] };
+    const answers = [new Response("{}", { status: 500 }), Response.json(tree)];
+    const fetch = async () => answers.shift() ?? new Response("{}", { status: 500 });
+    expect(await listLockfiles({ fetch, token: "t", repo: "octo/big", ref: "main" })).toEqual({ lockfiles: [{ path: "uv.lock", sha: "u1" }], truncated: false });
+  });
+
   it("treats an empty repo (409) as having no lockfiles", async () => {
     const fetch = replayFetch([{ method: "GET", url: `${api}/repos/octo/empty/git/trees/main?recursive=1`, status: 409, json: { message: "Git Repository is empty." } }]);
     expect(await listLockfiles({ fetch, token: "t", repo: "octo/empty", ref: "main" })).toEqual({ lockfiles: [], truncated: false });

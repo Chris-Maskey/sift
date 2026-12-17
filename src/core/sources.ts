@@ -41,6 +41,8 @@ export async function getJson({ fetch, url, init }: { fetch: Fetch; url: string;
   let response: Response;
   try {
     response = await fetch(url, init);
+    // One retry for a server error: GitHub sometimes answers 500 on a large tree, then works.
+    if (response.status >= 500) response = await fetch(url, init);
   } catch (error) {
     throw new SourceError(source, `${init?.method ?? "GET"} ${url} failed: ${String(error)}`);
   }

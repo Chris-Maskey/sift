@@ -79,6 +79,7 @@
   --radius-card: 10px;
   --radius-control: 8px;
   --radius-badge: 6px;
+  --shadow-popup: 0 8px 24px oklch(0 0 0 / 0.1), 0 1px 2px oklch(0 0 0 / 0.06);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -141,6 +142,19 @@
   .collapsible-panel[data-ending-style] {
     transition-duration: 160ms;
   }
+  /* Account menu: scales from its trigger. Opens 160ms, closes faster. */
+  .menu-popup {
+    transform-origin: var(--transform-origin);
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .menu-popup[data-starting-style],
+  .menu-popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  .menu-popup[data-ending-style] {
+    transition-duration: 120ms;
+  }
   .chevron {
     transition: transform 200ms var(--ease-out);
   }
@@ -180,5 +194,7 @@
     @starting-style { transform: none; }
   }
   .collapsible-panel, .chevron { transition-duration: 0ms; }
+  .menu-popup { transition-property: opacity; }
+  .menu-popup[data-starting-style], .menu-popup[data-ending-style] { transform: none; }
   .copy-icon > * { filter: none !important; }
 }

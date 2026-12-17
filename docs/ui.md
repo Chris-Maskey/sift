@@ -18,12 +18,14 @@ Sources: Emil Kowalski's design-engineering and animation rules (the `emil-desig
 
 The app has three screens and one callback route. There is no dashboard, no project list and no charts.
 
+**Top bar**, on every screen: the "Quiet Deps" wordmark on the left. On the right, signed out: a small secondary "Sign in with GitHub" button. Signed in: the GitHub avatar and `@login`, which open the account menu: the name, "Digest goes to <email>", "Manage repos on GitHub" (the App's `/apps/<slug>/installations/new` page) and "Sign out". The primary "Sign in with GitHub" button at the end of the landing page shows only when signed out.
+
 | Route | Screen | Content |
 |---|---|---|
 | `/` | Landing | The headline, a sample verdict subject line, the paste box, three "how it works" steps, the privacy statement, and "Sign in with GitHub". After a paste, the `Verdict` appears here in place |
-| `/sso-callback` | — | Clerk's OAuth callback. The landing button starts GitHub sign-in directly (Clerk `authenticateWithRedirect`, strategy `oauth_github`), so there is no second sign-in screen |
+| `/sso-callback` | — | Clerk's OAuth callback (`HandleSSOCallback`). Both sign-in buttons start GitHub sign-in directly (Clerk `signIn.sso`, strategy `oauth_github`), so there is no second sign-in screen. If Clerk Protect challenges a new account, Clerk shows its bot check here, then sign-in finishes |
 | `/connect` | Connect | One step: install the GitHub App (copy below). The App's Setup URL is `/connect`, so GitHub returns here with `installation_id` and `setup_action`. Convex checks that the installation belongs to the signed-in user (GitHub `GET /user/installations` with the user's GitHub token from Clerk), stores it, and starts the first scan. The page then shows the first scan in progress |
-| `/app` | Home | The latest `Verdict`; the `Switch` "Email me when all is clear"; "Manage repos on GitHub"; "Sign out" |
+| `/app` | Home | The latest `Verdict` and the `Switch` "Email me when all is clear". "Manage repos on GitHub" and "Sign out" are in the top bar's account menu |
 
 **The email setting.** On by default. Off means no email for "All clear" or "Only Watching". These are always sent: Act now, Fix this week, No verdict, and any week in which a project changed to not scanned. A change in coverage is never silent.
 
@@ -39,7 +41,7 @@ The app has three screens and one callback route. There is no dashboard, no proj
 | `setup_action=update` (repos changed on GitHub) | Store the change, rescan, go to `/app` |
 | Install ownership check fails | `/connect` shows "This installation belongs to another GitHub account." and the install button |
 | `setup_action=request` (an org owner must approve) | `/connect` shows "Waiting for an owner of the organization to approve the install. We'll email you when it's done." |
-| Sign-in cancelled or failed at `/sso-callback` | Go to `/` with "Sign-in was cancelled." under the sign-in button |
+| Sign-in cancelled or failed at `/sso-callback` | Go to `/?sign_in=failed` with "Sign-in didn't finish. Try again." under the sign-in button |
 
 **One `Verdict` component** renders the paste result and the Home verdict. The email uses the same content model from `src/core/`, so the app and the email always say the same thing.
 
@@ -175,7 +177,7 @@ Soft backgrounds: the same hue at `L 0.965, C 0.02` (light) and `L 0.25, C 0.03`
 
 - 4px base unit. Content column `max-width: 680px`, centered, with 24px side padding (16px below 480px). Section gap 48px, card padding 20px.
 - Radius: 10px for cards, 8px for controls, 6px for badges and command blocks.
-- Depth comes from 1px borders, not shadows. Nothing in v1 floats, so there is no shadow token.
+- Depth comes from 1px borders, not shadows. The account menu is the only thing that floats, so it has the only shadow token, `--shadow-popup`.
 - Focus: a 2px `--accent` ring with a 2px offset, on `:focus-visible` only. It never animates.
 - Hit targets: at least 36px for controls (WCAG 2.2 target size).
 
@@ -192,6 +194,8 @@ Soft backgrounds: the same hue at `L 0.965, C 0.02` (light) and `L 0.25, C 0.03`
 | `ProofFooter` | `<dl>` in the mono font | Verdict, email |
 | `PasteBox` | native `<textarea>` + native file `<input>`; accepts a dropped file | Landing |
 | `Switch` | Base UI Switch | Email setting on Home |
+| `TopBar` | `<nav>`: wordmark, sign-in `Button` or `AccountMenu` | Every screen |
+| `AccountMenu` | Base UI Menu; trigger is a ghost `Button` with the avatar | Top bar, signed in |
 | `Loader` | one Dot Matrix loader | Paste check, first scan |
 | Icons | Kubai icons, line style, static | Status, copy |
 | GitHub mark | GitHub's official logo, inline SVG | "Sign in with GitHub", "Install on GitHub" |
@@ -206,7 +210,7 @@ Soft backgrounds: the same hue at `L 0.965, C 0.02` (light) and `L 0.25, C 0.03`
 
 | Need | Library | Why |
 |---|---|---|
-| Accessible primitives (collapsible, switch) | [Base UI](https://base-ui.com) | Curated pick. Handles focus and aria |
+| Accessible primitives (collapsible, switch, menu) | [Base UI](https://base-ui.com) | Curated pick. Handles focus and aria |
 | Variants and classes | [cva](https://cva.style) + [clsx](https://github.com/lukeed/clsx) | Curated pick. cva for `Button` and `StatusBadge`, clsx for the rest |
 | Loader | [Dot Matrix](https://dotmatrix.zzzzshawn.cloud/) (one loader, copied into `src/components/`) | Your pick. The dot grid fits the calm, technical tone. License (checked 2026-12-16): custom proprietary; use in commercial products is allowed, but republishing or selling its components as standalone components is not. We use it inside the app only and never export it as a reusable component |
 | Icons | [Kubai icons](https://icons.kubai.design/) (`kubai-icons-react` 0.27, MIT, React ≥ 18, checked on npm 2026-12-16) | Your pick. Every icon gets `trigger="none"`, so none animates. Icons used, all confirmed as exports: `TriangleAlert`, `Clock`, `Eye`, `CircleCheck`, `Copy`, `ChevronRight` |
@@ -244,6 +248,7 @@ Tokens (from the `animate` skill, not invented):
 | Verdict on Home | Weekly | Preventing a jarring change | The `@starting-style` entrance is scoped to `.verdict[data-enter]`. Home renders `<Verdict key={scanId} data-enter={scanId !== firstScanId \|\| undefined}>`, where `firstScanId` is the ID in the first query result. A new scan changes the key, the panel remounts, and `@starting-style` fires. First load and revisits render without `data-enter`, so they do not animate |
 | Collapsible open and close | Occasional | Spatial consistency | `.panel { overflow: hidden; height: var(--collapsible-panel-height); transition: height 200ms var(--ease-out) }`, `.panel[data-starting-style], .panel[data-ending-style] { height: 0 }`, `.panel[data-ending-style] { transition-duration: 160ms }`. Height is allowed for collapsibles only |
 | Copy → check | Occasional | State indication | `Copy` → `CircleCheck` crossfade with `opacity` and `filter: blur(2px)`: in 160ms, back out 120ms after 1.5s, `--ease-out`. This is the only icon motion in the app |
+| Account menu open and close | Occasional | Spatial consistency | `opacity` and `scale(0.97) → 1` from `var(--transform-origin)` (the trigger), 160ms `--ease-out`; close 120ms |
 | Switch | Rare | State indication | Thumb `transform: translateX()` and track `background-color`, both 160ms `--ease-in-out` (the thumb moves on screen; the track color moves with it) |
 | Collapsible chevron | Occasional | State indication | Kubai `ChevronRight` (`trigger="none"`), rotated by our CSS: `transform: rotate(0 → 90deg)` 200ms `--ease-out`, close 160ms |
 | Loader | During a check | State indication | The Dot Matrix loop, using only `opacity` and `transform`, so it stays smooth while the parser runs |
@@ -256,7 +261,7 @@ Rules:
 - Exits are faster than entries.
 - Icons are static (`trigger="none"`). The only icon motion is ours: the copy → check crossfade and the chevron rotation, both above.
 - We have no keyboard shortcuts. Controls behave the same from the keyboard and the pointer. Focus rings are instant.
-- **Reduced motion:** transform transitions become `0ms`, and elements still reach their final state (the Switch thumb still moves to "on"). The press scale is removed. No stagger. Collapsible height changes at once. Opacity fades stay, at 150ms or less. The loader becomes a static dot grid with its step text.
+- **Reduced motion:** transform transitions become `0ms`, and elements still reach their final state (the Switch thumb still moves to "on"). The press scale is removed. No stagger. Collapsible height changes at once. The account menu only fades. Opacity fades stay, at 150ms or less. The loader becomes a static dot grid with its step text.
 
 ## Email
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Finding } from "./findings.ts";
 import type { Package } from "./types.ts";
-import { summarize } from "./verdict.ts";
+import { advisoryId, epssMetric, groupRows, summarize } from "./verdict.ts";
 
 const pkg = (name: string): Package => ({
   ecosystem: "npm", name, version: "1.0.0", purl: `pkg:npm/${name}@1.0.0`, scope: "prod", direct: true, parents: [],
@@ -50,3 +50,30 @@ describe("pasteHeadline", () => {
     ["act now plus fixes", [finding("a", { rule: 1, bucket: "act-now" }), fixWeek("b", "2.0.0", 0.2)], "Act now: malicious package in this lockfile. 1 more thing to fix."],
   ])("%s", (_, findings, expected) => expect(headline(findings)).toBe(expected));
 });
+
+describe("Watching and Fine rows", () => {
+  it("groups by project, then package, keeping first-seen order", () => {
+    const rows = [
+      { project: "api", finding: finding("pyasn1", { epss: 0.005 }) },
+      { project: "web", finding: finding("ws", {}) },
+      { project: "api", finding: finding("pyasn1", { osvId: "GHSA-two", epss: 0.009 }) },
+    ];
+    const blocks = groupRows(rows);
+    expect(blocks.map((b) => [b.project, b.packages.map((p) => `${p.key} ${p.findings.length}`)])).toEqual([
+      ["api", ["pyasn1@1.0.0 2"]],
+      ["web", ["ws@1.0.0 1"]],
+    ]);
+  });
+
+  it("shows the highest EPSS, or the severity when there is no score", () => {
+    expect(epssMetric([finding("a", { epss: 0.005 }), finding("a", { epss: 0.031 })])).toBe("EPSS 3.1%");
+    expect(epssMetric([finding("a", { severity: "HIGH" })])).toBe("No EPSS score yet · high");
+    expect(epssMetric([finding("a", {})])).toBe("No EPSS score yet");
+  });
+
+  it("names an advisory by its CVE when it has one", () => {
+    expect(advisoryId(finding("a", { ids: ["GHSA-x", "CVE-2026-1"] }))).toBe("CVE-2026-1");
+    expect(advisoryId(finding("a", { ids: ["GHSA-x"] }))).toBe("GHSA-a");
+  });
+});
+

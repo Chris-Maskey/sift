@@ -82,3 +82,36 @@ export function summarize({ manager, findings }: { manager: Manager; findings: F
     },
   };
 }
+
+/** A finding with the project it was found in (none for a pasted lockfile). */
+export type Row = { project?: string; finding: Finding };
+export type PackageRow = { key: string; pkg: Finding["pkg"]; findings: Finding[] };
+export type ProjectBlock = { project: string | undefined; packages: PackageRow[] };
+
+/** Rows grouped by project, then by package@version, in first-seen order. */
+export function groupRows(rows: Row[]): ProjectBlock[] {
+  const blocks = new Map<string, ProjectBlock>();
+  for (const { project, finding } of rows) {
+    const block = blocks.get(project ?? "") ?? { project, packages: [] };
+    blocks.set(project ?? "", block);
+    const key = `${finding.pkg.name}@${finding.pkg.version}`;
+    const row = block.packages.find((r) => r.key === key);
+    if (row) row.findings.push(finding);
+    else block.packages.push({ key, pkg: finding.pkg, findings: [finding] });
+  }
+  return [...blocks.values()];
+}
+
+export const maxEpss = (findings: Finding[]) => Math.max(...findings.map((f) => f.epss ?? -1));
+const percent = (value: number) => `${(value * 100).toFixed(value < 0.1 ? 1 : 0)}%`;
+
+/** The highest EPSS of a package's advisories; with no score, the severity (docs/ui.md, Verdict layout). */
+export function epssMetric(findings: Finding[]): string {
+  const top = maxEpss(findings);
+  if (top >= 0) return `EPSS ${percent(top)}`;
+  const severity = findings.find((f) => f.severity)?.severity?.toLowerCase();
+  return severity ? `No EPSS score yet · ${severity}` : "No EPSS score yet";
+}
+
+/** CVE IDs first, as people search for them; otherwise the OSV ID. */
+export const advisoryId = (f: Finding) => f.ids.find((id) => id.startsWith("CVE-")) ?? f.osvId;

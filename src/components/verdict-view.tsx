@@ -3,7 +3,7 @@ import { ChevronRight } from "kubai-icons-react/line";
 import type { ReactNode } from "react";
 import { type NotScanned, type ProjectVerdict, projectsHeadline } from "../core/email.ts";
 import type { Finding } from "../core/findings.ts";
-import { type ActionItem, formatDate, plural, type Verdict, viaLine } from "../core/verdict.ts";
+import { type ActionItem, advisoryId, epssMetric, formatDate, groupRows, maxEpss, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
 import { CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
 
 export type Proof = {
@@ -16,7 +16,6 @@ export type Proof = {
 
 type Announce = (message: string) => void;
 type Item = ActionItem & { project?: string };
-type Row = { project?: string; finding: Finding };
 
 /** What the verdict shows: one pasted lockfile, or every project of a user (with project names). */
 export type View = { headline: string; actions: Item[]; watching: Row[]; fine: { dev: Row[]; lowLikelihood: Row[] } };
@@ -45,7 +44,6 @@ export function projectsView(projects: ProjectVerdict[], notScanned: NotScanned[
 }
 
 const itemKey = (item: Item) => `${item.project ?? ""} ${item.pkg.purl}`;
-const rowKey = ({ project, finding }: Row) => `${project ?? ""} ${finding.pkg.purl} ${finding.osvId}`;
 
 const MAX_CARDS = 3;
 
@@ -68,6 +66,7 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
           {cards.map((item) => <FindingCard key={itemKey(item)} item={item} announce={announce} />)}
           {more.length > 0 && (
             <Group title={`and ${more.length} more`}>
+              <div className="divide-y divide-border">
               {more.map((item) => (
                 <div key={itemKey(item)} className="space-y-2 py-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -78,6 +77,7 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
                   <CommandBlock fix={item.fix} announce={announce} />
                 </div>
               ))}
+              </div>
             </Group>
           )}
         </div>
@@ -85,21 +85,16 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
 
       {watching.length > 0 && (
         <Section title="Watching">
-          {watching.map((row) => (
-            <RowLine key={rowKey(row)}>
-              <StatusBadge bucket="watching" />
-              <span className="font-mono text-meta">{row.finding.pkg.name}@{row.finding.pkg.version}</span>
-              {row.project && <span className="text-meta text-muted">{row.project}</span>}
-              <span className="text-meta text-muted">{row.finding.reason}</span>
-            </RowLine>
-          ))}
+          <div className="px-4">
+            <PackageList rows={watching} metric={(fs) => [...new Set(fs.map((f) => f.reason.replace(/\.$/, "")))].join(" · ")} />
+          </div>
         </Section>
       )}
 
       {(fine.dev.length > 0 || fine.lowLikelihood.length > 0) && (
         <Section title="Fine, and why">
           {fine.dev.length > 0 && <FineGroup title="Dev-only. Not shipped." rows={fine.dev} />}
-          {fine.lowLikelihood.length > 0 && <FineGroup title="Low exploit likelihood." rows={fine.lowLikelihood} showReason />}
+          {fine.lowLikelihood.length > 0 && <FineGroup title="Low exploit likelihood." rows={fine.lowLikelihood} metric={epssMetric} byEpss />}
         </Section>
       )}
 
@@ -147,33 +142,57 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const RowLine = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">{children}</div>;
-
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, count, children }: { title: string; count?: string; children: ReactNode }) {
   return (
     <Collapsible.Root>
       <Collapsible.Trigger className="flex h-11 w-full items-center gap-2 rounded-control px-4 text-left text-body hover:bg-surface-2 active:bg-border">
         <ChevronRight size={16} trigger="none" aria-hidden="true" className="chevron text-muted" />
         {title}
+        {count && <span className="text-muted">{count}</span>}
       </Collapsible.Trigger>
       <Collapsible.Panel className="collapsible-panel">
-        <div className="divide-y divide-border px-4">{children}</div>
+        <div className="px-4">{children}</div>
       </Collapsible.Panel>
     </Collapsible.Root>
   );
 }
 
-function FineGroup({ title, rows, showReason = false }: { title: string; rows: Row[]; showReason?: boolean }) {
+const ADVISORIES_SHOWN = 3;
+
+function PackageList({ rows, metric, byEpss = false }: { rows: Row[]; metric?: (findings: Finding[]) => string; byEpss?: boolean }) {
   return (
-    <Group title={`${title} ${plural(rows.length, "finding")}`}>
-      {rows.map((row) => (
-        <div key={rowKey(row)} className="flex flex-wrap items-baseline gap-x-3 py-2.5">
-          <span className="font-mono text-meta">{row.finding.pkg.name}@{row.finding.pkg.version}</span>
-          {row.project && <span className="text-meta text-muted">{row.project}</span>}
-          <span className="font-mono text-meta text-muted">{row.finding.osvId}</span>
-          {showReason && <span className="text-meta text-muted">{row.finding.reason}</span>}
+    <div className="divide-y divide-border">
+      {groupRows(rows).map(({ project, packages }) => (
+        <div key={project ?? ""} className="py-3">
+          {project && <h4 className="pb-1 font-mono text-meta font-medium">{project}</h4>}
+          <ul>
+            {(byEpss ? [...packages].sort((a, b) => maxEpss(b.findings) - maxEpss(a.findings)) : packages).map(({ key, pkg, findings }) => {
+              const ids = [...new Set(findings.map(advisoryId))];
+              return (
+                <li key={key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-1.5">
+                  <span className="font-mono text-meta">
+                    {pkg.name} <span className="text-muted">{pkg.version}</span>
+                  </span>
+                  <span className="text-right font-mono text-meta text-muted">{metric?.(findings)}</span>
+                  <span className="col-span-2 font-mono text-meta break-words text-muted">
+                    {ids.slice(0, ADVISORIES_SHOWN).join(" · ")}
+                    {ids.length > ADVISORIES_SHOWN && ` · +${ids.length - ADVISORIES_SHOWN} more`}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       ))}
+    </div>
+  );
+}
+
+function FineGroup({ title, rows, metric, byEpss }: { title: string; rows: Row[]; metric?: (findings: Finding[]) => string; byEpss?: boolean }) {
+  const packages = new Set(rows.map(({ project, finding }) => `${project ?? ""} ${finding.pkg.name}@${finding.pkg.version}`)).size;
+  return (
+    <Group title={title} count={plural(packages, "package")}>
+      <PackageList rows={rows} {...(metric ? { metric } : {})} {...(byEpss ? { byEpss } : {})} />
     </Group>
   );
 }

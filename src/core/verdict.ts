@@ -115,3 +115,12 @@ export function epssMetric(findings: Finding[]): string {
 
 /** CVE IDs first, as people search for them; otherwise the OSV ID. */
 export const advisoryId = (f: Finding) => f.ids.find((id) => id.startsWith("CVE-")) ?? f.osvId;
+
+/**
+ * The page shows a headline's first sentence large and the rest under it; the email subject keeps the whole.
+ * Splits at the first ". " (GitHub repo names have no spaces, so a name can't end a sentence early).
+ */
+export function splitHeadline(headline: string): [lead: string, rest: string] {
+  const at = headline.indexOf(". ");
+  return at === -1 ? [headline, ""] : [headline.slice(0, at + 1), headline.slice(at + 2)];
+}

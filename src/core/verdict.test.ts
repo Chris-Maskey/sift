@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Finding } from "./findings.ts";
 import type { Package } from "./types.ts";
-import { advisoryId, epssMetric, groupRows, summarize } from "./verdict.ts";
+import { advisoryId, epssMetric, groupRows, splitHeadline, summarize } from "./verdict.ts";
 
 const pkg = (name: string): Package => ({
   ecosystem: "npm", name, version: "1.0.0", purl: `pkg:npm/${name}@1.0.0`, scope: "prod", direct: true, parents: [],
@@ -74,6 +74,17 @@ describe("Watching and Fine rows", () => {
   it("names an advisory by its CVE when it has one", () => {
     expect(advisoryId(finding("a", { ids: ["GHSA-x", "CVE-2026-1"] }))).toBe("CVE-2026-1");
     expect(advisoryId(finding("a", { ids: ["GHSA-x"] }))).toBe("GHSA-a");
+  });
+});
+
+describe("splitHeadline", () => {
+  it("puts the first sentence on its own and keeps the rest", () => {
+    expect(splitHeadline("Act now: 3 issues in 3 projects. 4 more things to fix. 1 project not scanned.")).toEqual([
+      "Act now: 3 issues in 3 projects.",
+      "4 more things to fix. 1 project not scanned.",
+    ]);
+    expect(splitHeadline("Act now: malicious package in RAG (uv.lock). 2 more things to fix.")[0]).toBe("Act now: malicious package in RAG (uv.lock).");
+    expect(splitHeadline("All 12 projects are fine this week.")).toEqual(["All 12 projects are fine this week.", ""]);
   });
 });
 

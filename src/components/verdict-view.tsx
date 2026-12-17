@@ -4,7 +4,7 @@ import { type ReactNode, useState } from "react";
 import { type NotScanned, type ProjectVerdict, projectsHeadline } from "../core/email.ts";
 import type { Finding } from "../core/findings.ts";
 import { EPSS_THRESHOLD } from "../core/rules.ts";
-import { type ActionItem, advisoryId, epssMetric, formatDate, groupRows, maxEpss, type PackageRow, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
+import { type ActionItem, advisoryId, epssMetric, splitHeadline, formatDate, groupRows, maxEpss, type PackageRow, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
 import { CommandBlock, StatusBadge } from "./primitives.tsx";
 
 export type Proof = {
@@ -50,6 +50,7 @@ const MAX_CARDS = 3;
 
 export function VerdictView({ view, footer, announce }: { view: View; footer: ReactNode; announce: Announce }) {
   const { actions, watching, fine } = view;
+  const [lead, rest] = splitHeadline(view.headline);
   // Every act-now item is a full card; fix-week items fill the cards up to 3 in total.
   const actNow = actions.filter((a) => a.bucket === "act-now");
   const fixWeek = actions.filter((a) => a.bucket === "fix-week");
@@ -58,9 +59,12 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
 
   return (
     <section className="verdict-enter space-y-10" aria-labelledby="verdict-headline">
-      <h2 id="verdict-headline" className="text-headline max-[480px]:text-[26px] max-[480px]:leading-8">
-        {view.headline}
-      </h2>
+      <div className="space-y-2">
+        <h2 id="verdict-headline" className="text-headline max-[480px]:text-[26px] max-[480px]:leading-8">
+          {lead}
+        </h2>
+        {rest && <p className="text-lead text-muted">{rest}</p>}
+      </div>
 
       {cards.length > 0 && (
         <div className="space-y-3">

@@ -72,7 +72,7 @@ The app has three screens and one callback route. There is no dashboard, no proj
 
 ### Verdict layout (top to bottom)
 
-1. **Headline.** One sentence from the templates below. Large and calm. No icon competes with it.
+1. **Headline.** From the templates below. Large and calm. No icon competes with it. The page shows the first sentence at headline size and any later sentences under it at lead size, muted ("Act now: 3 issues in 3 projects." over "4 more things to fix."). The email subject keeps the whole template.
 2. **Needs action:** Act now items first, then Fix this week items by EPSS, highest first. **Every Act now item is a full `FindingCard`, never collapsed.** Fix this week items fill the cards up to 3 in total. The rest go into "and 2 more", a collapsible of compact rows: `StatusBadge`, package, `current → fixed`, project and path, and the `CommandBlock`.
 Watching and Fine, and why each open with a heading at section size in sentence case and one muted sentence on what the section means. Their panel is a plain surface like the cards: no outline, no colored edge, content inset 20px.
 

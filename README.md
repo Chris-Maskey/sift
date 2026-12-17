@@ -265,3 +265,7 @@ Each layer works end to end before the next starts.
 
 1. **The EPSS API terms of use** are not confirmed. Check before launch. If the API terms are a problem, use FIRST's daily CSV of all scores instead.
 2. **The Resend sending domain.** Use a subdomain such as `mail.<domain>`. Until it is set, email uses Resend's test sender.
+
+## License
+
+[MIT](LICENSE).

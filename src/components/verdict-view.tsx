@@ -151,7 +151,7 @@ function Group({ title, count, children }: { title: string; count?: string; chil
         {count && <span className="text-muted">{count}</span>}
       </Collapsible.Trigger>
       <Collapsible.Panel className="collapsible-panel">
-        <div className="px-4">{children}</div>
+        <div className="pr-4 pb-3 pl-4 sm:pl-10">{children}</div>
       </Collapsible.Panel>
     </Collapsible.Root>
   );
@@ -161,28 +161,37 @@ const ADVISORIES_SHOWN = 3;
 
 function PackageList({ rows, metric, byEpss = false }: { rows: Row[]; metric?: (findings: Finding[]) => string; byEpss?: boolean }) {
   return (
-    <div className="divide-y divide-border">
+    <div className="space-y-6 py-2">
       {groupRows(rows).map(({ project, packages }) => (
-        <div key={project ?? ""} className="py-3">
-          {project && <h4 className="pb-1 font-mono text-meta font-medium">{project}</h4>}
-          <ul>
+        <section key={project ?? ""}>
+          {project && (
+            <h4 className="flex items-baseline justify-between gap-4 pb-1">
+              <span className="font-mono text-body font-medium">{project}</span>
+              <span className="text-meta text-muted tabular-nums">{plural(packages.length, "package")}</span>
+            </h4>
+          )}
+          <ul className="divide-y divide-border">
             {(byEpss ? [...packages].sort((a, b) => maxEpss(b.findings) - maxEpss(a.findings)) : packages).map(({ key, pkg, findings }) => {
               const ids = [...new Set(findings.map(advisoryId))];
+              const shown = ids.slice(0, ADVISORIES_SHOWN);
               return (
-                <li key={key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-1.5">
-                  <span className="font-mono text-meta">
-                    {pkg.name} <span className="text-muted">{pkg.version}</span>
-                  </span>
-                  <span className="text-right font-mono text-meta text-muted">{metric?.(findings)}</span>
-                  <span className="col-span-2 font-mono text-meta break-words text-muted">
-                    {ids.slice(0, ADVISORIES_SHOWN).join(" · ")}
-                    {ids.length > ADVISORIES_SHOWN && ` · +${ids.length - ADVISORIES_SHOWN} more`}
-                  </span>
+                <li key={key} className="space-y-1 py-3">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="min-w-0 truncate font-mono text-body">
+                      {pkg.name}
+                      <span className="ml-2 text-muted">{pkg.version}</span>
+                    </span>
+                    {metric && <span className="flex-none text-meta tabular-nums">{metric(findings)}</span>}
+                  </div>
+                  <p className="flex flex-wrap gap-x-3 font-mono text-meta text-muted">
+                    {shown.map((id) => <span key={id} className="whitespace-nowrap">{id}</span>)}
+                    {ids.length > shown.length && <span className="whitespace-nowrap">+{ids.length - shown.length} more</span>}
+                  </p>
                 </li>
               );
             })}
           </ul>
-        </div>
+        </section>
       ))}
     </div>
   );

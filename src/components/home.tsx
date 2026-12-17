@@ -26,7 +26,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** The loader and its step text (docs/ui.md, States). The page's live region announces the step. */
 export function LoaderLine({ text }: { text: string }) {
   return (
-    <div className="loader-enter flex items-center gap-3 text-muted">
+    <div className="loader-enter flex min-h-[40dvh] items-center justify-center gap-3 text-muted">
       <span aria-hidden="true"><DotmSquare3 size={24} dotSize={4} /></span>
       <span className="text-body">{text}</span>
     </div>

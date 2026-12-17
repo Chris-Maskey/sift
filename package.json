@@ -8,7 +8,8 @@
     "test": "vitest run",
     "typecheck": "tsc",
     "check": "node scripts/check.ts",
-    "emails": "node scripts/emails.ts"
+    "emails": "node scripts/emails.ts",
+    "ui-eval": "node scripts/ui-eval.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

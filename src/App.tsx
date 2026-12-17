@@ -139,7 +139,7 @@ export function App() {
           </div>
         )}
 
-        {state.kind === "done" && <VerdictView key={state.proof.sha256} view={pasteView(state.verdict)} footer={<PasteProof proof={state.proof} />} announce={announce} />}
+        {state.kind === "done" && <VerdictView key={state.proof.sha256} enter view={pasteView(state.verdict)} footer={<PasteProof proof={state.proof} />} announce={announce} />}
       </section>
 
       <section className="space-y-4">

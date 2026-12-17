@@ -2,7 +2,7 @@ import { Collapsible } from "@base-ui/react/collapsible";
 import { ChevronRight } from "kubai-icons-react/line";
 import type { ReactNode } from "react";
 import type { Finding } from "../core/findings.ts";
-import { type ActionItem, type Verdict, viaLine } from "../core/verdict.ts";
+import { type ActionItem, formatDate, plural, type Verdict, viaLine } from "../core/verdict.ts";
 import { CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
 
 export type Proof = {
@@ -16,12 +16,6 @@ export type Proof = {
 type Announce = (message: string) => void;
 
 const MAX_CARDS = 3;
-
-/** "Mon 14 Dec, 09:00 UTC". Dates are absolute, never "3 days ago". */
-export const formatDate = (value: string | number) =>
-  `${new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }).format(new Date(value))} UTC`;
-
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export function VerdictView({ verdict, proof, announce }: { verdict: Verdict; proof: Proof; announce: Announce }) {
   const { actions, watching, fine } = verdict;

@@ -21,6 +21,10 @@ export type Verdict = {
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+/** "Wed 16 Dec, 17:56 UTC", for proof footers in the app and in email. */
+export const formatDate = (value: string | number) =>
+  `${new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }).format(new Date(value))} UTC`;
+
 /** How the package gets into the project: "Direct dependency" or "Comes in through axios". */
 export function viaLine(pkg: Package): string {
   return pkg.direct ? "Direct dependency" : `Comes in through ${[...new Set(pkg.parents.map((p) => p.name))].join(", ") || "another package"}`;

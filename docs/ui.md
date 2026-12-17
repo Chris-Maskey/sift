@@ -211,9 +211,10 @@ Soft backgrounds: the same hue at `L 0.965, C 0.02` (light) and `L 0.25, C 0.03`
 | Loader | [Dot Matrix](https://dotmatrix.zzzzshawn.cloud/) (one loader, copied into `src/components/`) | Your pick. The dot grid fits the calm, technical tone. License (checked 2026-12-16): custom proprietary; use in commercial products is allowed, but republishing or selling its components as standalone components is not. We use it inside the app only and never export it as a reusable component |
 | Icons | [Kubai icons](https://icons.kubai.design/) (`kubai-icons-react` 0.27, MIT, React ≥ 18, checked on npm 2026-12-16) | Your pick. Every icon gets `trigger="none"`, so none animates. Icons used, all confirmed as exports: `TriangleAlert`, `Clock`, `Eye`, `CircleCheck`, `Copy`, `ChevronRight` |
 | Patterns, not code | [Beautiful UI](https://www.beautifului.dev/) | Your pick. A gallery only, nothing to install. Reference for cards and code blocks |
-| Email HTML | [React Email](https://react.email) | Not on the curated list. Safe table-based HTML for email clients. Resend supports it |
 
 **Not used, and why:**
+
+- **React Email:** it needs a Convex Node action. Our email is one table-based template in `src/core/email-html.ts`, with inline hex colors and escaped text, so the scan renders it and unit tests check it.
 
 - **motion (Framer Motion):** every planned animation is a CSS transition or a Base UI data attribute. Add it only when we need a spring, a gesture or a layout animation.
 - **Sonner:** the only async actions (the email Switch, "Try again") show their errors in place. Add it when an action has no place on the page to report back.
@@ -262,7 +263,7 @@ Rules:
 The email is the product. It is the same verdict as the app, made for email clients.
 
 - One column, 560px wide. No images, no web fonts (a system font stack), no tracking pixels.
-- **Colors are hex values, inlined by React Email.** Email clients drop CSS variables and do not support `oklch()`. They are the app's light tokens converted to hex (same hues). Add `<meta name="color-scheme" content="light">`. Measured contrast (2026-12-16): text 14.9:1, muted 5.4:1, accent 6.5:1, white on accent 7.2:1, and each status color 5.5:1 or more on bg, surface, surface-2 and its soft background:
+- **Colors are hex values, inlined by our template** (`src/core/email-html.ts`). Email clients drop CSS variables and do not support `oklch()`. They are the app's light tokens converted to hex (same hues). Add `<meta name="color-scheme" content="light">`. Measured contrast (2026-12-16): text 14.9:1, muted 5.4:1, accent 6.5:1, white on accent 7.2:1, and each status color 5.5:1 or more on bg, surface, surface-2 and its soft background:
 
   | Token | Hex | Token | Hex |
   |---|---|---|---|

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { emailHtml } from "./email-html.ts";
 import { alertEmail, emailText, noVerdictEmail, type ProjectVerdict, projectsHeadline, weeklyEmail } from "./email.ts";
 import type { Finding } from "./findings.ts";
 import type { Package } from "./types.ts";
@@ -86,5 +87,17 @@ describe("noVerdictEmail and emailText", () => {
     expect(text).toContain("npm install axios@2.0.0");
     expect(text).toContain("Not scanned: legacy. Unsupported lockfile (yarn.lock)");
     expect(text).toContain("Unsubscribe: https://app/u");
+  });
+});
+
+describe("emailHtml", () => {
+  it("escapes advisory text, puts the status word first and links unsubscribe", () => {
+    const evil = f("axios", { rule: 4, bucket: "fix-week", reason: "EPSS 21%", fixed: "2.0.0", summary: "<img src=x onerror=alert(1)>" });
+    const html = emailHtml(weeklyEmail({ projects: [project("api-server", [evil])], notScanned: [], changed: [], checkedAt: "now" }), { appUrl: "https://app", unsubscribeUrl: "https://site/unsubscribe?token=t" });
+    expect(html).not.toContain("<img");
+    expect(html).toContain("&lt;img src=x onerror=alert(1)&gt;");
+    expect(html).toMatch(/Fix this week<\/strong>.*axios/);
+    expect(html).toContain('href="https://site/unsubscribe?token=t"');
+    expect(html).toContain('<meta name="color-scheme" content="light">');
   });
 });

@@ -1,6 +1,8 @@
 import { Menu } from "@base-ui/react/menu";
 import { HandleSSOCallback, useAuth, useClerk, useSignIn, useUser } from "@clerk/react";
-import { useState } from "react";
+import { useAction, useConvexAuth } from "convex/react";
+import { useEffect, useState } from "react";
+import { api } from "../../convex/_generated/api";
 import { Button, button } from "./primitives.tsx";
 
 const FAILED = "/?sign_in=failed";
@@ -45,6 +47,7 @@ export function SignInWithGitHub() {
 export function TopBar() {
   const { isLoaded, isSignedIn } = useAuth();
   const { start } = useGitHubSignIn();
+  useStoreUser();
   return (
     <nav aria-label="Account" className="flex min-h-9 items-center justify-between gap-4">
       <p className="font-mono text-meta text-muted">Quiet Deps</p>
@@ -63,6 +66,15 @@ export function TopBar() {
 const slug = import.meta.env.VITE_GITHUB_APP_SLUG;
 // The App's own page: pick repos, or install it if it isn't installed yet.
 const MANAGE_REPOS_URL = typeof slug === "string" && slug ? `https://github.com/apps/${slug}/installations/new` : "https://github.com/settings/installations";
+
+/** Once Convex accepts the Clerk session, create or update the user's row (convex/users.ts). */
+function useStoreUser() {
+  const { isAuthenticated } = useConvexAuth();
+  const store = useAction(api.users.store);
+  useEffect(() => {
+    if (isAuthenticated) void store({});
+  }, [isAuthenticated, store]);
+}
 
 const MENU_ITEM = "flex h-9 cursor-default items-center rounded-badge px-3 text-body outline-none data-[highlighted]:bg-surface-2";
 

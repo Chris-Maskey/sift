@@ -12,11 +12,12 @@ const ingestArgs = { installationId: v.id("installations"), repo: v.string(), pa
 
 /**
  * Parse a lockfile and store its package list. The text is never stored.
- * Skips the parse when the blob SHA has not changed (README, Scaling).
+ * Skips the parse when the blob SHA has not changed (README, Scaling). A file we could not scan is parsed
+ * again, so a parser fix reaches it without a new commit.
  */
 export async function ingestLockfile(ctx: ActionCtx, { text, ...project }: ObjectType<typeof ingestArgs>): Promise<void> {
   const current = await ctx.runQuery(internal.projects.find, { installationId: project.installationId, repo: project.repo, path: project.path });
-  if (current?.blobSha === project.blobSha) return;
+  if (current?.blobSha === project.blobSha && current.status.kind === "ok") return;
 
   const parsed = parseLockfile({ text, filename: project.path.split("/").at(-1) ?? project.path });
   if (parsed.kind === "ok" && parsed.packages.length > MAX_PACKAGES) {

@@ -1,4 +1,4 @@
-import { parse } from "yaml";
+import { parseAllDocuments } from "yaml";
 import { isRecord, reachable, stringEntries } from "./graph.ts";
 import { toPurl } from "./purl.ts";
 import type { Package, ParseResult } from "./types.ts";
@@ -22,13 +22,17 @@ const depKeys = (deps: unknown, prefix: string): string[] =>
     .map(([name, version]) => `${prefix}${name}@${version}`);
 
 /**
- * pnpm-lock.yaml, lockfile v6 and v9. A package is prod when a path from any importer's
+ * pnpm-lock.yaml, lockfile v6 and v9 (pnpm 8 to 12). A package is prod when a path from any importer's
  * `dependencies` or `optionalDependencies` reaches it. pnpm records no parent ranges.
  */
 export function parsePnpmLock(text: string): ParseResult {
   let doc: unknown;
   try {
-    doc = parse(text);
+    // pnpm 11+ writes two documents: pnpm's own env lockfile, then the project's. The project's is last.
+    const docs = parseAllDocuments(text);
+    const last = Array.isArray(docs) ? docs.at(-1) : undefined;
+    if (!last || last.errors.length > 0) return { kind: "unrecognized" };
+    doc = last.toJS();
   } catch {
     return { kind: "unrecognized" };
   }

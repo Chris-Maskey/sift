@@ -12,7 +12,7 @@ function summary(name: string) {
   );
 }
 
-// The same package.json, locked by npm 11 (v2, v3), pnpm 8 (v6) and pnpm 10 (v9).
+// The same package.json, locked by npm 11 (v2, v3), pnpm 8 (v6), pnpm 10 (v9) and pnpm 12 (v9 with its env document first).
 const NPM_FAMILY = {
   "axios@0.21.1": "prod direct",
   "follow-redirects@1.16.3": "prod",
@@ -25,7 +25,7 @@ const NPM_FAMILY = {
 };
 
 describe("parseLockfile", () => {
-  it.each(["package-lock.v2.json", "package-lock.v3.json", "pnpm-lock.v6.yaml", "pnpm-lock.v9.yaml"])(
+  it.each(["package-lock.v2.json", "package-lock.v3.json", "pnpm-lock.v6.yaml", "pnpm-lock.v9.yaml", "pnpm-lock.v9-pnpm12.yaml"])(
     "%s: scope and direct match npm's own view",
     (name) => expect(summary(name)).toEqual(NPM_FAMILY),
   );

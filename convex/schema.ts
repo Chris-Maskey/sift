@@ -1,3 +1,4 @@
+import { vEmailId } from "@convex-dev/resend";
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
@@ -23,8 +24,11 @@ export const digestOutcomeV = v.union(
 export const ruleV = v.union(v.literal(1), v.literal(2), v.literal(3), v.literal(4), v.literal(5));
 
 export default defineSchema({
-  users: defineTable({ clerkId: v.string(), email: v.string(), allClearEmails: v.boolean() }).index("by_clerk", ["clerkId"]),
-  installations: defineTable({ userId: v.id("users"), installationId: v.number() }).index("by_installation", ["installationId"]),
+  /** `unsubscribeToken` goes in every email's unsubscribe link. `unsubscribedAt` set means: send nothing. */
+  users: defineTable({ clerkId: v.string(), email: v.string(), allClearEmails: v.boolean(), unsubscribeToken: v.string(), unsubscribedAt: v.optional(v.number()) })
+    .index("by_clerk", ["clerkId"])
+    .index("by_unsubscribe_token", ["unsubscribeToken"]),
+  installations: defineTable({ userId: v.id("users"), installationId: v.number() }).index("by_installation", ["installationId"]).index("by_user", ["userId"]),
   /** One lockfile path in one repo. */
   projects: defineTable({
     installationId: v.id("installations"),
@@ -40,6 +44,8 @@ export default defineSchema({
   findings: defineTable({
     projectId: v.id("projects"),
     purl: v.string(),
+    name: v.string(),
+    version: v.string(),
     osvId: v.string(),
     rule: ruleV,
     bucket: bucketV,
@@ -47,11 +53,12 @@ export default defineSchema({
     firstSeen: v.number(),
     resolvedAt: v.optional(v.number()),
   }).index("by_project", ["projectId", "resolvedAt"]),
-  /** One row per user per weekly scan. Step 4 sends it and adds the Resend email ID. */
+  /** One row per user per weekly digest, with the Resend email ID when one was sent. */
   digests: defineTable({
     userId: v.id("users"),
     createdAt: v.number(),
     outcome: digestOutcomeV,
+    emailId: v.optional(vEmailId),
   }).index("by_user", ["userId"]),
   /** CVE IDs in the CISA KEV catalog. */
   kev: defineTable({ cveId: v.string() }).index("by_cve", ["cveId"]),

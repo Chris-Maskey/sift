@@ -1,8 +1,8 @@
 import { useAction, useConvexAuth, useQuery } from "convex/react";
-import type { FunctionReturnType } from "convex/server";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../convex/_generated/api";
 import { INSTALL_URL, TopBar } from "./auth.tsx";
+import { LoaderLine } from "./home.tsx";
 import { button } from "./primitives.tsx";
 
 type Return = { kind: "none" } | { kind: "checking" } | { kind: "not_yours" } | { kind: "request" } | { kind: "failed" };
@@ -34,7 +34,13 @@ function useInstallReturn(): Return {
 
 export function ConnectPage() {
   const ret = useInstallReturn();
-  const status = useQuery(api.github.status);
+  const home = useQuery(api.app.home);
+  const installed = home && home.installations > 0 && ret.kind === "none";
+
+  // Once the first sync ends (or fails), /app shows the verdict or says what failed.
+  useEffect(() => {
+    if (installed && !home.reading) location.replace("/app");
+  }, [installed, home?.reading]);
 
   return (
     <main className="mx-auto max-w-[680px] space-y-16 px-4 py-16 sm:px-6 sm:py-24">
@@ -43,9 +49,9 @@ export function ConnectPage() {
       </header>
 
       {ret.kind === "checking" ? (
-        <p aria-live="polite" className="text-body">Checking the installation with GitHub…</p>
-      ) : status && status.installations > 0 && ret.kind === "none" ? (
-        <Lockfiles status={status} />
+        <LoaderLine text="Checking the installation with GitHub" />
+      ) : installed ? (
+        <LoaderLine text="Reading your lockfiles from GitHub" />
       ) : (
         <section className="space-y-4">
           <h1 className="text-headline">Install the Quiet Deps GitHub App</h1>
@@ -62,31 +68,5 @@ export function ConnectPage() {
         </section>
       )}
     </main>
-  );
-}
-
-// shortcut: a plain list of what the sync found; /app replaces it with the verdict (build order, step 5).
-function Lockfiles({ status }: { status: NonNullable<FunctionReturnType<typeof api.github.status>> }) {
-  return (
-    <section className="space-y-4" aria-live="polite">
-      <h1 className="text-headline">Connected to GitHub</h1>
-      {status.reading ? (
-        <p className="text-body text-muted">Reading your lockfiles…</p>
-      ) : status.syncFailed ? (
-        <p className="text-body">We couldn't read lockfiles from GitHub. We'll try again tomorrow.</p>
-      ) : status.projects.length === 0 ? (
-        <p className="text-body text-muted">No package-lock.json, pnpm-lock.yaml or uv.lock in the repos you picked.</p>
-      ) : (
-        <ul className="divide-y divide-border rounded-card border border-border bg-surface">
-          {status.projects.map((p, i) => (
-            <li key={i} className="px-4 py-3">
-              <span className="font-mono text-meta">{p.name}</span>
-              {p.reason ? <span className="block text-meta text-muted">{p.reason}</span> : null}
-            </li>
-          ))}
-        </ul>
-      )}
-      <a href={INSTALL_URL} className="text-meta text-muted underline">Change repos on GitHub</a>
-    </section>
   );
 }

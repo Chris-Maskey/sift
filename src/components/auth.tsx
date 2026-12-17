@@ -13,7 +13,7 @@ function useGitHubSignIn() {
   const [failed, setFailed] = useState(() => new URLSearchParams(location.search).has("sign_in"));
   async function start() {
     setFailed(false);
-    const { error } = await signIn.sso({ strategy: "oauth_github", redirectUrl: "/connect", redirectCallbackUrl: "/sso-callback" });
+    const { error } = await signIn.sso({ strategy: "oauth_github", redirectUrl: "/app", redirectCallbackUrl: "/sso-callback" });
     if (error) setFailed(true);
   }
   return { failed, start: () => void start() };
@@ -127,7 +127,7 @@ export function SsoCallback() {
         Back to Quiet Deps
       </a>
       <HandleSSOCallback
-        navigateToApp={({ decorateUrl }) => location.replace(decorateUrl("/connect"))}
+        navigateToApp={({ decorateUrl }) => location.replace(decorateUrl("/app"))}
         navigateToSignIn={() => location.replace(FAILED)}
         navigateToSignUp={() => {
           // A sign-up that Protect gated during the transfer: run once more as a sign-up, so Clerk solves that gate first.

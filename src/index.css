@@ -142,6 +142,31 @@
   .collapsible-panel[data-ending-style] {
     transition-duration: 160ms;
   }
+  /* Switch: thumb moves on screen, the track color moves with it (docs/ui.md, Motion). */
+  .switch {
+    display: inline-flex;
+    flex: none;
+    width: 40px;
+    height: 24px;
+    padding: 2px;
+    border-radius: 999px;
+    background-color: var(--border-control);
+    transition: background-color 160ms var(--ease-in-out);
+  }
+  .switch[data-checked] {
+    background-color: var(--accent);
+  }
+  .switch-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background-color: var(--surface);
+    transition: transform 160ms var(--ease-in-out);
+  }
+  .switch-thumb[data-checked] {
+    transform: translateX(16px);
+  }
+
   /* Account menu: scales from its trigger. Opens 160ms, closes faster. */
   .menu-popup {
     transform-origin: var(--transform-origin);
@@ -195,6 +220,7 @@
   }
   .collapsible-panel, .chevron { transition-duration: 0ms; }
   .menu-popup { transition-property: opacity; }
+  .switch-thumb { transition-duration: 0ms; }
   .menu-popup[data-starting-style], .menu-popup[data-ending-style] { transform: none; }
   .copy-icon > * { filter: none !important; }
 }

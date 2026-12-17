@@ -1,6 +1,7 @@
 import { Collapsible } from "@base-ui/react/collapsible";
 import { ChevronRight } from "kubai-icons-react/line";
 import type { ReactNode } from "react";
+import { type NotScanned, type ProjectVerdict, projectsHeadline } from "../core/email.ts";
 import type { Finding } from "../core/findings.ts";
 import { type ActionItem, formatDate, plural, type Verdict, viaLine } from "../core/verdict.ts";
 import { CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
@@ -14,11 +15,42 @@ export type Proof = {
 };
 
 type Announce = (message: string) => void;
+type Item = ActionItem & { project?: string };
+type Row = { project?: string; finding: Finding };
+
+/** What the verdict shows: one pasted lockfile, or every project of a user (with project names). */
+export type View = { headline: string; actions: Item[]; watching: Row[]; fine: { dev: Row[]; lowLikelihood: Row[] } };
+
+const rows = (findings: Finding[], project?: string): Row[] => findings.map((finding) => (project ? { project, finding } : { finding }));
+
+export const pasteView = (v: Verdict): View => ({
+  headline: v.headline,
+  actions: v.actions,
+  watching: rows(v.watching),
+  fine: { dev: rows(v.fine.dev), lowLikelihood: rows(v.fine.lowLikelihood) },
+});
+
+/** Same headline and card order as the weekly email: Act now items first, then Fix this week. */
+export function projectsView(projects: ProjectVerdict[], notScanned: NotScanned[]): View {
+  const actions = projects.flatMap((p) => p.verdict.actions.map((a) => ({ ...a, project: p.name })));
+  return {
+    headline: projectsHeadline({ projects, notScanned: notScanned.length }),
+    actions: [...actions.filter((a) => a.bucket === "act-now"), ...actions.filter((a) => a.bucket === "fix-week")],
+    watching: projects.flatMap((p) => rows(p.verdict.watching, p.name)),
+    fine: {
+      dev: projects.flatMap((p) => rows(p.verdict.fine.dev, p.name)),
+      lowLikelihood: projects.flatMap((p) => rows(p.verdict.fine.lowLikelihood, p.name)),
+    },
+  };
+}
+
+const itemKey = (item: Item) => `${item.project ?? ""} ${item.pkg.purl}`;
+const rowKey = ({ project, finding }: Row) => `${project ?? ""} ${finding.pkg.purl} ${finding.osvId}`;
 
 const MAX_CARDS = 3;
 
-export function VerdictView({ verdict, proof, announce }: { verdict: Verdict; proof: Proof; announce: Announce }) {
-  const { actions, watching, fine } = verdict;
+export function VerdictView({ view, footer, announce }: { view: View; footer: ReactNode; announce: Announce }) {
+  const { actions, watching, fine } = view;
   // Every act-now item is a full card; fix-week items fill the cards up to 3 in total.
   const actNow = actions.filter((a) => a.bucket === "act-now");
   const fixWeek = actions.filter((a) => a.bucket === "fix-week");
@@ -28,19 +60,20 @@ export function VerdictView({ verdict, proof, announce }: { verdict: Verdict; pr
   return (
     <section className="verdict-enter space-y-10" aria-labelledby="verdict-headline">
       <h2 id="verdict-headline" className="text-headline max-[480px]:text-[26px] max-[480px]:leading-8">
-        {verdict.headline}
+        {view.headline}
       </h2>
 
       {cards.length > 0 && (
         <div className="space-y-3">
-          {cards.map((item) => <FindingCard key={item.pkg.purl} item={item} announce={announce} />)}
+          {cards.map((item) => <FindingCard key={itemKey(item)} item={item} announce={announce} />)}
           {more.length > 0 && (
             <Group title={`and ${more.length} more`}>
               {more.map((item) => (
-                <div key={item.pkg.purl} className="space-y-2 py-3">
+                <div key={itemKey(item)} className="space-y-2 py-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge bucket={item.bucket} />
                     <PackageLine item={item} />
+                    {item.project && <span className="text-meta text-muted">{item.project}</span>}
                   </div>
                   <CommandBlock fix={item.fix} announce={announce} />
                 </div>
@@ -52,24 +85,25 @@ export function VerdictView({ verdict, proof, announce }: { verdict: Verdict; pr
 
       {watching.length > 0 && (
         <Section title="Watching">
-          {watching.map((f) => (
-            <Row key={`${f.pkg.purl}-${f.osvId}`}>
+          {watching.map((row) => (
+            <RowLine key={rowKey(row)}>
               <StatusBadge bucket="watching" />
-              <span className="font-mono text-meta">{f.pkg.name}@{f.pkg.version}</span>
-              <span className="text-meta text-muted">{f.reason}</span>
-            </Row>
+              <span className="font-mono text-meta">{row.finding.pkg.name}@{row.finding.pkg.version}</span>
+              {row.project && <span className="text-meta text-muted">{row.project}</span>}
+              <span className="text-meta text-muted">{row.finding.reason}</span>
+            </RowLine>
           ))}
         </Section>
       )}
 
       {(fine.dev.length > 0 || fine.lowLikelihood.length > 0) && (
         <Section title="Fine, and why">
-          {fine.dev.length > 0 && <FineGroup title="Dev-only. Not shipped." findings={fine.dev} />}
-          {fine.lowLikelihood.length > 0 && <FineGroup title="Low exploit likelihood." findings={fine.lowLikelihood} showReason />}
+          {fine.dev.length > 0 && <FineGroup title="Dev-only. Not shipped." rows={fine.dev} />}
+          {fine.lowLikelihood.length > 0 && <FineGroup title="Low exploit likelihood." rows={fine.lowLikelihood} showReason />}
         </Section>
       )}
 
-      <ProofFooter proof={proof} />
+      {footer}
     </section>
   );
 }
@@ -83,7 +117,7 @@ function PackageLine({ item }: { item: ActionItem }) {
   );
 }
 
-function FindingCard({ item, announce }: { item: ActionItem; announce: Announce }) {
+function FindingCard({ item, announce }: { item: Item; announce: Announce }) {
   return (
     <article className={`card-enter space-y-4 rounded-card border border-l-[3px] border-border bg-surface p-5 ${statusRule(item.bucket)}`}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -96,7 +130,10 @@ function FindingCard({ item, announce }: { item: ActionItem; announce: Announce 
             {f.reason} <span className="text-meta text-muted">{f.summary ? `${f.summary} · ` : ""}<span className="font-mono">{f.osvId}</span></span>
           </p>
         ))}
-        <p className="text-meta text-muted">{viaLine(item.pkg)}. {item.pkg.scope === "prod" ? "Shipped." : "Dev-only."}</p>
+        <p className="text-meta text-muted">
+          {item.project && <>In <span className="font-mono">{item.project}</span>. </>}
+          {viaLine(item.pkg)}. {item.pkg.scope === "prod" ? "Shipped." : "Dev-only."}
+        </p>
       </div>
       <CommandBlock fix={item.fix} announce={announce} />
     </article>
@@ -112,7 +149,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const Row = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">{children}</div>;
+const RowLine = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">{children}</div>;
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -128,47 +165,86 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function FineGroup({ title, findings, showReason = false }: { title: string; findings: Finding[]; showReason?: boolean }) {
+function FineGroup({ title, rows, showReason = false }: { title: string; rows: Row[]; showReason?: boolean }) {
   return (
-    <Group title={`${title} ${plural(findings.length, "finding")}`}>
-      {findings.map((f) => (
-        <div key={`${f.pkg.purl}-${f.osvId}`} className="flex flex-wrap items-baseline gap-x-3 py-2.5">
-          <span className="font-mono text-meta">{f.pkg.name}@{f.pkg.version}</span>
-          <span className="font-mono text-meta text-muted">{f.osvId}</span>
-          {showReason && <span className="text-meta text-muted">{f.reason}</span>}
+    <Group title={`${title} ${plural(rows.length, "finding")}`}>
+      {rows.map((row) => (
+        <div key={rowKey(row)} className="flex flex-wrap items-baseline gap-x-3 py-2.5">
+          <span className="font-mono text-meta">{row.finding.pkg.name}@{row.finding.pkg.version}</span>
+          {row.project && <span className="text-meta text-muted">{row.project}</span>}
+          <span className="font-mono text-meta text-muted">{row.finding.osvId}</span>
+          {showReason && <span className="text-meta text-muted">{row.finding.reason}</span>}
         </div>
       ))}
     </Group>
   );
 }
 
-function ProofFooter({ proof }: { proof: Proof }) {
-  const rows: [string, ReactNode][] = [
-    ["File", proof.filename],
-    ["SHA-256", (
-      <>
-        <span className="break-all">{proof.sha256}</span>
-        <span className="block font-sans text-muted">SHA-256 of the file you pasted. Check it with <code className="font-mono">shasum -a 256 &lt;file&gt;</code>.</span>
-      </>
-    )],
-    ["Packages", String(proof.packages)],
-    ["OSV.dev", formatDate(proof.checkedAt)],
-    ["CISA KEV", `refreshed ${formatDate(proof.kevRefreshedAt)}`],
-    ["EPSS", formatDate(proof.checkedAt)],
-  ];
+const CREDITS = "Probably fine means no known exploit pressure, not proven safe. Advisory data from OSV.dev, including the GitHub Advisory Database and PyPA (CC-BY 4.0).";
+
+function Footer({ rows, notes }: { rows: [string, ReactNode][]; notes?: ReactNode }) {
   return (
     <footer className="space-y-3 border-t border-border pt-6 text-meta">
       <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1.5">
-        {rows.map(([label, value]) => (
-          <div key={label} className="contents">
+        {rows.map(([label, value], i) => (
+          <div key={`${label}-${i}`} className="contents">
             <dt className="text-muted">{label}</dt>
-            <dd className="font-mono">{value}</dd>
+            <dd className="min-w-0 font-mono">{value}</dd>
           </div>
         ))}
       </dl>
-      <p className="text-muted">
-        Probably fine means no known exploit pressure, not proven safe. Advisory data from OSV.dev, including the GitHub Advisory Database and PyPA (CC-BY 4.0).
-      </p>
+      {notes}
+      <p className="text-muted">{CREDITS}</p>
     </footer>
+  );
+}
+
+const sourceRows = (checkedAt: string, kevRefreshedAt: number): [string, ReactNode][] => [
+  ["OSV.dev", formatDate(checkedAt)],
+  ["CISA KEV", `refreshed ${formatDate(kevRefreshedAt)}`],
+  ["EPSS", formatDate(checkedAt)],
+];
+
+export function PasteProof({ proof }: { proof: Proof }) {
+  return (
+    <Footer
+      rows={[
+        ["File", proof.filename],
+        ["SHA-256", (
+          <>
+            <span className="break-all">{proof.sha256}</span>
+            <span className="block font-sans text-muted">SHA-256 of the file you pasted. Check it with <code className="font-mono">shasum -a 256 &lt;file&gt;</code>.</span>
+          </>
+        )],
+        ["Packages", String(proof.packages)],
+        ...sourceRows(proof.checkedAt, proof.kevRefreshedAt),
+      ]}
+    />
+  );
+}
+
+export function ProjectsProof({ projects, notScanned, checkedAt, kevRefreshedAt }: { projects: ProjectVerdict[]; notScanned: NotScanned[]; checkedAt: string; kevRefreshedAt: number }) {
+  return (
+    <Footer
+      rows={[
+        ...projects.map((p): [string, ReactNode] => [p.name, (
+          <>
+            {p.lockfile} · {plural(p.packages, "package")}
+            <span className="block break-all text-muted">{p.blobSha}</span>
+          </>
+        )]),
+        ...sourceRows(checkedAt, kevRefreshedAt),
+      ]}
+      notes={
+        <>
+          <p className="text-muted">Each hash is the Git blob SHA of the lockfile at the scanned commit.</p>
+          {notScanned.map((n) => (
+            <p key={n.name}>
+              <span className="font-mono">{n.name}</span> <span className="text-muted">not scanned. {n.reason}</span>
+            </p>
+          ))}
+        </>
+      }
+    />
   );
 }

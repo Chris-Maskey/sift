@@ -5,7 +5,7 @@ import { SignInWithGitHub, TopBar } from "./components/auth.tsx";
 import { DotmSquare3 } from "./components/dotmatrix/dotm-square-3.tsx";
 import { type Input, PasteBox, type Summary } from "./components/paste-box.tsx";
 import { Button } from "./components/primitives.tsx";
-import { type Proof, VerdictView } from "./components/verdict-view.tsx";
+import { PasteProof, type Proof, pasteView, VerdictView } from "./components/verdict-view.tsx";
 import { checkLockfile } from "./core/check.ts";
 import { kevLookupFrom, SourceError } from "./core/sources.ts";
 import { type Verdict, summarize } from "./core/verdict.ts";
@@ -139,7 +139,7 @@ export function App() {
           </div>
         )}
 
-        {state.kind === "done" && <VerdictView key={state.proof.sha256} verdict={state.verdict} proof={state.proof} announce={announce} />}
+        {state.kind === "done" && <VerdictView key={state.proof.sha256} view={pasteView(state.verdict)} footer={<PasteProof proof={state.proof} />} announce={announce} />}
       </section>
 
       <section className="space-y-4">

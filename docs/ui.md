@@ -25,7 +25,7 @@ The app has three screens and one callback route. There is no dashboard, no proj
 | `/` | Landing | The headline, a sample verdict subject line, the paste box, three "how it works" steps, the privacy statement, and "Sign in with GitHub". After a paste, the `Verdict` appears here in place |
 | `/sso-callback` | — | Clerk's OAuth callback (`HandleSSOCallback`). Both sign-in buttons start GitHub sign-in directly (Clerk `signIn.sso`, strategy `oauth_github`), so there is no second sign-in screen. If Clerk Protect challenges a new account, Clerk shows its bot check here, then sign-in finishes |
 | `/connect` | Connect | One step: install the GitHub App (copy below). The App's Setup URL is `/connect`, so GitHub returns here with `installation_id` and `setup_action`. Convex checks that the installation belongs to the signed-in user (GitHub `GET /user/installations` with the user's GitHub token from Clerk), stores it, and starts the first scan. The page then shows the first scan in progress |
-| `/app` | Home | The latest `Verdict` and the `Switch` "Email me when all is clear". "Manage repos on GitHub" and "Sign out" are in the top bar's account menu |
+| `/app` | Home | The `Verdict` for all projects and the `Switch` "Email me when all is clear". The browser checks the stored package lists with the same core as the email (OSV.dev and EPSS direct, KEV through Convex), so Home and the email say the same thing. "Manage repos on GitHub" and "Sign out" are in the top bar's account menu |
 
 **The email setting.** On by default. Off means no email for "All clear" or "Only Watching". These are always sent: Act now, Fix this week, No verdict, and any week in which a project changed to not scanned. A change in coverage is never silent.
 

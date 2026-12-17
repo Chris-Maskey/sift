@@ -109,6 +109,17 @@ To run the whole app:
 
 The paste box works with step 1 only.
 
+## Deploy
+
+The frontend is a static Vite build on Vercel; the backend is a Convex production deployment. `vercel.json` sets the build command (`npx convex deploy --cmd 'pnpm run build'`), which deploys the Convex functions and builds the frontend against the production deployment, and it sends every path to `index.html` so `/app`, `/connect` and `/sso-callback` load directly.
+
+1. In the Convex dashboard, create the production deployment and a production deploy key with the `deployment:deploy` permission.
+2. Set the production environment with `npx convex env set --prod NAME value`: every variable in the table below. The first four are required by `convex/convex.config.ts`, so a deploy fails without them.
+3. Import the repo in Vercel and set `CONVEX_DEPLOY_KEY` (Production only), `VITE_CLERK_PUBLISHABLE_KEY` and `VITE_GITHUB_APP_SLUG`. Deploy.
+4. Set `APP_URL` to the site's address, and the GitHub App's setup URL to `<address>/connect`.
+
+Clerk production instances need a custom domain; on a `*.vercel.app` address, use a Clerk development instance until you have one.
+
 ## Supported lockfiles (v1)
 
 | Ecosystem | File | Versions | Scope source |

@@ -41,6 +41,8 @@ export const run = internalAction({
     for (const project of await ctx.runQuery(internal.scan.projects, {})) {
       const user = users.get(project.userId) ?? { projects: [], notScanned: [], newActNow: new Set(), counts: [0, 0, 0, 0, 0] };
       users.set(project.userId, user);
+      // Old package lists would hide what changed in GitHub: no verdict instead (docs/ui.md, Never a wrong calm).
+      if (project.syncFailed) user.failed ??= "github";
       if (project.status.kind === "not_scanned") {
         user.notScanned.push({ name: project.name, reason: project.status.reason });
         continue;
@@ -130,7 +132,7 @@ export const projects = internalQuery({
     for (const project of await ctx.db.query("projects").collect()) {
       const installation = await ctx.db.get("installations", project.installationId);
       if (installation) {
-        result.push({ projectId: project._id, userId: installation.userId, name: projectName(project.repo, project.path), path: project.path, blobSha: project.blobSha, status: project.status });
+        result.push({ projectId: project._id, userId: installation.userId, syncFailed: installation.syncFailedAt !== undefined, name: projectName(project.repo, project.path), path: project.path, blobSha: project.blobSha, status: project.status });
       }
     }
     return result;

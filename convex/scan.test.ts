@@ -121,6 +121,13 @@ describe("scan over a stored package list", () => {
     expect(emails().map((e) => e.subject)).toEqual(["Quiet Deps: No verdict this week.", "Quiet Deps: 2 things to fix in api."]);
   });
 
+  it("weekly after a failed GitHub sync: no verdict, never last week's package list", async () => {
+    const { t, project } = await setup();
+    await t.run((ctx) => ctx.db.patch("installations", project.installationId, { syncFailedAt: NOW }));
+    await t.action(internal.scan.run, { kind: "weekly" });
+    expect((await t.run((ctx) => ctx.db.query("digests").collect())).map((d) => d.outcome)).toEqual([{ kind: "no_verdict", failed: "github" }]);
+  });
+
   it("all clear: emails only when the user wants all-clear emails", async () => {
     const off = await setup({ lockfile: { text: uvLock, path: "uv.lock" }, allClearEmails: false });
     await off.t.action(internal.scan.run, { kind: "weekly" });

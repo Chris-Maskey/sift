@@ -28,7 +28,8 @@ export default defineSchema({
   users: defineTable({ clerkId: v.string(), email: v.string(), allClearEmails: v.boolean(), unsubscribeToken: v.string(), unsubscribedAt: v.optional(v.number()) })
     .index("by_clerk", ["clerkId"])
     .index("by_unsubscribe_token", ["unsubscribeToken"]),
-  installations: defineTable({ userId: v.id("users"), installationId: v.number() }).index("by_installation", ["installationId"]).index("by_user", ["userId"]),
+  /** syncedAt: the last good lockfile sync from GitHub. syncFailedAt: set when the last sync failed, cleared when one works. */
+  installations: defineTable({ userId: v.id("users"), installationId: v.number(), syncedAt: v.optional(v.number()), syncFailedAt: v.optional(v.number()) }).index("by_installation", ["installationId"]).index("by_user", ["userId"]),
   /** One lockfile path in one repo. */
   projects: defineTable({
     installationId: v.id("installations"),

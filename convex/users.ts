@@ -1,8 +1,13 @@
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
-import { action, env, internalMutation } from "./_generated/server";
+import { type ActionCtx, action, env, internalMutation } from "./_generated/server";
 
-const CLERK_API = "https://api.clerk.com/v1";
+/** GET from Clerk's Backend API with the secret key. Server only. */
+export async function clerkApi(path: string): Promise<unknown> {
+  const response = await fetch(`https://api.clerk.com/v1${path}`, { headers: { authorization: `Bearer ${env.CLERK_SECRET_KEY}` } });
+  if (!response.ok) throw new Error(`Clerk returned ${response.status} for ${path.split("/")[1]}`);
+  return response.json();
+}
 
 /** The verified primary email in a Clerk Backend API user (GET /v1/users/{id}). Accepts unknown fields. */
 export function primaryEmail(body: unknown): string | undefined {
@@ -27,15 +32,15 @@ export const store = action({
   handler: async (ctx): Promise<void> => {
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) throw new Error("Not signed in");
-    const response = await fetch(`${CLERK_API}/users/${encodeURIComponent(identity.subject)}`, {
-      headers: { authorization: `Bearer ${env.CLERK_SECRET_KEY}` },
-    });
-    if (!response.ok) throw new Error(`Clerk returned ${response.status} for the signed-in user`);
-    const email = primaryEmail(await response.json());
-    if (!email) throw new Error("The Clerk user has no verified primary email");
-    await ctx.runMutation(internal.users.upsert, { clerkId: identity.subject, email, unsubscribeToken: crypto.randomUUID() });
+    await saveUser(ctx, identity.subject);
   },
 });
+
+export async function saveUser(ctx: ActionCtx, clerkId: string): Promise<void> {
+  const email = primaryEmail(await clerkApi(`/users/${encodeURIComponent(clerkId)}`));
+  if (!email) throw new Error("The Clerk user has no verified primary email");
+  await ctx.runMutation(internal.users.upsert, { clerkId, email, unsubscribeToken: crypto.randomUUID() });
+}
 
 /** The email setting starts on (docs/ui.md). The unsubscribe token is set once and never changes. */
 export const upsert = internalMutation({

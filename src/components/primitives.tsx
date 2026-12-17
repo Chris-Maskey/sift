@@ -24,13 +24,12 @@ export function Button({ intent, size, className, ...props }: ComponentProps<"bu
 }
 
 const STATUS = {
-  "act-now": { label: "Act now", Icon: TriangleAlert, text: "text-act-now", soft: "bg-act-now-soft", rule: "border-act-now" },
-  "fix-week": { label: "Fix this week", Icon: Clock, text: "text-fix-week", soft: "bg-fix-week-soft", rule: "border-fix-week" },
-  watching: { label: "Watching", Icon: Eye, text: "text-watching", soft: "bg-watching-soft", rule: "border-watching" },
-  fine: { label: "Fine", Icon: CircleCheck, text: "text-fine", soft: "bg-fine-soft", rule: "border-fine" },
+  "act-now": { label: "Act now", Icon: TriangleAlert, text: "text-act-now", soft: "bg-act-now-soft" },
+  "fix-week": { label: "Fix this week", Icon: Clock, text: "text-fix-week", soft: "bg-fix-week-soft" },
+  watching: { label: "Watching", Icon: Eye, text: "text-watching", soft: "bg-watching-soft" },
+  fine: { label: "Fine", Icon: CircleCheck, text: "text-fine", soft: "bg-fine-soft" },
 } satisfies Record<Bucket, unknown>;
 
-export const statusRule = (bucket: Bucket) => STATUS[bucket].rule;
 
 /** Status is an icon, a word and a color. Never color alone. */
 export function StatusBadge({ bucket }: { bucket: Bucket }) {

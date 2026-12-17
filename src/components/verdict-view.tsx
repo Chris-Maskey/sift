@@ -5,7 +5,7 @@ import { type NotScanned, type ProjectVerdict, projectsHeadline } from "../core/
 import type { Finding } from "../core/findings.ts";
 import { EPSS_THRESHOLD } from "../core/rules.ts";
 import { type ActionItem, advisoryId, epssMetric, formatDate, groupRows, maxEpss, type PackageRow, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
-import { CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
+import { CommandBlock, StatusBadge } from "./primitives.tsx";
 
 export type Proof = {
   filename: string;
@@ -85,15 +85,15 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
       )}
 
       {watching.length > 0 && (
-        <Section title="Watching" bucket="watching" why="No fix is out yet, or the risk isn't scored yet. We check every week and tell you when that changes.">
-          <div className="px-4">
+        <Section title="Watching" why="No fix is out yet, or the risk isn't scored yet. We check every week and tell you when that changes.">
+          <div className="px-5">
             <PackageList rows={watching} metric={(fs) => [...new Set(fs.map((f) => f.reason.replace(/\.$/, "")))].join(" · ")} muteMetric />
           </div>
         </Section>
       )}
 
       {(fine.dev.length > 0 || fine.lowLikelihood.length > 0) && (
-        <Section title="Fine, and why" bucket="fine" why="These packages have advisories, but none needs your time this week.">
+        <Section title="Fine, and why" why="These packages have advisories, but none needs your time this week.">
           {fine.dev.length > 0 && <FineGroup title="Dev-only. Not shipped." why="Used only to build and test, so they never reach your users." rows={fine.dev} />}
           {fine.lowLikelihood.length > 0 && (
             <FineGroup
@@ -123,17 +123,21 @@ function PackageLine({ item }: { item: ActionItem }) {
 
 function FindingCard({ item, announce }: { item: Item; announce: Announce }) {
   return (
-    <article className={`card-enter space-y-4 rounded-card border border-l-[3px] border-border bg-surface p-5 ${statusRule(item.bucket)}`}>
+    <article className="card-enter space-y-4 rounded-card bg-surface p-5">
       {item.project && <h3 className="font-mono text-body font-medium">{item.project}</h3>}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <StatusBadge bucket={item.bucket} />
         <PackageLine item={item} />
       </div>
-      <div className="space-y-1">
+      <div className="space-y-3">
         {item.findings.map((f) => (
-          <p key={f.osvId} className="text-body">
-            {f.reason} <span className="text-meta text-muted">{f.summary ? `${f.summary} · ` : ""}<span className="font-mono">{f.osvId}</span></span>
-          </p>
+          <div key={f.osvId} className="space-y-1">
+            {f.summary && <p className="text-body">{f.summary}</p>}
+            <p className="flex flex-wrap gap-x-3 text-meta">
+              <span>{f.reason.replace(/\.$/, "")}</span>
+              <span className="font-mono text-muted">{f.osvId}</span>
+            </p>
+          </div>
         ))}
         <p className="text-meta text-muted">{viaLine(item.pkg)}. {item.pkg.scope === "prod" ? "Shipped." : "Dev-only."}</p>
       </div>
@@ -142,16 +146,14 @@ function FindingCard({ item, announce }: { item: Item; announce: Announce }) {
   );
 }
 
-const LEFT_RULE = { watching: "border-l-watching", fine: "border-l-fine" } as const;
-
-function Section({ title, why, bucket, children }: { title: string; why: string; bucket: "watching" | "fine"; children: ReactNode }) {
+function Section({ title, why, children }: { title: string; why: string; children: ReactNode }) {
   return (
     <section className="space-y-4">
       <div className="space-y-1">
         <h3 className="text-section">{title}</h3>
         <p className="text-body text-muted">{why}</p>
       </div>
-      <div className={`divide-y divide-border rounded-card border border-l-[3px] border-border bg-surface ${LEFT_RULE[bucket]}`}>{children}</div>
+      <div className="divide-y divide-border rounded-card bg-surface">{children}</div>
     </section>
   );
 }
@@ -159,13 +161,13 @@ function Section({ title, why, bucket, children }: { title: string; why: string;
 function Group({ title, count, children }: { title: string; count?: string; children: ReactNode }) {
   return (
     <Collapsible.Root>
-      <Collapsible.Trigger className="flex h-11 w-full items-center gap-2 rounded-control px-4 text-left text-body hover:bg-surface-2 active:bg-border">
+      <Collapsible.Trigger className="flex h-11 w-full items-center gap-2 rounded-control px-5 text-left text-body hover:bg-surface-2 active:bg-border">
         <ChevronRight size={16} trigger="none" aria-hidden="true" className="chevron text-muted" />
         {title}
         {count && <span className="text-muted">{count}</span>}
       </Collapsible.Trigger>
       <Collapsible.Panel className="collapsible-panel">
-        <div className="pr-4 pb-3 pl-4 sm:pl-10">{children}</div>
+        <div className="pr-5 pb-3 pl-5 sm:pl-11">{children}</div>
       </Collapsible.Panel>
     </Collapsible.Root>
   );

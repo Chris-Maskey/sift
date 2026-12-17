@@ -96,3 +96,22 @@ export async function userInstallationIds({ fetch, token }: { fetch: Fetch; toke
     if (batch.length < 100) return ids;
   }
 }
+
+/**
+ * One user's project names, in input order: "repo", or "repo/folder" for a nested lockfile.
+ * Two lockfiles in one folder add the file name, "RAG (uv.lock)"; two repos with one name add the owner.
+ */
+export function projectNames(projects: readonly { repo: string; path: string }[]): string[] {
+  const unique = (names: string[], better: (i: number) => string) =>
+    names.map((name, i) => (names.indexOf(name) === names.lastIndexOf(name) ? name : better(i)));
+  const at = (i: number) => projects[i] ?? { repo: "", path: "" };
+  const inFolder = (repo: string, path: string) => {
+    const folder = path.split("/").slice(0, -1).join("/");
+    return folder ? `${repo}/${folder}` : repo;
+  };
+  const file = (i: number) => ` (${at(i).path.split("/").at(-1)})`;
+  const short = projects.map(({ repo, path }) => inFolder(repo.split("/").at(-1) ?? repo, path));
+  const withFile = unique(short, (i) => `${short[i]}${file(i)}`);
+  const full = projects.map(({ repo, path }) => inFolder(repo, path));
+  return unique(withFile, (i) => `${full[i]}${full.indexOf(full[i] ?? "") === full.lastIndexOf(full[i] ?? "") ? "" : file(i)}`);
+}

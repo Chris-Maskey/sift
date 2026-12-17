@@ -150,3 +150,4 @@ describe("scan over a stored package list", () => {
     expect(emails()).toHaveLength(0);
   });
 });
+

@@ -2,7 +2,7 @@ import { createVerify, generateKeyPairSync } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { type Recording, replayFetch } from "./fixtures/replay.ts";
-import { appJwt, installationToken, listLockfiles, listRepos, readBlob, userInstallationIds } from "./github.ts";
+import { appJwt, installationToken, listLockfiles, listRepos, projectNames, readBlob, userInstallationIds } from "./github.ts";
 import { isRecord } from "./graph.ts";
 
 // Recorded with `gh api` from the public repo antfu-collective/ni at commit d27dccd on 2026-12-16.
@@ -75,3 +75,19 @@ describe("GitHub installation calls", () => {
     expect(await listLockfiles({ fetch, token: "t", repo: "octo/empty", ref: "main" })).toEqual({ lockfiles: [], truncated: false });
   });
 });
+
+describe("projectNames", () => {
+  it("adds the file name, then the owner, only where names collide", () => {
+    expect(
+      projectNames([
+        { repo: "me/RAG", path: "uv.lock" },
+        { repo: "me/RAG", path: "pnpm-lock.yaml" },
+        { repo: "me/RAG", path: "apps/api/uv.lock" },
+        { repo: "me/api", path: "package-lock.json" },
+        { repo: "org/api", path: "package-lock.json" },
+        { repo: "me/web", path: "package-lock.json" },
+      ]),
+    ).toEqual(["RAG (uv.lock)", "RAG (pnpm-lock.yaml)", "RAG/apps/api", "me/api", "org/api", "web"]);
+  });
+});
+

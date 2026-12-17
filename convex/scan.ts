@@ -4,11 +4,12 @@ import { checkPackages } from "../src/core/check.ts";
 import { alertEmail, type Email, type EmailRow, emailText, type NotScanned, noVerdictEmail, type ProjectVerdict, weeklyEmail } from "../src/core/email.ts";
 import { emailHtml } from "../src/core/email-html.ts";
 import type { Finding } from "../src/core/findings.ts";
+import { projectNames } from "../src/core/github.ts";
 import { kevLookupFrom, SourceError } from "../src/core/sources.ts";
 import { formatDate, summarize } from "../src/core/verdict.ts";
 import { api, components, internal } from "./_generated/api";
-import type { Id } from "./_generated/dataModel";
-import { type ActionCtx, internalAction, internalMutation, internalQuery } from "./_generated/server";
+import type { Doc, Id } from "./_generated/dataModel";
+import { type ActionCtx, internalAction, internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { bucketV, digestOutcomeV, ruleV } from "./schema";
 
 /** testMode only delivers to Resend's test addresses. Set RESEND_TEST_MODE=false once the sending domain is verified. */
@@ -17,12 +18,6 @@ const BUCKET_ORDER = ["act-now", "fix-week", "watching", "fine"];
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** How the user knows a project: the repo name, plus the folder for a nested lockfile. */
-export function projectName(repo: string, path: string): string {
-  const name = repo.split("/").at(-1) ?? repo;
-  const folder = path.split("/").slice(0, -1).join("/");
-  return folder ? `${name}/${folder}` : name;
-}
-
 type UserScan = { projects: ProjectVerdict[]; notScanned: NotScanned[]; newActNow: Set<string>; counts: number[]; failed?: string };
 
 /**
@@ -127,15 +122,19 @@ function uniqueRows(findings: Finding[]) {
 export const projects = internalQuery({
   args: {},
   handler: async (ctx) => {
-    const result = [];
+    const byUser = new Map<Id<"users">, { project: Doc<"projects">; syncFailed: boolean }[]>();
     // shortcut: reads every project in one query; page it before ~30,000 projects (the read limit).
     for (const project of await ctx.db.query("projects").collect()) {
       const installation = await ctx.db.get("installations", project.installationId);
-      if (installation) {
-        result.push({ projectId: project._id, userId: installation.userId, syncFailed: installation.syncFailedAt !== undefined, name: projectName(project.repo, project.path), path: project.path, blobSha: project.blobSha, status: project.status });
-      }
+      if (!installation) continue;
+      const list = byUser.get(installation.userId) ?? [];
+      list.push({ project, syncFailed: installation.syncFailedAt !== undefined });
+      byUser.set(installation.userId, list);
     }
-    return result;
+    return [...byUser].flatMap(([userId, list]) => {
+      const names = projectNames(list.map(({ project }) => project));
+      return list.map(({ project, syncFailed }, i) => ({ projectId: project._id, userId, syncFailed, name: names[i] ?? project.repo, path: project.path, blobSha: project.blobSha, status: project.status }));
+    });
   },
 });
 
@@ -147,6 +146,15 @@ export const packages = internalQuery({
     ),
 });
 
+/** Every project of one user, across their installations. */
+export async function userProjects(ctx: QueryCtx, userId: Id<"users">): Promise<Doc<"projects">[]> {
+  const projects: Doc<"projects">[] = [];
+  for (const installation of await ctx.db.query("installations").withIndex("by_user", (q) => q.eq("userId", userId)).collect()) {
+    projects.push(...(await ctx.db.query("projects").withIndex("by_installation_repo_path", (q) => q.eq("installationId", installation._id)).collect()));
+  }
+  return projects;
+}
+
 /** What sending needs about a user: address, settings, the last digest, and findings resolved this week. */
 export const account = internalQuery({
   args: { userId: v.id("users"), since: v.number() },
@@ -155,12 +163,12 @@ export const account = internalQuery({
     if (!user) return null;
     const recent = await ctx.db.query("digests").withIndex("by_user", (q) => q.eq("userId", userId)).order("desc").take(10);
     const changed: EmailRow[] = [];
-    for (const installation of await ctx.db.query("installations").withIndex("by_user", (q) => q.eq("userId", userId)).collect()) {
-      for (const project of await ctx.db.query("projects").withIndex("by_installation_repo_path", (q) => q.eq("installationId", installation._id)).collect()) {
-        const resolved = await ctx.db.query("findings").withIndex("by_project", (q) => q.eq("projectId", project._id).gte("resolvedAt", since)).collect();
-        // shortcut: a withdrawn OSV record also shows as "Resolved"; track withdrawn records when the vulns cache exists.
-        for (const f of resolved) changed.push({ project: projectName(project.repo, project.path), name: f.name, version: f.version, osvId: f.osvId, note: "Resolved" });
-      }
+    const projects = await userProjects(ctx, userId);
+    const names = projectNames(projects);
+    for (const [i, project] of projects.entries()) {
+      const resolved = await ctx.db.query("findings").withIndex("by_project", (q) => q.eq("projectId", project._id).gte("resolvedAt", since)).collect();
+      // shortcut: a withdrawn OSV record also shows as "Resolved"; track withdrawn records when the vulns cache exists.
+      for (const f of resolved) changed.push({ project: names[i] ?? project.repo, name: f.name, version: f.version, osvId: f.osvId, note: "Resolved" });
     }
     return {
       email: user.email,

@@ -120,6 +120,7 @@ function PackageLine({ item }: { item: ActionItem }) {
 function FindingCard({ item, announce }: { item: Item; announce: Announce }) {
   return (
     <article className={`card-enter space-y-4 rounded-card border border-l-[3px] border-border bg-surface p-5 ${statusRule(item.bucket)}`}>
+      {item.project && <h3 className="font-mono text-body font-medium">{item.project}</h3>}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <StatusBadge bucket={item.bucket} />
         <PackageLine item={item} />
@@ -130,10 +131,7 @@ function FindingCard({ item, announce }: { item: Item; announce: Announce }) {
             {f.reason} <span className="text-meta text-muted">{f.summary ? `${f.summary} · ` : ""}<span className="font-mono">{f.osvId}</span></span>
           </p>
         ))}
-        <p className="text-meta text-muted">
-          {item.project && <>In <span className="font-mono">{item.project}</span>. </>}
-          {viaLine(item.pkg)}. {item.pkg.scope === "prod" ? "Shipped." : "Dev-only."}
-        </p>
+        <p className="text-meta text-muted">{viaLine(item.pkg)}. {item.pkg.scope === "prod" ? "Shipped." : "Dev-only."}</p>
       </div>
       <CommandBlock fix={item.fix} announce={announce} />
     </article>

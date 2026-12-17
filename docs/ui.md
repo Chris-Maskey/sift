@@ -200,7 +200,7 @@ Soft backgrounds: the same hue at `L 0.965, C 0.02` (light) and `L 0.25, C 0.03`
 | Icons | Kubai icons, line style, static | Status, copy |
 | GitHub mark | GitHub's official logo, inline SVG | "Sign in with GitHub", "Install on GitHub" |
 
-**`FindingCard`** shows: the package and `current → fixed` in mono, the project and path, the reason ("EPSS 23%" or "Known exploited (CISA KEV)"), and the `CommandBlock`. A 3px rule in the status color runs down the left side, with a `StatusBadge`.
+**`FindingCard`** shows: on Home, the project name first, in mono at body size and medium weight, so each card says where the problem is; then the package and `current → fixed` in mono, the reason ("EPSS 23%" or "Known exploited (CISA KEV)"), and the `CommandBlock`. A 3px rule in the status color runs down the left side, with a `StatusBadge`.
 
 **`CommandBlock`** uses `white-space: pre` and `overflow-x: auto` with a visible scrollbar, so long commands and multi-line `overrides` snippets work. The copy button sits at the top right, with `aria-label="Copy command"`. A polite live region says "Copied".
 

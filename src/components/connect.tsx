@@ -1,7 +1,7 @@
 import { useAction, useConvexAuth, useQuery } from "convex/react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../convex/_generated/api";
-import { INSTALL_URL, TopBar } from "./auth.tsx";
+import { GitHubMark, INSTALL_URL, TopBar } from "./auth.tsx";
 import { LoaderLine } from "./home.tsx";
 import { button } from "./primitives.tsx";
 
@@ -79,6 +79,7 @@ export function ConnectPage() {
           {ret.kind === "request" ? <p className="text-body">{REQUEST}</p> : null}
           {ret.kind === "failed" ? <p className="text-body">{FAILED}</p> : null}
           <a href={INSTALL_URL} className={button({ intent: "primary" })}>
+            <GitHubMark />
             Install on GitHub
           </a>
         </section>

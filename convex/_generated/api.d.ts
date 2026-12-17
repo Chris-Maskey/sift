@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as app from "../app.js";
 import type * as crons from "../crons.js";
 import type * as github from "../github.js";
 import type * as http from "../http.js";
@@ -23,6 +24,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  app: typeof app;
   crons: typeof crons;
   github: typeof github;
   http: typeof http;

@@ -138,12 +138,16 @@ export const projects = internalQuery({
   },
 });
 
+/** A project's stored package list, as the core's Package type. */
+export async function projectPackages(ctx: QueryCtx, projectId: Id<"projects">) {
+  return (await ctx.db.query("packages").withIndex("by_project", (q) => q.eq("projectId", projectId)).collect()).map(
+    ({ _id, _creationTime, projectId: _, ...pkg }) => pkg,
+  );
+}
+
 export const packages = internalQuery({
   args: { projectId: v.id("projects") },
-  handler: async (ctx, { projectId }) =>
-    (await ctx.db.query("packages").withIndex("by_project", (q) => q.eq("projectId", projectId)).collect()).map(
-      ({ _id, _creationTime, projectId: _, ...pkg }) => pkg,
-    ),
+  handler: (ctx, { projectId }) => projectPackages(ctx, projectId),
 });
 
 /** Every project of one user, across their installations. */

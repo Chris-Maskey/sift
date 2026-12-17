@@ -1,12 +1,11 @@
 import { v } from "convex/values";
-import { appJwt, installationToken, listLockfiles, listRepos, projectNames, readBlob, userInstallationIds } from "../src/core/github.ts";
+import { appJwt, installationToken, listLockfiles, listRepos, readBlob, userInstallationIds } from "../src/core/github.ts";
 import { isRecord } from "../src/core/graph.ts";
 import { SourceError } from "../src/core/sources.ts";
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
-import { type ActionCtx, action, env, internalAction, internalMutation, internalQuery, query } from "./_generated/server";
+import { type ActionCtx, action, env, internalAction, internalMutation, internalQuery } from "./_generated/server";
 import { deleteProjects, ingestLockfile } from "./projects";
-import { userProjects } from "./scan";
 import { clerkApi, saveUser } from "./users";
 
 /** The user's GitHub token, which Clerk keeps from the GitHub App sign-in. */
@@ -123,26 +122,5 @@ export const remove = internalMutation({
   handler: async (ctx, { installationId }) => {
     await deleteProjects(ctx, { installationId, keep: [] });
     await ctx.db.delete("installations", installationId);
-  },
-});
-
-/** What /connect shows: the signed-in user's installations and the lockfiles found so far. */
-export const status = query({
-  args: {},
-  handler: async (ctx) => {
-    const identity = await ctx.auth.getUserIdentity();
-    if (!identity) return null;
-    const user = await ctx.db.query("users").withIndex("by_clerk", (q) => q.eq("clerkId", identity.subject)).unique();
-    if (!user) return { installations: 0, reading: false, syncFailed: false, projects: [] };
-    const installations = await ctx.db.query("installations").withIndex("by_user", (q) => q.eq("userId", user._id)).collect();
-    const list = await userProjects(ctx, user._id);
-    const names = projectNames(list);
-    const projects = list.map((p, i) => ({ name: names[i] ?? p.repo, scanned: p.status.kind === "ok", reason: p.status.kind === "not_scanned" ? p.status.reason : undefined }));
-    return {
-      installations: installations.length,
-      reading: installations.some((i) => i.syncedAt === undefined && i.syncFailedAt === undefined),
-      syncFailed: installations.some((i) => i.syncFailedAt !== undefined),
-      projects,
-    };
   },
 });

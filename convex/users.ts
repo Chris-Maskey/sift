@@ -1,6 +1,6 @@
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
-import { type ActionCtx, action, env, internalMutation } from "./_generated/server";
+import { type ActionCtx, action, env, internalMutation, mutation } from "./_generated/server";
 
 /** GET from Clerk's Backend API with the secret key. Server only. */
 export async function clerkApi(path: string): Promise<unknown> {
@@ -49,6 +49,18 @@ export const upsert = internalMutation({
     const user = await ctx.db.query("users").withIndex("by_clerk", (q) => q.eq("clerkId", clerkId)).unique();
     if (!user) return void (await ctx.db.insert("users", { clerkId, email, allClearEmails: true, unsubscribeToken }));
     if (user.email !== email) await ctx.db.patch("users", user._id, { email });
+  },
+});
+
+/** The "Email me when all is clear" switch on /app. */
+export const setAllClearEmails = mutation({
+  args: { value: v.boolean() },
+  handler: async (ctx, { value }) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) throw new Error("Not signed in");
+    const user = await ctx.db.query("users").withIndex("by_clerk", (q) => q.eq("clerkId", identity.subject)).unique();
+    if (!user) throw new Error("No user row for this Clerk user");
+    await ctx.db.patch("users", user._id, { allClearEmails: value });
   },
 });
 

@@ -63,8 +63,13 @@ describe("connect and sync", () => {
 
     const [project] = await projects(t);
     expect(project).toMatchObject({ repo: "octo/api", path: "package-lock.json", blobSha: "blob1", status: { kind: "ok", manager: "npm" } });
-    const status = await asUser.query(api.github.status, {});
-    expect(status).toMatchObject({ installations: 1, reading: false, syncFailed: false, projects: [{ name: "api", scanned: true }] });
+    const home = await asUser.query(api.app.home, {});
+    expect(home).toMatchObject({ allClearEmails: true, installations: 1, reading: false, syncFailed: false, projects: [{ kind: "ok", name: "api", manager: "npm" }] });
+    expect(home?.projects[0]?.kind === "ok" && home.projects[0].packages).toHaveLength(8);
+
+    await asUser.mutation(api.users.setAllClearEmails, { value: false });
+    expect((await asUser.query(api.app.home, {}))?.allClearEmails).toBe(false);
+    expect(await t.query(api.app.home, {})).toBeNull();
 
     serve([...base, tree([])]);
     await t.action(internal.github.syncAll, {});

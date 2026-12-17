@@ -1,0 +1,1776 @@
+{
+ "http": [
+  {
+   "method": "GET",
+   "url": "https://api.github.com/repos/antfu-collective/ni/git/trees/d27dccd94e04acd1bef06e679f50cdca78c6a6eb?recursive=1",
+   "status": 200,
+   "json": {
+    "sha": "d27dccd94e04acd1bef06e679f50cdca78c6a6eb",
+    "url": "https://api.github.com/repos/made-in-common/ni/git/trees/d27dccd94e04acd1bef06e679f50cdca78c6a6eb",
+    "tree": [
+     {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "011da1d130b5692b31e8acac1992f9f3b56e79f3",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/011da1d130b5692b31e8acac1992f9f3b56e79f3"
+     },
+     {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4d10a8221be3773d721a1850f98bd084ff4f7029",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/4d10a8221be3773d721a1850f98bd084ff4f7029"
+     },
+     {
+      "path": ".github/workflows/publish-commit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab96c1db54e4653ebb1f96c8c41e8a7581e71d19",
+      "size": 445,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/ab96c1db54e4653ebb1f96c8c41e8a7581e71d19"
+     },
+     {
+      "path": ".github/workflows/release.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6877b3974ecbee9e266a2f6d753c8ec78d6422ca",
+      "size": 217,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/6877b3974ecbee9e266a2f6d753c8ec78d6422ca"
+     },
+     {
+      "path": ".github/workflows/test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2aa1c0a6f9136e8dfb09ea3c5dd3827b30cce37",
+      "size": 661,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/b2aa1c0a6f9136e8dfb09ea3c5dd3827b30cce37"
+     },
+     {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "995a0c04271381ef7149d7f55d6cf787d75cab2d",
+      "size": 348,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/995a0c04271381ef7149d7f55d6cf787d75cab2d"
+     },
+     {
+      "path": ".vscode",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "27685bd9cea12a0851d19e46760d8271d84af2c5",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/27685bd9cea12a0851d19e46760d8271d84af2c5"
+     },
+     {
+      "path": ".vscode/settings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5632ba7ffbb1db6f564e9872f403a07372bab32",
+      "size": 1090,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/c5632ba7ffbb1db6f564e9872f403a07372bab32"
+     },
+     {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a0000bb9122edf0552c6254d77b66c83e6365f1",
+      "size": 1094,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/8a0000bb9122edf0552c6254d77b66c83e6365f1"
+     },
+     {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1947c81f330894495d05a28d7fb0ca9bf03e1e9b",
+      "size": 11625,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/1947c81f330894495d05a28d7fb0ca9bf03e1e9b"
+     },
+     {
+      "path": "bin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9e6a20b6e5d665136f80d241656eba6fd4606b68",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/9e6a20b6e5d665136f80d241656eba6fd4606b68"
+     },
+     {
+      "path": "bin/na.mjs",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e129a915d27a9eb9d27a571f2aba237d39b4a7a2",
+      "size": 57,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e129a915d27a9eb9d27a571f2aba237d39b4a7a2"
+     },
+     {
+      "path": "bin/nci.mjs",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2767d46913ec712fe9cfc88287c68124e8d9633f",
+      "size": 58,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/2767d46913ec712fe9cfc88287c68124e8d9633f"
+     },
+     {
+      "path": "bin/nd.mjs",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "3cf2dfa6c8fce8f6448f83c0bcdb1d82878ebc3c",
+      "size": 57,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/3cf2dfa6c8fce8f6448f83c0bcdb1d82878ebc3c"
+     },
+     {
+      "path": "bin/ni.mjs",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5670184c28b18fb0e1d5d599abd508c96d9c7d7c",
+      "size": 57,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/5670184c28b18fb0e1d5d599abd508c96d9c7d7c"
+     },
+     {
+      "path": "bin/nlx.mjs",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e1d05b7a991041f0b5db0378c056176c9ba7407d",
+      "size": 58,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e1d05b7a991041f0b5db0378c056176c9ba7407d"
+     },
+     {
+      "path": "bin/nr.mjs",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "4647932afdec926f6ce1a09be4c2e1852df4afbf",
+      "size": 57,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/4647932afdec926f6ce1a09be4c2e1852df4afbf"
+     },
+     {
+      "path": "bin/nun.mjs",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "3d2900ff13e1f62f73d3b0c385527f65e66eac34",
+      "size": 58,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/3d2900ff13e1f62f73d3b0c385527f65e66eac34"
+     },
+     {
+      "path": "bin/nup.mjs",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "201e3ad05a8caa10deb4f91b6efe7d22f31cfd71",
+      "size": 58,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/201e3ad05a8caa10deb4f91b6efe7d22f31cfd71"
+     },
+     {
+      "path": "eslint.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ada352f5653719e20305886de15c318617857185",
+      "size": 181,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/ada352f5653719e20305886de15c318617857185"
+     },
+     {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94ff3dd574e4a16e0e58335836cba1ec7b024112",
+      "size": 2701,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/94ff3dd574e4a16e0e58335836cba1ec7b024112"
+     },
+     {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a69fa5780c08c12a4e6dbd1d2b5650d6945e2e2",
+      "size": 172316,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/8a69fa5780c08c12a4e6dbd1d2b5650d6945e2e2"
+     },
+     {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7222823c3bfc521f8c5c9bffce05e326e0a4bd3",
+      "size": 867,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e7222823c3bfc521f8c5c9bffce05e326e0a4bd3"
+     },
+     {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "153fb73af5234e306efe168052824274401b94fe",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/153fb73af5234e306efe168052824274401b94fe"
+     },
+     {
+      "path": "src/catalog",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "606d00cea3d25f2dcaec193c3f73f4802f808ed9",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/606d00cea3d25f2dcaec193c3f73f4802f808ed9"
+     },
+     {
+      "path": "src/catalog/bun.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32a2af50c83db3e5f9a4c73720e7d9a32744a7d1",
+      "size": 4494,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/32a2af50c83db3e5f9a4c73720e7d9a32744a7d1"
+     },
+     {
+      "path": "src/catalog/detect.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71a51a9e894e83d18dd6ded6db2085dc423db34e",
+      "size": 495,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/71a51a9e894e83d18dd6ded6db2085dc423db34e"
+     },
+     {
+      "path": "src/catalog/handler.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ee333e52faa2f76d7c677d46b61a4e18b2b2323",
+      "size": 7153,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/9ee333e52faa2f76d7c677d46b61a4e18b2b2323"
+     },
+     {
+      "path": "src/catalog/package-json.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a1e573102a06a3bc4951486d55e148ce00073b2",
+      "size": 921,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/2a1e573102a06a3bc4951486d55e148ce00073b2"
+     },
+     {
+      "path": "src/catalog/pnpm.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "144e32e4c5e4f83aee1f7af7e108366aa631a616",
+      "size": 2318,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/144e32e4c5e4f83aee1f7af7e108366aa631a616"
+     },
+     {
+      "path": "src/catalog/prompt.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc7d13225d8af9d37b7e951c34363e74ad564725",
+      "size": 3133,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/cc7d13225d8af9d37b7e951c34363e74ad564725"
+     },
+     {
+      "path": "src/catalog/range-prefix.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c33055bd203b1ede833a76718b98e774edd66ef",
+      "size": 2743,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/1c33055bd203b1ede833a76718b98e774edd66ef"
+     },
+     {
+      "path": "src/catalog/spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f27ce2326d9b87da0ab6c6a70591690d9d142ec0",
+      "size": 1355,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/f27ce2326d9b87da0ab6c6a70591690d9d142ec0"
+     },
+     {
+      "path": "src/catalog/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54bd6e85157a0f61c2d1924aeec19ed62965594e",
+      "size": 648,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/54bd6e85157a0f61c2d1924aeec19ed62965594e"
+     },
+     {
+      "path": "src/catalog/yarn.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da8f5dd40e349b232bf26c4e3118298661cd0f2d",
+      "size": 2296,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/da8f5dd40e349b232bf26c4e3118298661cd0f2d"
+     },
+     {
+      "path": "src/commands",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "654c3c3739d9e4fa56e0c82d711b145bfbac6d67",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/654c3c3739d9e4fa56e0c82d711b145bfbac6d67"
+     },
+     {
+      "path": "src/commands/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7389c0d1a557a2c4abf40c0ebf60fdb58150cdb2",
+      "size": 25,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7389c0d1a557a2c4abf40c0ebf60fdb58150cdb2"
+     },
+     {
+      "path": "src/commands/na.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60bb9547d93439b10fdbc6d3940d810ae311851e",
+      "size": 87,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/60bb9547d93439b10fdbc6d3940d810ae311851e"
+     },
+     {
+      "path": "src/commands/nci.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f442bfb6b3855235207e9f337d7b6b96e9b097fe",
+      "size": 193,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/f442bfb6b3855235207e9f337d7b6b96e9b097fe"
+     },
+     {
+      "path": "src/commands/nd.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24b151b8dedfc3a20c45611ba6c9d060f5fca00d",
+      "size": 87,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/24b151b8dedfc3a20c45611ba6c9d060f5fca00d"
+     },
+     {
+      "path": "src/commands/ni.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e82825d7abc9bbb28d9e931711027b95f60ae10f",
+      "size": 2682,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e82825d7abc9bbb28d9e931711027b95f60ae10f"
+     },
+     {
+      "path": "src/commands/nlx.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f0bdbf66205fa04c94e0b44843bcc24ff36d962",
+      "size": 89,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/4f0bdbf66205fa04c94e0b44843bcc24ff36d962"
+     },
+     {
+      "path": "src/commands/nr.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5a2eb04bdde52a7ef2cedb4da0487ebeca1fdbf",
+      "size": 4627,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e5a2eb04bdde52a7ef2cedb4da0487ebeca1fdbf"
+     },
+     {
+      "path": "src/commands/nun.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6db81d5fdec009b0bf88734512c6e7fb72e8bcd0",
+      "size": 1782,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/6db81d5fdec009b0bf88734512c6e7fb72e8bcd0"
+     },
+     {
+      "path": "src/commands/nup.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6151aa2eb4abaad119802e482c018bee66befd1",
+      "size": 89,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/c6151aa2eb4abaad119802e482c018bee66befd1"
+     },
+     {
+      "path": "src/completion.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f5e373ff14014279f090800220263c357050e3a",
+      "size": 1384,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/8f5e373ff14014279f090800220263c357050e3a"
+     },
+     {
+      "path": "src/config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47bd89f367265f97ddef2811ba0b79166be9ddf1",
+      "size": 4083,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/47bd89f367265f97ddef2811ba0b79166be9ddf1"
+     },
+     {
+      "path": "src/detect.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70c748992fcaa1275093043e7ec5f4f263511ed3",
+      "size": 2219,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/70c748992fcaa1275093043e7ec5f4f263511ed3"
+     },
+     {
+      "path": "src/environment.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "287ef63eb890d703ae6f3883da0c1ea538ca4298",
+      "size": 355,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/287ef63eb890d703ae6f3883da0c1ea538ca4298"
+     },
+     {
+      "path": "src/fetch.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f59c120053aada42f47f144151c42b8337c5cb1",
+      "size": 1172,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/3f59c120053aada42f47f144151c42b8337c5cb1"
+     },
+     {
+      "path": "src/fs.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24d1d99aef0f861fef9477076e284ca08edade69",
+      "size": 1851,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/24d1d99aef0f861fef9477076e284ca08edade69"
+     },
+     {
+      "path": "src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67f7255147b58319755c3ce5ccd32a0327b5c611",
+      "size": 225,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/67f7255147b58319755c3ce5ccd32a0327b5c611"
+     },
+     {
+      "path": "src/monorepo.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8a3db354c74f023d6c1df941d409a767b0ef69c",
+      "size": 2660,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/c8a3db354c74f023d6c1df941d409a767b0ef69c"
+     },
+     {
+      "path": "src/package.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cb43fdf0378f148163268c02acd70e8a6c60cc7",
+      "size": 1460,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/1cb43fdf0378f148163268c02acd70e8a6c60cc7"
+     },
+     {
+      "path": "src/parse.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6477e7bb257ea3cd94dd3cae62fd1d2cd3869a8",
+      "size": 4681,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/a6477e7bb257ea3cd94dd3cae62fd1d2cd3869a8"
+     },
+     {
+      "path": "src/runner.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbb7c4c73b19712cb0e453ce3793b021c36b34ab",
+      "size": 7748,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/fbb7c4c73b19712cb0e453ce3793b021c36b34ab"
+     },
+     {
+      "path": "src/storage.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d94762fdceb09ef836d9f9301fa0776d8717edb",
+      "size": 721,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/2d94762fdceb09ef836d9f9301fa0776d8717edb"
+     },
+     {
+      "path": "src/utils.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e0bc110303276a241e941ffde50e6d3ea51b731",
+      "size": 2973,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/5e0bc110303276a241e941ffde50e6d3ea51b731"
+     },
+     {
+      "path": "taze.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcf4217286f8c90152e6eb7b7304b6c77bbb478f",
+      "size": 113,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/fcf4217286f8c90152e6eb7b7304b6c77bbb478f"
+     },
+     {
+      "path": "test",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a2d98fe99bee19a5e3df89f5711d8a70abbe0c02",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/a2d98fe99bee19a5e3df89f5711d8a70abbe0c02"
+     },
+     {
+      "path": "test/config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dca4f0dd226ab01443de9e4a97506d1ae5892b15",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/dca4f0dd226ab01443de9e4a97506d1ae5892b15"
+     },
+     {
+      "path": "test/config/.nirc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8ef7c9b9f1becb466c3523714ca71bf0fc2dd74",
+      "size": 47,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/d8ef7c9b9f1becb466c3523714ca71bf0fc2dd74"
+     },
+     {
+      "path": "test/config/.nirc-catalog-existing",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84236acb13399f273bdbfd2becd7c31f77a7f899",
+      "size": 17,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/84236acb13399f273bdbfd2becd7c31f77a7f899"
+     },
+     {
+      "path": "test/config/config.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c414b21afb936db6524e4d78924c7de928c2c0d",
+      "size": 2941,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/6c414b21afb936db6524e4d78924c7de928c2c0d"
+     },
+     {
+      "path": "test/config/warnings.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b3a39e632c517b97164b519618a26a11d9cd6f1",
+      "size": 3031,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/1b3a39e632c517b97164b519618a26a11d9cd6f1"
+     },
+     {
+      "path": "test/fixtures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ac9eceebccbb1ec0b32e003f62c9f34c80e2f35e",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/ac9eceebccbb1ec0b32e003f62c9f34c80e2f35e"
+     },
+     {
+      "path": "test/fixtures/catalog",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7bba08eb4471ed01f9a1baa3ad45371a5306a064",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/7bba08eb4471ed01f9a1baa3ad45371a5306a064"
+     },
+     {
+      "path": "test/fixtures/catalog/bun-default-only",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8c4ffc44cc574fd0ecc25eac5e6cf81b763040b1",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/8c4ffc44cc574fd0ecc25eac5e6cf81b763040b1"
+     },
+     {
+      "path": "test/fixtures/catalog/bun-default-only/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0249dde8b88b640d8bb39957271002ec302c9e2d",
+      "size": 223,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/0249dde8b88b640d8bb39957271002ec302c9e2d"
+     },
+     {
+      "path": "test/fixtures/catalog/bun-top-level",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1c4c460afd618da54f41833546abf4171248275e",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/1c4c460afd618da54f41833546abf4171248275e"
+     },
+     {
+      "path": "test/fixtures/catalog/bun-top-level/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b7291fdb6e5646c4bf30aebe1a1d7dff41bc222",
+      "size": 234,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/5b7291fdb6e5646c4bf30aebe1a1d7dff41bc222"
+     },
+     {
+      "path": "test/fixtures/catalog/bun",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c8f4233212c7fdb52f83b0747bb061d2cf7419ca",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/c8f4233212c7fdb52f83b0747bb061d2cf7419ca"
+     },
+     {
+      "path": "test/fixtures/catalog/bun/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ade4e7add36337f0f9e2204129696adf894399f3",
+      "size": 327,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/ade4e7add36337f0f9e2204129696adf894399f3"
+     },
+     {
+      "path": "test/fixtures/catalog/bun/packages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "14514ccfe6af26878316e343fad2587dbe3b10c1",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/14514ccfe6af26878316e343fad2587dbe3b10c1"
+     },
+     {
+      "path": "test/fixtures/catalog/bun/packages/app",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fcb724a714df4d9bb49f495ecb377cd14c8e7bfc",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/fcb724a714df4d9bb49f495ecb377cd14c8e7bfc"
+     },
+     {
+      "path": "test/fixtures/catalog/bun/packages/app/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "342134d1efe6246751861e27ad79174a85fcb043",
+      "size": 66,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/342134d1efe6246751861e27ad79174a85fcb043"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm-default-only",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f7d736c2f7eb1c97841958323fff0b219ee53e5c",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/f7d736c2f7eb1c97841958323fff0b219ee53e5c"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm-default-only/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ed871e7841f3aa85faa921a84bae083836a43a1",
+      "size": 80,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7ed871e7841f3aa85faa921a84bae083836a43a1"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm-default-only/pnpm-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0a073a9c139532d0cc2b381cad8a03e56276dea",
+      "size": 23,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/b0a073a9c139532d0cc2b381cad8a03e56276dea"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm-default-only/pnpm-workspace.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e30f104c2575ac50909c36d059597916ac109dca",
+      "size": 71,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e30f104c2575ac50909c36d059597916ac109dca"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "edd0c1c92f6c3cce545c791844fa105fbbb9e291",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/edd0c1c92f6c3cce545c791844fa105fbbb9e291"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebfa23c8515f4a71bab6888d580f10ec69de59e9",
+      "size": 72,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/ebfa23c8515f4a71bab6888d580f10ec69de59e9"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm/packages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "14514ccfe6af26878316e343fad2587dbe3b10c1",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/14514ccfe6af26878316e343fad2587dbe3b10c1"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm/packages/app",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fcb724a714df4d9bb49f495ecb377cd14c8e7bfc",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/fcb724a714df4d9bb49f495ecb377cd14c8e7bfc"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm/packages/app/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "342134d1efe6246751861e27ad79174a85fcb043",
+      "size": 66,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/342134d1efe6246751861e27ad79174a85fcb043"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm/pnpm-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0a073a9c139532d0cc2b381cad8a03e56276dea",
+      "size": 23,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/b0a073a9c139532d0cc2b381cad8a03e56276dea"
+     },
+     {
+      "path": "test/fixtures/catalog/pnpm/pnpm-workspace.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acba7be1a23bce08c7b6650145e2562cdd83e8bf",
+      "size": 150,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/acba7be1a23bce08c7b6650145e2562cdd83e8bf"
+     },
+     {
+      "path": "test/fixtures/catalog/yarn-default-only",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "14203092ff8159c9cbf5321dc44030f55c85d1ac",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/14203092ff8159c9cbf5321dc44030f55c85d1ac"
+     },
+     {
+      "path": "test/fixtures/catalog/yarn-default-only/.yarnrc.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52f301e7cee9d3ab110961e479d78bf533cf9f32",
+      "size": 53,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/52f301e7cee9d3ab110961e479d78bf533cf9f32"
+     },
+     {
+      "path": "test/fixtures/catalog/yarn-default-only/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c8df0770227ae0f407d8eb29166ef657afeda30",
+      "size": 128,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7c8df0770227ae0f407d8eb29166ef657afeda30"
+     },
+     {
+      "path": "test/fixtures/lockfile",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f76eb2f7d831f5c9dec4bb4eb2df5b8125fe5427",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/f76eb2f7d831f5c9dec4bb4eb2df5b8125fe5427"
+     },
+     {
+      "path": "test/fixtures/lockfile/aube",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "13ae486f93401c593ee9a32ef05956954620ac75",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/13ae486f93401c593ee9a32ef05956954620ac75"
+     },
+     {
+      "path": "test/fixtures/lockfile/aube/aube-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/lockfile/bun",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e1344bc74cf3ff2696e07dab9b720af2f3b6b27f",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/e1344bc74cf3ff2696e07dab9b720af2f3b6b27f"
+     },
+     {
+      "path": "test/fixtures/lockfile/bun/bun.lockb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/lockfile/deno",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "59f8d789331ab30212bf20f0aea4a845a6db7513",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/59f8d789331ab30212bf20f0aea4a845a6db7513"
+     },
+     {
+      "path": "test/fixtures/lockfile/deno/deno.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/lockfile/npm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6b6c70b4814d03314ad7aa6a3403b207bab77a88",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/6b6c70b4814d03314ad7aa6a3403b207bab77a88"
+     },
+     {
+      "path": "test/fixtures/lockfile/npm/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/lockfile/nub",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5ea72e8d9db9a52f82062625390c56465fb2f5b2",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/5ea72e8d9db9a52f82062625390c56465fb2f5b2"
+     },
+     {
+      "path": "test/fixtures/lockfile/nub/nub.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/8b137891791fe96927ad78e64b0aad7bded08bdc"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm-rush",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "111800d0c9cd4d811d6bed31b94dd16bebe80f55",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/111800d0c9cd4d811d6bed31b94dd16bebe80f55"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm-rush/common",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "85e3a792828f998bea80b141b464fec7e45cb847",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/85e3a792828f998bea80b141b464fec7e45cb847"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm-rush/common/config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8690f2db393d53de273bc514befe2a5d4fc7ba91",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/8690f2db393d53de273bc514befe2a5d4fc7ba91"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm-rush/common/config/rush",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a9a8fcb5c002796636b9c6f3bba17212ff514af8",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/a9a8fcb5c002796636b9c6f3bba17212ff514af8"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm-rush/common/config/rush/pnpm-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm-rush/rush.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "774987a089198aefe924312ebe50f099d2339861",
+      "size": 76,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/774987a089198aefe924312ebe50f099d2339861"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a9a8fcb5c002796636b9c6f3bba17212ff514af8",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/a9a8fcb5c002796636b9c6f3bba17212ff514af8"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm/pnpm-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm@6",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a9a8fcb5c002796636b9c6f3bba17212ff514af8",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/a9a8fcb5c002796636b9c6f3bba17212ff514af8"
+     },
+     {
+      "path": "test/fixtures/lockfile/pnpm@6/pnpm-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/lockfile/unknown",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0e6509e5f5986340c1722ba197df8d6dfdc4a5a1",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/0e6509e5f5986340c1722ba197df8d6dfdc4a5a1"
+     },
+     {
+      "path": "test/fixtures/lockfile/unknown/future-package-manager.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "size": 3,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/0967ef424bce6791893e9a57bb952f80fd536e93"
+     },
+     {
+      "path": "test/fixtures/lockfile/yarn",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3c05598a7360c83822348bb917781d060ac20d52",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/3c05598a7360c83822348bb917781d060ac20d52"
+     },
+     {
+      "path": "test/fixtures/lockfile/yarn/yarn.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/lockfile/yarn@berry",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3c05598a7360c83822348bb917781d060ac20d52",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/3c05598a7360c83822348bb917781d060ac20d52"
+     },
+     {
+      "path": "test/fixtures/lockfile/yarn@berry/yarn.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+     },
+     {
+      "path": "test/fixtures/packager",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "989d9a0f68e1b80bcf556612be23e7038f59592f",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/989d9a0f68e1b80bcf556612be23e7038f59592f"
+     },
+     {
+      "path": "test/fixtures/packager/aube",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f386b3614bded2b338ea5b66b72a6b9692897033",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/f386b3614bded2b338ea5b66b72a6b9692897033"
+     },
+     {
+      "path": "test/fixtures/packager/aube/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1e0caa39817bb7fe6c1bd06aaedff8f9548bd33",
+      "size": 33,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e1e0caa39817bb7fe6c1bd06aaedff8f9548bd33"
+     },
+     {
+      "path": "test/fixtures/packager/bun",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2363a563bacfc780af84d3153db8c256398c3199",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/2363a563bacfc780af84d3153db8c256398c3199"
+     },
+     {
+      "path": "test/fixtures/packager/bun/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02aefc50b092919d3f7a15c6a493ea47c286cdc3",
+      "size": 32,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/02aefc50b092919d3f7a15c6a493ea47c286cdc3"
+     },
+     {
+      "path": "test/fixtures/packager/deno",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed9b465ac8513f24df08595852b2f60d67a2771d",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/ed9b465ac8513f24df08595852b2f60d67a2771d"
+     },
+     {
+      "path": "test/fixtures/packager/deno/deno.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "size": 3,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/0967ef424bce6791893e9a57bb952f80fd536e93"
+     },
+     {
+      "path": "test/fixtures/packager/npm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6ac38e06a5e43765d0d30f09fa92da4137f7e11f",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/6ac38e06a5e43765d0d30f09fa92da4137f7e11f"
+     },
+     {
+      "path": "test/fixtures/packager/npm/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dedd3ce885860c465a6d822c0dfd908f84f56686",
+      "size": 32,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/dedd3ce885860c465a6d822c0dfd908f84f56686"
+     },
+     {
+      "path": "test/fixtures/packager/nub",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aca93c37585fcfbf6c54cd288a8cc80fee5156e7",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/aca93c37585fcfbf6c54cd288a8cc80fee5156e7"
+     },
+     {
+      "path": "test/fixtures/packager/nub/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b9233660d8e678fe4be960c6abffc13608d73cc",
+      "size": 36,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/6b9233660d8e678fe4be960c6abffc13608d73cc"
+     },
+     {
+      "path": "test/fixtures/packager/pnpm-rush",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "631b834e5f0c8402df4744b1c246150e0e6177bf",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/631b834e5f0c8402df4744b1c246150e0e6177bf"
+     },
+     {
+      "path": "test/fixtures/packager/pnpm-rush/rush.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "774987a089198aefe924312ebe50f099d2339861",
+      "size": 76,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/774987a089198aefe924312ebe50f099d2339861"
+     },
+     {
+      "path": "test/fixtures/packager/pnpm-version-range",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "85cbb3f2aa9df2e04e309a087b2841aa52b94284",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/85cbb3f2aa9df2e04e309a087b2841aa52b94284"
+     },
+     {
+      "path": "test/fixtures/packager/pnpm-version-range/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ada8c563d1421feab1e9c32715238a024581c5a4",
+      "size": 38,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/ada8c563d1421feab1e9c32715238a024581c5a4"
+     },
+     {
+      "path": "test/fixtures/packager/pnpm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "964ffec359d746e680641747cd3a01589eb21570",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/964ffec359d746e680641747cd3a01589eb21570"
+     },
+     {
+      "path": "test/fixtures/packager/pnpm/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f6782f493ba318c95fd21b88c0bc8257cff6256",
+      "size": 33,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7f6782f493ba318c95fd21b88c0bc8257cff6256"
+     },
+     {
+      "path": "test/fixtures/packager/pnpm@6",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c1641124b046af21a92adaf854cd022788fc40be",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/c1641124b046af21a92adaf854cd022788fc40be"
+     },
+     {
+      "path": "test/fixtures/packager/pnpm@6/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92c2681ca47ba55798b3af59628da1cf53d13568",
+      "size": 33,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/92c2681ca47ba55798b3af59628da1cf53d13568"
+     },
+     {
+      "path": "test/fixtures/packager/unknown",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d27dc22a8a6401ce2da4b178af5eedbc56b34d9e",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/d27dc22a8a6401ce2da4b178af5eedbc56b34d9e"
+     },
+     {
+      "path": "test/fixtures/packager/unknown/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a94fef91cc6947b27cdaab493228baf911c350bd",
+      "size": 49,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/a94fef91cc6947b27cdaab493228baf911c350bd"
+     },
+     {
+      "path": "test/fixtures/packager/yarn",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d3dd293a0d75963a4556a152741cf8242d82d66f",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/d3dd293a0d75963a4556a152741cf8242d82d66f"
+     },
+     {
+      "path": "test/fixtures/packager/yarn/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d40a5aa8d35fa5d2c4b76511412fd8d442a82ecd",
+      "size": 33,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/d40a5aa8d35fa5d2c4b76511412fd8d442a82ecd"
+     },
+     {
+      "path": "test/fixtures/packager/yarn@berry",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a56de41c2caa9a2b4af191d28be4d3811e7c1ed0",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/a56de41c2caa9a2b4af191d28be4d3811e7c1ed0"
+     },
+     {
+      "path": "test/fixtures/packager/yarn@berry/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "648f65d22fcb4eb5ed934bf62a08bb896b5322e9",
+      "size": 33,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/648f65d22fcb4eb5ed934bf62a08bb896b5322e9"
+     },
+     {
+      "path": "test/na",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a9ef937f92480ab5f43f4a140ca8988dbc390b94",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/a9ef937f92480ab5f43f4a140ca8988dbc390b94"
+     },
+     {
+      "path": "test/na/aube.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f1844196007fed6722fff392e05632b760d61ac",
+      "size": 425,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/9f1844196007fed6722fff392e05632b760d61ac"
+     },
+     {
+      "path": "test/na/bun.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a061da5409151186ff4e0d668f266c28f41cc2c",
+      "size": 421,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/0a061da5409151186ff4e0d668f266c28f41cc2c"
+     },
+     {
+      "path": "test/na/deno.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc3f85dd5e4d58a41a3d2eff24bddfac1b2fb42a",
+      "size": 572,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/cc3f85dd5e4d58a41a3d2eff24bddfac1b2fb42a"
+     },
+     {
+      "path": "test/na/npm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "880d0ba050afb277f023094b71c441179e12c85d",
+      "size": 421,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/880d0ba050afb277f023094b71c441179e12c85d"
+     },
+     {
+      "path": "test/na/nub.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb082b7b2e25ba74cbf2ddfb5a2224427d3d3081",
+      "size": 421,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/cb082b7b2e25ba74cbf2ddfb5a2224427d3d3081"
+     },
+     {
+      "path": "test/na/pnpm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a62be5371b8b28c1f7d92dbed638ff1ade0be569",
+      "size": 425,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/a62be5371b8b28c1f7d92dbed638ff1ade0be569"
+     },
+     {
+      "path": "test/na/yarn.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c8c0200c78334be5703079c526bb1f107b03974",
+      "size": 425,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7c8c0200c78334be5703079c526bb1f107b03974"
+     },
+     {
+      "path": "test/na/yarn@berry.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53d14edbe116e7927643a1c1dfa7e17a43f898b5",
+      "size": 431,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/53d14edbe116e7927643a1c1dfa7e17a43f898b5"
+     },
+     {
+      "path": "test/nci",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e8ded8058a67bce41398fdb423db2bf5d7c6ac65",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/e8ded8058a67bce41398fdb423db2bf5d7c6ac65"
+     },
+     {
+      "path": "test/nci/aube.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3aeba6b3128970ed66576878d0abffba41d6c8b8",
+      "size": 507,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/3aeba6b3128970ed66576878d0abffba41d6c8b8"
+     },
+     {
+      "path": "test/nci/nub.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf710687451d13f0b25812b423fb239479178702",
+      "size": 504,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/cf710687451d13f0b25812b423fb239479178702"
+     },
+     {
+      "path": "test/nd",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b461b79e55275d2a3df5313dae61f4ab6a935025",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/b461b79e55275d2a3df5313dae61f4ab6a935025"
+     },
+     {
+      "path": "test/nd/aube.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fac9fc9f416bcd6c314da724c99216c69a5fb26",
+      "size": 398,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/0fac9fc9f416bcd6c314da724c99216c69a5fb26"
+     },
+     {
+      "path": "test/nd/nub.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ec16a16a71c9ff13fe33821368765b19f7a163",
+      "size": 395,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/92ec16a16a71c9ff13fe33821368765b19f7a163"
+     },
+     {
+      "path": "test/ng.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d37ba64ecc6eff1f59578605300d0b872b34a68",
+      "size": 212,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/2d37ba64ecc6eff1f59578605300d0b872b34a68"
+     },
+     {
+      "path": "test/ni",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d5653e9871cad1eb6b8e51f9f4d1d34d3fbb0857",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/d5653e9871cad1eb6b8e51f9f4d1d34d3fbb0857"
+     },
+     {
+      "path": "test/ni/aube.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19443e3880f5e0ff3f00edd2561a205365aaca67",
+      "size": 950,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/19443e3880f5e0ff3f00edd2561a205365aaca67"
+     },
+     {
+      "path": "test/ni/bun.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b2b9c79b88f60643e033ec226ce9c2e29b8579c",
+      "size": 775,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/4b2b9c79b88f60643e033ec226ce9c2e29b8579c"
+     },
+     {
+      "path": "test/ni/catalog.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6702ded4d8983c8b62050b1a4b19564242d75fb",
+      "size": 6139,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/d6702ded4d8983c8b62050b1a4b19564242d75fb"
+     },
+     {
+      "path": "test/ni/deno.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18d2d2fd806799574ef871ca360818cb85d4ef06",
+      "size": 793,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/18d2d2fd806799574ef871ca360818cb85d4ef06"
+     },
+     {
+      "path": "test/ni/interactive.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c838939805fba856f264e8b63dc937a25aa28a0",
+      "size": 4098,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/1c838939805fba856f264e8b63dc937a25aa28a0"
+     },
+     {
+      "path": "test/ni/npm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86d7715092225234387d757f14e72c4cb738e149",
+      "size": 728,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/86d7715092225234387d757f14e72c4cb738e149"
+     },
+     {
+      "path": "test/ni/nub.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "499048e01f27f60403022766a92a7e262e2d052f",
+      "size": 939,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/499048e01f27f60403022766a92a7e262e2d052f"
+     },
+     {
+      "path": "test/ni/pnpm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2540bb5ff549862222c008cfbdbdf18a53ec61a",
+      "size": 874,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e2540bb5ff549862222c008cfbdbdf18a53ec61a"
+     },
+     {
+      "path": "test/ni/yarn.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "873210f3a39ec80628bf369489cece0d645f2506",
+      "size": 817,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/873210f3a39ec80628bf369489cece0d645f2506"
+     },
+     {
+      "path": "test/ni/yarn@berry.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7ec36f9e6755144febe830cf12a612e91f160fd",
+      "size": 804,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/a7ec36f9e6755144febe830cf12a612e91f160fd"
+     },
+     {
+      "path": "test/nlx",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d7aba0236cb936ea2d0fd2bac142c1ff1eae6af6",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/d7aba0236cb936ea2d0fd2bac142c1ff1eae6af6"
+     },
+     {
+      "path": "test/nlx/aube.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b9d3c51f5ce49d32e68c61f6bbed049dcea51a4",
+      "size": 588,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/3b9d3c51f5ce49d32e68c61f6bbed049dcea51a4"
+     },
+     {
+      "path": "test/nlx/bun.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38c9e098bf672076e957f57a33dc05d0abf45c47",
+      "size": 491,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/38c9e098bf672076e957f57a33dc05d0abf45c47"
+     },
+     {
+      "path": "test/nlx/deno.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9d9bc96f5e23d9bbe960a06d59240b77d7cce5a",
+      "size": 622,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/f9d9bc96f5e23d9bbe960a06d59240b77d7cce5a"
+     },
+     {
+      "path": "test/nlx/npm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9434ef88de74d701ea93d2834250f407b02ac9e",
+      "size": 485,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/f9434ef88de74d701ea93d2834250f407b02ac9e"
+     },
+     {
+      "path": "test/nlx/nub.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "080b22e54ab80e9a230d48503c7104b06d5a892e",
+      "size": 488,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/080b22e54ab80e9a230d48503c7104b06d5a892e"
+     },
+     {
+      "path": "test/nlx/pnpm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89b47d38923a9b72efdea4c8324dc8f130becf97",
+      "size": 592,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/89b47d38923a9b72efdea4c8324dc8f130becf97"
+     },
+     {
+      "path": "test/nlx/yarn.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2cfa3b4337577bcf9e6f7cc81028111707991da",
+      "size": 585,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/b2cfa3b4337577bcf9e6f7cc81028111707991da"
+     },
+     {
+      "path": "test/nlx/yarn@berry.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f54f1d7dfe0862fc3bf5fbf17d164e34c9af4ffc",
+      "size": 598,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/f54f1d7dfe0862fc3bf5fbf17d164e34c9af4ffc"
+     },
+     {
+      "path": "test/nr",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "67d34292fb5017a1f3c8d84e280d15a127c099b2",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/67d34292fb5017a1f3c8d84e280d15a127c099b2"
+     },
+     {
+      "path": "test/nr/aube.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca8916a7c59fb01b96ab9f83ec704ba6f6a64cd2",
+      "size": 600,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/ca8916a7c59fb01b96ab9f83ec704ba6f6a64cd2"
+     },
+     {
+      "path": "test/nr/bun.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca5f21d3869dd7f419946f38b59b05501aefc66f",
+      "size": 759,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/ca5f21d3869dd7f419946f38b59b05501aefc66f"
+     },
+     {
+      "path": "test/nr/completion.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a96e8d45b085f69149c3eb691461798b2c7c6c0d",
+      "size": 800,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/a96e8d45b085f69149c3eb691461798b2c7c6c0d"
+     },
+     {
+      "path": "test/nr/deno.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34f261a0eac83020e99fd25cc16a00863dda5e15",
+      "size": 605,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/34f261a0eac83020e99fd25cc16a00863dda5e15"
+     },
+     {
+      "path": "test/nr/nodeRunAgent.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f95c78560b09838120e3d86ca88d9e0e13e5c13",
+      "size": 1536,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/8f95c78560b09838120e3d86ca88d9e0e13e5c13"
+     },
+     {
+      "path": "test/nr/npm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c879c5b6d60d93112052bbbd7e792da5c9128655",
+      "size": 1269,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/c879c5b6d60d93112052bbbd7e792da5c9128655"
+     },
+     {
+      "path": "test/nr/nub.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46bb13f46203621c89d2a8304aa6c5aaaccff6ae",
+      "size": 594,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/46bb13f46203621c89d2a8304aa6c5aaaccff6ae"
+     },
+     {
+      "path": "test/nr/pnpm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07c33ee103e363de88f25db70632ba4d0e366867",
+      "size": 867,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/07c33ee103e363de88f25db70632ba4d0e366867"
+     },
+     {
+      "path": "test/nr/yarn.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2df8ed35e9905a8720aafa4b776abc68818114a7",
+      "size": 749,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/2df8ed35e9905a8720aafa4b776abc68818114a7"
+     },
+     {
+      "path": "test/nr/yarn@berry.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f772894054f11807e6aa84a32f3d6918bad4c5b7",
+      "size": 608,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/f772894054f11807e6aa84a32f3d6918bad4c5b7"
+     },
+     {
+      "path": "test/nun",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b59faf00ad3d1558cac1789b92e122710b51b2e5",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/b59faf00ad3d1558cac1789b92e122710b51b2e5"
+     },
+     {
+      "path": "test/nun/aube.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a602f0918bb335e4b01eb260ca6de34626533fb",
+      "size": 584,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/1a602f0918bb335e4b01eb260ca6de34626533fb"
+     },
+     {
+      "path": "test/nun/bun.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df8874dae7e0a2bf0ab13d028fc5a14871bd4ce0",
+      "size": 509,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/df8874dae7e0a2bf0ab13d028fc5a14871bd4ce0"
+     },
+     {
+      "path": "test/nun/deno.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bac829492ac49c9da0c309b97db819b157dd4f70",
+      "size": 579,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/bac829492ac49c9da0c309b97db819b157dd4f70"
+     },
+     {
+      "path": "test/nun/npm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e87cd4d66aa7bda1ab64fea4b9b665691d06223d",
+      "size": 589,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/e87cd4d66aa7bda1ab64fea4b9b665691d06223d"
+     },
+     {
+      "path": "test/nun/nub.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de0006fd728d43bb443622e30e0799bc6c54c849",
+      "size": 579,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/de0006fd728d43bb443622e30e0799bc6c54c849"
+     },
+     {
+      "path": "test/nun/pnpm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85aec5d3e36e71713dd742e0e74250aad38126cf",
+      "size": 582,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/85aec5d3e36e71713dd742e0e74250aad38126cf"
+     },
+     {
+      "path": "test/nun/yarn.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80ede1d860f8f6cca753fda01165ef825967b0f5",
+      "size": 592,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/80ede1d860f8f6cca753fda01165ef825967b0f5"
+     },
+     {
+      "path": "test/nun/yarn@berry.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cb2fe4a8f148045221ea1573f4672e30c851f18",
+      "size": 590,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/5cb2fe4a8f148045221ea1573f4672e30c851f18"
+     },
+     {
+      "path": "test/nup",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8ba37a2657b589f37c6bc6040677f817b57299e3",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/8ba37a2657b589f37c6bc6040677f817b57299e3"
+     },
+     {
+      "path": "test/nup/aube.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fb3d8bbb1e68bc1f78883a44d24e36cb957c26d",
+      "size": 472,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/6fb3d8bbb1e68bc1f78883a44d24e36cb957c26d"
+     },
+     {
+      "path": "test/nup/bun.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bde2824af0504e0ba84eb899ac89a43f1f543a2c",
+      "size": 475,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/bde2824af0504e0ba84eb899ac89a43f1f543a2c"
+     },
+     {
+      "path": "test/nup/deno.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8242d8e473e2e99ec8d25533534f32622bad5d50",
+      "size": 499,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/8242d8e473e2e99ec8d25533534f32622bad5d50"
+     },
+     {
+      "path": "test/nup/npm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cacec091488019b9a01b8106c8e13cf1428fa66",
+      "size": 353,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7cacec091488019b9a01b8106c8e13cf1428fa66"
+     },
+     {
+      "path": "test/nup/nub.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b704b4113191f0d99876460705eae793f0337257",
+      "size": 468,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/b704b4113191f0d99876460705eae793f0337257"
+     },
+     {
+      "path": "test/nup/pnpm.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bbd2fc1b6f1d6c00bfadac7f518543213f3d6c7",
+      "size": 472,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7bbd2fc1b6f1d6c00bfadac7f518543213f3d6c7"
+     },
+     {
+      "path": "test/nup/yarn.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d731f109196ae4d9e1f12e1ac41383705cf4338",
+      "size": 493,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/6d731f109196ae4d9e1f12e1ac41383705cf4338"
+     },
+     {
+      "path": "test/nup/yarn@berry.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cefe64f6820ec72efa1a2aa1414628b7bf64ccb",
+      "size": 399,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7cefe64f6820ec72efa1a2aa1414628b7bf64ccb"
+     },
+     {
+      "path": "test/package-json.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4582858c19ae1870ba9043b0e1891c531f8449c6",
+      "size": 4929,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/4582858c19ae1870ba9043b0e1891c531f8449c6"
+     },
+     {
+      "path": "test/programmatic",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4b2452af146680adc66addb86c74ccf3b3d6fe16",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/4b2452af146680adc66addb86c74ccf3b3d6fe16"
+     },
+     {
+      "path": "test/programmatic/__snapshots__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "12ebb411188eb93c2b1fd006bc2ef302df6badc3",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/12ebb411188eb93c2b1fd006bc2ef302df6badc3"
+     },
+     {
+      "path": "test/programmatic/__snapshots__/detect.spec.ts.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c118d7b0cb9c0d620810e44b60853a3fa930dc70",
+      "size": 1030,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/c118d7b0cb9c0d620810e44b60853a3fa930dc70"
+     },
+     {
+      "path": "test/programmatic/__snapshots__/runCli.spec.ts.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4001d9ff7b44045a31b7b4b80fe1d2541457706a",
+      "size": 18169,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/4001d9ff7b44045a31b7b4b80fe1d2541457706a"
+     },
+     {
+      "path": "test/programmatic/catalog-interactive.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7430d7ca3938f4a9ab81c58836481a2e158a3f5",
+      "size": 7352,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/b7430d7ca3938f4a9ab81c58836481a2e158a3f5"
+     },
+     {
+      "path": "test/programmatic/catalog-spec.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4b0a42f42c37ae4137d5dd05531d7c3deb2cd52",
+      "size": 1695,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/d4b0a42f42c37ae4137d5dd05531d7c3deb2cd52"
+     },
+     {
+      "path": "test/programmatic/catalog.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca9d276c63da9c1392bf3a3a63b6b5bf6142c68e",
+      "size": 23923,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/ca9d276c63da9c1392bf3a3a63b6b5bf6142c68e"
+     },
+     {
+      "path": "test/programmatic/detect-auto-install.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f889d67699671bd79a99af5c2a7e24202337a80e",
+      "size": 1189,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/f889d67699671bd79a99af5c2a7e24202337a80e"
+     },
+     {
+      "path": "test/programmatic/detect.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d63d76fabf556074598e328459719f4a7af593b",
+      "size": 1482,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/1d63d76fabf556074598e328459719f4a7af593b"
+     },
+     {
+      "path": "test/programmatic/package-json.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d258eb475584659dc3018868d00c83014acf824",
+      "size": 2222,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/6d258eb475584659dc3018868d00c83014acf824"
+     },
+     {
+      "path": "test/programmatic/runCli.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87659039dd5839fdb2dd1362459a44fb68f57076",
+      "size": 3802,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/87659039dd5839fdb2dd1362459a44fb68f57076"
+     },
+     {
+      "path": "test/runner",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3de9f50fcdf6587090446ead71c4fa004b66b57d",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/3de9f50fcdf6587090446ead71c4fa004b66b57d"
+     },
+     {
+      "path": "test/runner/runCli.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2488f0fdb8490d3d220ce52e16480d20e0771264",
+      "size": 5489,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/2488f0fdb8490d3d220ce52e16480d20e0771264"
+     },
+     {
+      "path": "test/sfw",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "514dce0a0658fa65a5a75ce14c0940105c97f1f1",
+      "url": "https://api.github.com/repos/made-in-common/ni/git/trees/514dce0a0658fa65a5a75ce14c0940105c97f1f1"
+     },
+     {
+      "path": "test/sfw/sfw.spec.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "917509cb07e7029c6b11c607c1fd9c5e305c4f44",
+      "size": 2100,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/917509cb07e7029c6b11c607c1fd9c5e305c4f44"
+     },
+     {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4357c20581d8a0f7858c3ef3edf5d5d4a4af5b7f",
+      "size": 292,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/4357c20581d8a0f7858c3ef3edf5d5d4a4af5b7f"
+     },
+     {
+      "path": "tsdown.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7add62f9c7416f21505fc8aaa9d4383185ebb393",
+      "size": 386,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/7add62f9c7416f21505fc8aaa9d4383185ebb393"
+     },
+     {
+      "path": "vitest.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efae5b1cd9358b6a262c87c1075b9128cbbf8df2",
+      "size": 241,
+      "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/efae5b1cd9358b6a262c87c1075b9128cbbf8df2"
+     }
+    ],
+    "truncated": false
+   }
+  },
+  {
+   "method": "GET",
+   "url": "https://api.github.com/repos/antfu-collective/ni/git/blobs/b0a073a9c139532d0cc2b381cad8a03e56276dea",
+   "status": 200,
+   "json": {
+    "sha": "b0a073a9c139532d0cc2b381cad8a03e56276dea",
+    "node_id": "MDQ6QmxvYjMxMDIyNjk5NzpiMGEwNzNhOWMxMzk1MzJkMGNjMmIzODFjYWQ4YTAzZTU2Mjc2ZGVh",
+    "size": 23,
+    "url": "https://api.github.com/repos/made-in-common/ni/git/blobs/b0a073a9c139532d0cc2b381cad8a03e56276dea",
+    "content": "bG9ja2ZpbGVWZXJzaW9uOiAnOS4wJwo=\n",
+    "encoding": "base64"
+   }
+  }
+ ]
+}

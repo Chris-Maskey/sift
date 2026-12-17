@@ -116,6 +116,7 @@ const FAILED: Record<string, string> = {
   osv: "We couldn't reach OSV.dev, so there is no verdict this week.",
   kev: "We couldn't load current exploit data (CISA KEV / EPSS), so there is no verdict this week.",
   epss: "We couldn't load current exploit data (CISA KEV / EPSS), so there is no verdict this week.",
+  github: "We couldn't read lockfiles from GitHub, so there is no verdict this week.",
 };
 
 /** Sent instead of a digest when a source failed. Never an all-clear (README, The email). */

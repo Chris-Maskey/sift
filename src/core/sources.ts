@@ -5,6 +5,7 @@ type Fetch = typeof fetch;
 export const OSV_API = "https://api.osv.dev/v1";
 export const KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
 export const EPSS_API = "https://api.first.org/data/v1/epss";
+export const GITHUB_API = "https://api.github.com";
 
 /** The fields of an OSV record that the rules and the email use. Unknown fields are ignored. */
 export type Vuln = {
@@ -20,9 +21,9 @@ export type Vuln = {
 };
 
 const strings = (value: unknown): string[] => (Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : []);
-const records = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value.filter(isRecord) : []);
+export const records = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value.filter(isRecord) : []);
 
-export type Source = "osv" | "kev" | "epss";
+export type Source = "osv" | "kev" | "epss" | "github";
 
 /** A failed or stale external source. The UI shows "no verdict" and names the source. */
 export class SourceError extends Error {
@@ -33,8 +34,8 @@ export class SourceError extends Error {
   }
 }
 
-async function getJson({ fetch, url, init }: { fetch: Fetch; url: string; init?: RequestInit }): Promise<unknown> {
-  const source: Source = url.startsWith(OSV_API) ? "osv" : url.startsWith(EPSS_API) ? "epss" : "kev";
+export async function getJson({ fetch, url, init }: { fetch: Fetch; url: string; init?: RequestInit }): Promise<unknown> {
+  const source: Source = url.startsWith(OSV_API) ? "osv" : url.startsWith(EPSS_API) ? "epss" : url.startsWith(GITHUB_API) ? "github" : "kev";
   let response: Response;
   try {
     response = await fetch(url, init);

@@ -18,12 +18,12 @@ Sources: Emil Kowalski's design-engineering and animation rules (the `emil-desig
 
 The app has three screens and one callback route. There is no dashboard, no project list and no charts.
 
-**Top bar**, on every screen: the "Sift" wordmark on the left. On the right, signed out: a small secondary "Sign in with GitHub" button. Signed in: the GitHub avatar and `@login`, which open the account menu: the name with the email address under it (muted, one line, cut off with "…" if too long), "Manage repos on GitHub" (the App's `/apps/<slug>/installations/new` page) and "Sign out". The primary "Sign in with GitHub" button at the end of the landing page shows only when signed out.
+**Top bar**, on every screen: the "Sift" wordmark on the left. On the right, signed out: a small secondary "Sign in with GitHub" button, the only sign-in button in the app. Signed in: the GitHub avatar and `@login`, which open the account menu: the name with the email address under it (muted, one line, cut off with "…" if too long), "Manage repos on GitHub" (the App's `/apps/<slug>/installations/new` page) and "Sign out".
 
 | Route | Screen | Content |
 |---|---|---|
-| `/` | Landing | The headline, a sample verdict subject line, the paste box, three "how it works" steps, the privacy statement, and "Sign in with GitHub". After a paste, the `Verdict` appears here in place |
-| `/sso-callback` | — | Clerk's OAuth callback (`HandleSSOCallback`). Both sign-in buttons start GitHub sign-in directly (Clerk `signIn.sso`, strategy `oauth_github`), so there is no second sign-in screen. If Clerk Protect challenges a new account, Clerk shows its bot check here, then sign-in finishes |
+| `/` | Landing | The headline, a sample verdict subject line, the paste box, three "how it works" steps, and the privacy statement. After a paste, the `Verdict` appears here in place |
+| `/sso-callback` | — | Clerk's OAuth callback (`HandleSSOCallback`). The sign-in button starts GitHub sign-in directly (Clerk `signIn.sso`, strategy `oauth_github`), so there is no second sign-in screen. If Clerk Protect challenges a new account, Clerk shows its bot check here, then sign-in finishes |
 | `/connect` | Connect | One step: install the GitHub App (copy below). The App's Setup URL is `/connect`, so GitHub returns here with `installation_id` and `setup_action`. Convex checks that the installation belongs to the signed-in user (GitHub `GET /user/installations` with the user's GitHub token from Clerk), stores it, and starts the first scan. The page then shows the first scan in progress |
 | `/app` | Home | The `Verdict` for all projects and the `Switch` "Email me when all is clear". The browser checks the stored package lists with the same core as the email (OSV.dev and EPSS direct, KEV through Convex), so Home and the email say the same thing. "Manage repos on GitHub" and "Sign out" are in the top bar's account menu |
 
@@ -41,7 +41,7 @@ The app has three screens and one callback route. There is no dashboard, no proj
 | `setup_action=update` (repos changed on GitHub) | Store the change, rescan, go to `/app` |
 | Install ownership check fails | `/connect` shows "This installation belongs to another GitHub account." and the install button |
 | `setup_action=request` (an org owner must approve) | `/connect` shows "Waiting for an owner of the organization to approve the install. We'll email you when it's done." |
-| Sign-in cancelled or failed at `/sso-callback` | Go to `/?sign_in=failed` with "Sign-in didn't finish. Try again." under the sign-in button |
+| Sign-in cancelled or failed at `/sso-callback` | Go to `/?sign_in=failed` with "Sign-in didn't finish. Try again." under the top bar's sign-in button |
 
 **One `Verdict` component** renders the paste result and the Home verdict. The email uses the same content model from `src/core/`, so the app and the email always say the same thing.
 
@@ -67,8 +67,6 @@ The app has three screens and one callback route. There is no dashboard, no proj
 > 3. You get one email. Most weeks it says you're fine, and shows why.
 >
 > **What we read and keep.** Read access to the repos you pick, and we fetch only lockfiles. We store package names and versions, never your files. We never ask for write access.
->
-> [Sign in with GitHub]
 
 ### Verdict layout (top to bottom)
 

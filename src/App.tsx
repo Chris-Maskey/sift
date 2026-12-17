@@ -1,7 +1,7 @@
 import { useConvex } from "convex/react";
 import { useRef, useState } from "react";
 import { api } from "../convex/_generated/api";
-import { SignInWithGitHub, TopBar } from "./components/auth.tsx";
+import { TopBar } from "./components/auth.tsx";
 import { DotmSquare3 } from "./components/dotmatrix/dotm-square-3.tsx";
 import { type Input, PasteBox, type Summary } from "./components/paste-box.tsx";
 import { Button } from "./components/primitives.tsx";
@@ -158,7 +158,6 @@ export function App() {
         </p>
       </section>
 
-      <SignInWithGitHub />
     </main>
   );
 }

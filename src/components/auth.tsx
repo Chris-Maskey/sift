@@ -27,26 +27,10 @@ export function GitHubMark() {
   );
 }
 
-/** The main call to action at the end of the landing page. Hidden once signed in: the top bar has the account. */
-export function SignInWithGitHub() {
-  const { isLoaded, isSignedIn } = useAuth();
-  const { failed, start } = useGitHubSignIn();
-  if (!isLoaded || isSignedIn) return null;
-  return (
-    <div className="space-y-2">
-      <Button intent="primary" onClick={start}>
-        <GitHubMark />
-        Sign in with GitHub
-      </Button>
-      <p aria-live="polite" className="text-meta text-muted">{failed ? "Sign-in didn't finish. Try again." : ""}</p>
-    </div>
-  );
-}
-
 /** Wordmark on the left; on the right, sign-in when signed out, the account menu when signed in. */
 export function TopBar() {
   const { isLoaded, isSignedIn } = useAuth();
-  const { start } = useGitHubSignIn();
+  const { failed, start } = useGitHubSignIn();
   useStoreUser();
   return (
     <nav aria-label="Account" className="flex min-h-9 items-center justify-between gap-4">
@@ -54,10 +38,13 @@ export function TopBar() {
       {!isLoaded ? null : isSignedIn ? (
         <AccountMenu />
       ) : (
-        <Button size="sm" onClick={start}>
-          <GitHubMark />
-          Sign in with GitHub
-        </Button>
+        <div className="flex flex-col items-end gap-1">
+          <Button size="sm" onClick={start}>
+            <GitHubMark />
+            Sign in with GitHub
+          </Button>
+          <p aria-live="polite" className="text-meta text-muted">{failed ? "Sign-in didn't finish. Try again." : ""}</p>
+        </div>
       )}
     </nav>
   );

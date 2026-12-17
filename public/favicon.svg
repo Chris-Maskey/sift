@@ -1,6 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- A drawn S for Sift; a path, not text, so it does not depend on an installed font. Strokes stay 3 units so it holds at 16px.
-       Colors are the text and bg hex values in docs/ui.md. -->
-  <rect width="32" height="32" rx="7" fill="#211f1c"/>
-  <path d="M20.75 10.25C20 8.5 18.3 7.5 16 7.5c-2.8 0-4.75 1.5-4.75 4 0 2.5 2.25 3.5 4.75 4.5s4.75 2 4.75 4.5c0 2.5-1.95 4-4.75 4-2.3 0-4-1-4.75-2.75" fill="none" stroke="#fbfaf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- A layer resting on a tray: the dependency stack. Heavy, soft shapes so it holds at 16px.
+       The teal glow (the accent from docs/ui.md) is the one gradient allowed outside docs/ui.md: the owner asked for it on the favicon only. -->
+  <defs>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="0" cy="34" r="24">
+      <stop offset="0" stop-color="#5cc2a8"/>
+      <stop offset=".3" stop-color="#0f6355"/>
+      <stop offset=".65" stop-color="#0f6355" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#0f6355" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-r" href="#glow" cx="32"/>
+    <clipPath id="tile"><rect width="32" height="32" rx="7"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="32" height="32" fill="#000"/>
+    <rect width="32" height="32" fill="url(#glow)"/>
+    <rect width="32" height="32" fill="url(#glow-r)"/>
+  </g>
+  <path d="M16 7 22.5 11.25 16 15.5 9.5 11.25z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M7.5 17 13.5 21.1Q16 22.8 18.5 21.1L24.5 17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -1,4 +1,4 @@
-# Quiet Deps
+# Sift
 
 A weekly verdict email on dependency vulnerabilities for solo developers. Read `README.md` for the design, `docs/ui.md` for UI, motion and email, and `docs/adr/` for the decisions. `README.md` is correct where it differs from `reports/`.
 

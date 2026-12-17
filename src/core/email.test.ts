@@ -48,7 +48,7 @@ describe("weeklyEmail", () => {
     if (email.kind !== "weekly") throw new Error(email.kind);
     expect(email.cards.map((c) => c.name)).toEqual(["a", "b", "c"]);
     expect(email.moreToFix).toBe(2);
-    expect(email.subject).toBe("Quiet Deps: Act now: 2 issues in api-server. 3 more things to fix.");
+    expect(email.subject).toBe("Sift: Act now: 2 issues in api-server. 3 more things to fix.");
   });
 
   it("groups Fine rows by project and package, highest EPSS first, like the app", () => {
@@ -82,7 +82,7 @@ describe("alertEmail", () => {
   it("alerts only on new Act now findings", () => {
     const projects = [project("api-server", [mal("old"), kev("new"), fix("axios")])];
     const email = alertEmail({ projects, isNew: (_, finding) => finding.pkg.name === "new", checkedAt: "now" });
-    expect(email?.subject).toBe("Quiet Deps: Act now: known exploited vulnerability in api-server.");
+    expect(email?.subject).toBe("Sift: Act now: known exploited vulnerability in api-server.");
     expect(email?.kind === "alert" && email.cards.map((c) => c.name)).toEqual(["new"]);
     expect(alertEmail({ projects, isNew: () => false, checkedAt: "now" })).toBeUndefined();
   });
@@ -92,7 +92,7 @@ describe("noVerdictEmail and emailText", () => {
   it("names what failed and never sounds like an all-clear", () => {
     const email = noVerdictEmail({ failed: "osv", lastVerdictAt: "Mon 7 Dec, 07:00 UTC" });
     const text = emailText(email, { appUrl: "https://app", unsubscribeUrl: "https://app/u" });
-    expect(email.subject).toBe("Quiet Deps: No verdict this week.");
+    expect(email.subject).toBe("Sift: No verdict this week.");
     expect(text).toContain("We couldn't reach OSV.dev, so there is no verdict this week.");
     expect(text).toContain("Last full verdict: Mon 7 Dec, 07:00 UTC.");
     expect(text).not.toMatch(/fine this week/);

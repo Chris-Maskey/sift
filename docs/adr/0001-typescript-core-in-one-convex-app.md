@@ -5,7 +5,7 @@
 
 ## Context
 
-Quiet Deps parses lockfiles, matches packages against OSV.dev, joins CISA KEV and EPSS, applies five verdict rules, and sends a weekly email. The same parser and rules must run in two places: the browser (the paste box) and the server (the weekly cron).
+Sift parses lockfiles, matches packages against OSV.dev, joins CISA KEV and EPSS, applies five verdict rules, and sends a weekly email. The same parser and rules must run in two places: the browser (the paste box) and the server (the weekly cron).
 
 The load is network-bound. At 100,000 users with 10 repos each, a weekly scan is about 2 lockfiles per second. Parsing takes milliseconds in any language. The time goes to the GitHub, OSV and EPSS APIs. The OSV API compares versions on its side, so we write no version-range logic.
 

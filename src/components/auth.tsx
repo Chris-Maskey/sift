@@ -50,7 +50,7 @@ export function TopBar() {
   useStoreUser();
   return (
     <nav aria-label="Account" className="flex min-h-9 items-center justify-between gap-4">
-      <p className="font-mono text-meta text-muted">Quiet Deps</p>
+      <p className="font-mono text-meta text-muted">Sift</p>
       {!isLoaded ? null : isSignedIn ? (
         <AccountMenu />
       ) : (
@@ -124,7 +124,7 @@ export function SsoCallback() {
     <main className="mx-auto max-w-[680px] space-y-2 px-4 py-16 sm:px-6 sm:py-24">
       <p className="text-body">Signing you in…</p>
       <a href="/" className="text-meta text-muted underline">
-        Back to Quiet Deps
+        Back to Sift
       </a>
       <HandleSSOCallback
         navigateToApp={({ decorateUrl }) => location.replace(decorateUrl("/app"))}

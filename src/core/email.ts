@@ -33,7 +33,7 @@ export const WATCHING_WHY = "No fix is out yet, or the risk isn't scored yet. We
 export const FINE_WHY = "These packages have advisories, but none needs your time this week.";
 export const DEV_WHY = "Used only to build and test, so they never reach your users.";
 export const LOW_WHY = `Shipped, but each has under a ${EPSS_THRESHOLD * 100}% chance of being exploited in the next 30 days (EPSS), and none is on the known-exploited list.`;
-const subject = (headline: string) => `Quiet Deps: ${headline}`;
+const subject = (headline: string) => `Sift: ${headline}`;
 const where = (projects: string[]) => {
   const names = [...new Set(projects)];
   return names.length === 1 && names[0] !== undefined ? names[0] : plural(names.length, "project");
@@ -163,7 +163,7 @@ function groupText(g: EmailGroup): string[] {
     `${g.title} ${plural(g.count, "package")}`,
     g.why,
     ...g.projects.flatMap(({ project, packages }) => [`${project}:`, ...packages.map((pk) => `- ${pk.name} ${pk.version}${pk.note ? ` (${pk.note})` : ""}: ${pk.ids.slice(0, ADVISORIES_SHOWN).join(", ")}${pk.ids.length > ADVISORIES_SHOWN ? ` and ${pk.ids.length - ADVISORIES_SHOWN} more` : ""}`)]),
-    ...(g.more > 0 ? [`And ${plural(g.more, "more package")} in Quiet Deps.`] : []),
+    ...(g.more > 0 ? [`And ${plural(g.more, "more package")} in Sift.`] : []),
     "",
   ];
 }
@@ -181,7 +181,7 @@ export function emailText(email: Email, { appUrl, unsubscribeUrl }: { appUrl: st
       out.push(`${STATUS[c.bucket]}: ${c.name} ${c.version}${c.fixed ? ` -> ${c.fixed}` : ""} in ${c.project}`, ...c.advisories.flatMap((a) => [...(a.summary ? [a.summary] : []), `${a.reason}. ${a.osvId}`]), c.via, ...fixText(c.fix), "");
     }
     if (email.kind === "weekly") {
-      if (email.moreToFix > 0) out.push(`And ${email.moreToFix} more, see them in Quiet Deps: ${appUrl}/app`, "");
+      if (email.moreToFix > 0) out.push(`And ${email.moreToFix} more, see them in Sift: ${appUrl}/app`, "");
       for (const g of email.watching) out.push(...groupText(g));
       if (email.fine.length > 0) out.push("Fine, and why", FINE_WHY, "");
       for (const g of email.fine) out.push(...groupText(g));

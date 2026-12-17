@@ -76,7 +76,7 @@ describe("scan over a stored package list", () => {
 
     const [email, ...others] = emails();
     expect(others).toHaveLength(0);
-    expect(email).toMatchObject({ to: "delivered@resend.dev", subject: "Quiet Deps: 2 things to fix in api." });
+    expect(email).toMatchObject({ to: "delivered@resend.dev", subject: "Sift: 2 things to fix in api." });
     expect(email?.text).toContain("npm install lodash@4.17.21");
     expect(email?.headers).toEqual([
       { name: "List-Unsubscribe", value: "<https://site.example/unsubscribe?token=tok-1>" },
@@ -102,7 +102,7 @@ describe("scan over a stored package list", () => {
     const { t, emails } = await setup({ extraKev: ["CVE-2021-23337"] });
     await t.action(internal.scan.run, { kind: "daily" });
     await t.action(internal.scan.run, { kind: "daily" });
-    expect(emails().map((e) => e.subject)).toEqual(["Quiet Deps: Act now: known exploited vulnerability in api."]);
+    expect(emails().map((e) => e.subject)).toEqual(["Sift: Act now: known exploited vulnerability in api."]);
   });
 
   it("weekly with KEV older than 72 hours: no verdict, then the daily run retries", async () => {
@@ -118,7 +118,7 @@ describe("scan over a stored package list", () => {
       if (feed) await ctx.db.patch("feeds", feed._id, { refreshedAt: NOW });
     });
     await t.action(internal.scan.run, { kind: "daily" });
-    expect(emails().map((e) => e.subject)).toEqual(["Quiet Deps: No verdict this week.", "Quiet Deps: 2 things to fix in api."]);
+    expect(emails().map((e) => e.subject)).toEqual(["Sift: No verdict this week.", "Sift: 2 things to fix in api."]);
   });
 
   it("weekly after a failed GitHub sync: no verdict, never last week's package list", async () => {
@@ -137,7 +137,7 @@ describe("scan over a stored package list", () => {
 
     const on = await setup({ lockfile: { text: uvLock, path: "uv.lock" } });
     await on.t.action(internal.scan.run, { kind: "weekly" });
-    expect(on.emails().map((e) => e.subject)).toEqual(["Quiet Deps: Your project is fine this week."]);
+    expect(on.emails().map((e) => e.subject)).toEqual(["Sift: Your project is fine this week."]);
   });
 
   it("unsubscribe: GET only asks, POST stops all email", async () => {

@@ -108,10 +108,10 @@ export function App() {
         <TopBar />
         <h1 className="text-[32px] leading-[38px] sm:text-hero">Do I need to fix anything this week?</h1>
         <p className="text-lead text-muted">
-          Quiet Deps checks your lockfiles every week and sends one calm email: what to fix, with the exact command, and why the rest is probably fine.
+          Sift checks your lockfiles every week and sends one calm email: what to fix, with the exact command, and why the rest is probably fine.
         </p>
         <p className="rounded-badge bg-surface-2 px-3 py-2 font-mono text-meta">
-          Quiet Deps: 1 thing to fix in api-server. 11 projects are fine.
+          Sift: 1 thing to fix in api-server. 11 projects are fine.
         </p>
       </header>
 

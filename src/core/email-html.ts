@@ -53,7 +53,7 @@ function groupHtml(g: EmailGroup, appUrl: string, size: 17 | 15): string {
   return h({ title: g.title, why: g.why, count: g.count, size })
     + g.projects.map(({ project, packages }) => `<p style="margin:16px 0 4px;font-family:${MONO};font-size:14px;line-height:20px;font-weight:600;color:${C.text};">${esc(project)}</p>`
       + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${packages.map(pkg).join("")}</table>`).join("")
-    + (g.more > 0 ? meta(`And ${plural(g.more, "more package")} in ${link(`${appUrl}/app`, "Quiet Deps")}.`) : "");
+    + (g.more > 0 ? meta(`And ${plural(g.more, "more package")} in ${link(`${appUrl}/app`, "Sift")}.`) : "");
 }
 const rows = (list: EmailRow[]) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${list.map(row).join("")}</table>`;
 const link = (href: string, text: string) => `<a href="${esc(href)}" style="color:${C.accent};">${text}</a>`;
@@ -68,7 +68,7 @@ export function emailHtml(email: Email, { appUrl, unsubscribeUrl }: { appUrl: st
   } else {
     body += email.cards.map(card).join("");
     if (email.kind === "weekly") {
-      if (email.moreToFix > 0) body += p(`And ${email.moreToFix} more, ${link(`${appUrl}/app`, "see them in Quiet Deps")}.`);
+      if (email.moreToFix > 0) body += p(`And ${email.moreToFix} more, ${link(`${appUrl}/app`, "see them in Sift")}.`);
       for (const g of email.watching) body += groupHtml(g, appUrl, 17);
       if (email.fine.length > 0) body += h({ title: "Fine, and why", why: FINE_WHY });
       for (const g of email.fine) body += groupHtml(g, appUrl, 15);

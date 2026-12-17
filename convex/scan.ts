@@ -78,7 +78,7 @@ async function deliver(ctx: ActionCtx, { kind, userId, user, now }: { kind: "wee
     const unsubscribeUrl = `${process.env.CONVEX_SITE_URL}/unsubscribe?token=${encodeURIComponent(account.unsubscribeToken)}`;
     const urls = { appUrl, unsubscribeUrl };
     return resend.sendEmail(ctx, {
-      from: process.env.EMAIL_FROM ?? "Quiet Deps <onboarding@resend.dev>",
+      from: process.env.EMAIL_FROM ?? "Sift <onboarding@resend.dev>",
       to: account.email,
       subject: email.subject,
       html: emailHtml(email, urls),

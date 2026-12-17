@@ -1,15 +1,15 @@
-# Quiet Deps
+# Sift
 
 A calm weekly email that answers one question: **do I need to act on my dependencies this week?**
 
-For solo and indie developers on GitHub. Quiet Deps does not compete on detection. It gives a verdict: at most three items to fix, each with an exact command, a list of what is fine and why, and an explicit all-clear with proof of what was scanned.
+For solo and indie developers on GitHub. Sift does not compete on detection. It gives a verdict: at most three items to fix, each with an exact command, a list of what is fine and why, and an explicit all-clear with proof of what was scanned.
 
 Status: steps 1 to 4 built and tested (core, paste box, Convex scans, email). Email still uses Resend test mode until the sending domain is set (Open questions). Run `pnpm test`, `pnpm typecheck`, or `pnpm check <lockfile>` for a live verdict. Research lives in `reports/` and `research_notes/`, which are kept local and not in git. Decisions: [`docs/adr/`](docs/adr/). UI, UX and email design: [`docs/ui.md`](docs/ui.md). Where this README and the report differ, this README is correct.
 
 ## How it works
 
 1. The user signs in with GitHub through Clerk. Identity scopes only. We never request the OAuth `repo` scope.
-2. The user installs the Quiet Deps GitHub App on the repos they choose. Permissions: **Contents read** and **Metadata read**. Nothing else.
+2. The user installs the Sift GitHub App on the repos they choose. Permissions: **Contents read** and **Metadata read**. Nothing else.
 3. A daily cron (05:30 UTC) reads the lockfiles whose blob SHA changed in each picked repo and parses them. A weekly cron matches the packages against OSV.dev, joins CISA KEV and EPSS, applies five rules, and sends one email.
 4. A daily cron re-checks the stored package lists and sends an alert immediately for rules 1 and 2 only (malicious package, known exploited).
 
@@ -76,7 +76,7 @@ If OSV API volume becomes a problem, mirror OSV locally. That moves version comp
 
 Sent through the [Convex Resend component](https://www.convex.dev/components/resend). Layout, colors, headlines and the alert email: [`docs/ui.md`](docs/ui.md#email).
 
-- **The subject line gives the verdict:** "Quiet Deps: " + the headline from the templates in `docs/ui.md`, for example "Quiet Deps: 1 thing to fix in api-server. 11 projects are fine." or "Quiet Deps: All 12 projects are fine this week."
+- **The subject line gives the verdict:** "Sift: " + the headline from the templates in `docs/ui.md`, for example "Sift: 1 thing to fix in api-server. 11 projects are fine." or "Sift: All 12 projects are fine this week."
 - **Needs action:** at most 3 cards, plus every Act now item (never hidden). Each shows the package, the current and fixed versions, the project, the reason, and the exact command.
 - **Fix commands:**
 
@@ -91,7 +91,7 @@ Sent through the [Convex Resend component](https://www.convex.dev/components/res
 - **Changed since last week:** resolved and withdrawn items.
 - **Proof footer:** the projects scanned, the lockfile SHAs, the OSV snapshot time, any projects not scanned and why, the data we read and store, and CC-BY credits (GHSA, PyPA).
 - **The all-clear is on by default.** The setting "Email me when all is clear" can be turned off; the user then gets email only when action is needed.
-- **No verdict without current data.** If the data is stale or OSV cannot be reached, the weekly email says so ("Quiet Deps: No verdict this week") and never sends an all-clear.
+- **No verdict without current data.** If the data is stale or OSV cannot be reached, the weekly email says so ("Sift: No verdict this week") and never sends an all-clear.
 - Use the words "probably fine", never "safe".
 
 ## Privacy and trust
@@ -120,7 +120,7 @@ Set with `npx convex env set NAME value`.
 |---|---|
 | `RESEND_API_KEY` | Resend API key |
 | `APP_URL` | The web app's origin, for links in email (`http://localhost:5173` on dev) |
-| `EMAIL_FROM` | Sender, for example `Quiet Deps <digest@mail.example.com>`. Default: Resend's test sender |
+| `EMAIL_FROM` | Sender, for example `Sift <digest@mail.example.com>`. Default: Resend's test sender |
 | `RESEND_TEST_MODE` | `false` to send to real addresses. Default: test mode, which delivers only to Resend's test addresses |
 | `CLERK_JWT_ISSUER_DOMAIN` | Clerk's Frontend API URL. Convex accepts its session tokens (`convex/auth.config.ts`) |
 | `CLERK_SECRET_KEY` | Clerk Backend API: the user's verified email, and their GitHub token for the installation ownership check |

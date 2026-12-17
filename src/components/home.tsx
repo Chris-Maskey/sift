@@ -119,7 +119,7 @@ function Body({ home, check, retry, announce }: { home: Home; check: Check | und
   if (home.projects.length === 0) {
     return (
       <section className="space-y-4">
-        <p className="text-body">Quiet Deps can't see any repos yet.</p>
+        <p className="text-body">Sift can't see any repos yet.</p>
         <a href={INSTALL_URL} className={button({ intent: "primary" })}>Pick repos on GitHub</a>
       </section>
     );

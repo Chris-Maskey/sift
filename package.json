@@ -1,5 +1,5 @@
 {
-  "name": "quiet-deps",
+  "name": "sift",
   "private": true,
   "type": "module",
   "scripts": {

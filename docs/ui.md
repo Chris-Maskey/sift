@@ -1,4 +1,4 @@
-# Quiet Deps UI and UX
+# Sift UI and UX
 
 The product is a verdict. The UI has one job: make the verdict easy to read, and prove it. Everything else stays out of the way.
 
@@ -18,7 +18,7 @@ Sources: Emil Kowalski's design-engineering and animation rules (the `emil-desig
 
 The app has three screens and one callback route. There is no dashboard, no project list and no charts.
 
-**Top bar**, on every screen: the "Quiet Deps" wordmark on the left. On the right, signed out: a small secondary "Sign in with GitHub" button. Signed in: the GitHub avatar and `@login`, which open the account menu: the name, "Digest goes to <email>", "Manage repos on GitHub" (the App's `/apps/<slug>/installations/new` page) and "Sign out". The primary "Sign in with GitHub" button at the end of the landing page shows only when signed out.
+**Top bar**, on every screen: the "Sift" wordmark on the left. On the right, signed out: a small secondary "Sign in with GitHub" button. Signed in: the GitHub avatar and `@login`, which open the account menu: the name, "Digest goes to <email>", "Manage repos on GitHub" (the App's `/apps/<slug>/installations/new` page) and "Sign out". The primary "Sign in with GitHub" button at the end of the landing page shows only when signed out.
 
 | Route | Screen | Content |
 |---|---|---|
@@ -47,7 +47,7 @@ The app has three screens and one callback route. There is no dashboard, no proj
 
 ### Connect copy
 
-> **Install the Quiet Deps GitHub App**
+> **Install the Sift GitHub App**
 > Contents: read. Metadata: read. Nothing else.
 > GitHub can't limit read access to some files, so the app could read any file in the repos you pick. We fetch only lockfiles, and we never store them. We store only package names and versions.
 > [Install on GitHub]
@@ -55,9 +55,9 @@ The app has three screens and one callback route. There is no dashboard, no proj
 ### Landing copy
 
 > **Do I need to fix anything this week?**
-> Quiet Deps checks your lockfiles every week and sends one calm email: what to fix, with the exact command, and why the rest is probably fine.
+> Sift checks your lockfiles every week and sends one calm email: what to fix, with the exact command, and why the rest is probably fine.
 >
-> *(sample subject line, in mono)* Quiet Deps: 1 thing to fix in api-server. 11 projects are fine.
+> *(sample subject line, in mono)* Sift: 1 thing to fix in api-server. 11 projects are fine.
 >
 > *(paste box)* Paste a package-lock.json, pnpm-lock.yaml or uv.lock. It stays in your browser.
 >
@@ -83,7 +83,7 @@ Watching and Fine, and why each open with a heading at section size in sentence 
 
 ### Headline templates
 
-Defined once in `src/core/`. Every email subject, including alerts, is "Quiet Deps: " + the headline, with no other change. Plurals: "1 thing / N things", "1 project / N projects". "M projects are fine" counts only scanned projects with no Act now, Fix this week or Watching items.
+Defined once in `src/core/`. Every email subject, including alerts, is "Sift: " + the headline, with no other change. Plurals: "1 thing / N things", "1 project / N projects". "M projects are fine" counts only scanned projects with no Act now, Fix this week or Watching items.
 
 | Case | Headline (GitHub projects) | Headline (paste) |
 |---|---|---|
@@ -108,12 +108,12 @@ Defined once in `src/core/`. Every email subject, including alerts, is "Quiet De
 | First scan (connect, or Home before the first scan ends) | The loader and the current step: "Reading lockfiles in 3 repos", then "Checking 1,204 packages". On `/connect` and Home the loader is centered in the space below the top bar. |
 | First scan fails | "The first check didn't finish: we couldn't read lockfiles from GitHub." (or "…couldn't reach OSV.dev.") and "Try again". |
 | Convex query loading | Nothing. No skeleton. Convex data arrives quickly. |
-| No repos selected | "Quiet Deps can't see any repos yet." and a button to pick repos on GitHub. |
+| No repos selected | "Sift can't see any repos yet." and a button to pick repos on GitHub. |
 | Project not scanned | A line in the proof footer with the reason: "Unsupported lockfile (yarn.lock)", "No access. The repo was removed from the app." |
 | Paste, OSV unreachable | "We couldn't reach OSV.dev. Nothing was checked. Try again." |
 | Home, OSV unreachable | **No verdict.** "We couldn't reach OSV.dev, so there is no verdict this week. Try again." Below it, the last full verdict in `--text-muted`, headed "Last full verdict: Mon 14 Dec, 09:00 UTC". |
 | KEV or EPSS data older than 72 hours | **No verdict.** "We couldn't load current exploit data (CISA KEV / EPSS), so there is no verdict. Try again." On Home, the last full verdict below it, as above. |
-| Weekly email, no verdict | Subject "Quiet Deps: No verdict this week." Body: what failed, the date of the last full verdict, and "We'll try again tomorrow." The weekly job retries daily until it succeeds. Never an all-clear. |
+| Weekly email, no verdict | Subject "Sift: No verdict this week." Body: what failed, the date of the last full verdict, and "We'll try again tomorrow." The weekly job retries daily until it succeeds. Never an all-clear. |
 | Daily alert run, data unavailable | Skip the run and send nothing. Alerts only add warnings, so a skipped run never sends false calm. The next run checks again. |
 | Paste, unsupported but known file | "yarn.lock isn't supported yet. We read package-lock.json, pnpm-lock.yaml and uv.lock." (same for poetry.lock) |
 | Paste, npm lockfileVersion 1 | "This package-lock.json is version 1. Run `npm install` with npm 7 or later to upgrade it." |
@@ -281,12 +281,12 @@ The email is the product. It is the same verdict as the app, made for email clie
   | text | `#211f1c` | accent | `#0f6355` |
   | text-muted | `#66635f` | | |
 
-- **Weekly digest.** Subject: "Quiet Deps: " + the headline. Preheader: the first finding, or "Nothing to do. 12 projects checked." Body, in the verdict order. The headline's first sentence is the heading and the rest a muted line under it, as in the app:
-  - **Needs action:** every Act now item is a full card. Fix this week items fill the cards up to 3 in total; the rest are "and N more, see them in Quiet Deps" with a link to `/app`.
+- **Weekly digest.** Subject: "Sift: " + the headline. Preheader: the first finding, or "Nothing to do. 12 projects checked." Body, in the verdict order. The headline's first sentence is the heading and the rest a muted line under it, as in the app:
+  - **Needs action:** every Act now item is a full card. Fix this week items fill the cards up to 3 in total; the rest are "and N more, see them in Sift" with a link to `/app`.
   - **Watching:** as in the app: a 17px heading with the package count and its sentence, then packages under their project, each a two-line row (name and version; then up to 3 advisory IDs, CVE first, then "+N more") with the reason at the right.
-  - **Fine:** no collapsibles in email. "Fine, and why" and its sentence, then each group as a 15px heading with its package count and its reason, then its packages as in Watching (EPSS at the right, highest first), at most 10 packages per group, then "And N more packages in Quiet Deps". IDs never break across lines.
+  - **Fine:** no collapsibles in email. "Fine, and why" and its sentence, then each group as a 15px heading with its package count and its reason, then its packages as in Watching (EPSS at the right, highest first), at most 10 packages per group, then "And N more packages in Sift". IDs never break across lines.
   - **Changed since last week:** one row per item: package, project, "Resolved" or "Withdrawn".
-- **Immediate alert (rules 1 and 2).** Subject: "Quiet Deps: Act now: malicious package in api-server." (the headline template). One `FindingCard` per alert item and the proof. No Fine section.
+- **Immediate alert (rules 1 and 2).** Subject: "Sift: Act now: malicious package in api-server." (the headline template). One `FindingCard` per alert item and the proof. No Fine section.
 - **No verdict.** See States: "Weekly email, no verdict".
 - The `FindingCard` becomes a table: a white surface with a 1px neutral border, no colored edge. The status word is in its color and comes first. Each advisory: its summary, then the reason and the OSV ID on one small line. Commands use a mono font stack on `surface-2`.
 - Preview: `pnpm emails <lockfile>...` checks the lockfiles live and writes the emails to `emails-preview/`. It sends nothing.

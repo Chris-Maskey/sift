@@ -54,7 +54,7 @@ export function ConnectPage() {
         <LoaderLine text="Reading your lockfiles from GitHub" />
       ) : (
         <section className="space-y-4">
-          <h1 className="text-headline">Install the Quiet Deps GitHub App</h1>
+          <h1 className="text-headline">Install the Sift GitHub App</h1>
           <p className="font-mono text-meta">Contents: read. Metadata: read. Nothing else.</p>
           <p className="text-body text-muted">
             GitHub can't limit read access to some files, so the app could read any file in the repos you pick. We fetch only lockfiles, and we never store them. We store only package names and versions.

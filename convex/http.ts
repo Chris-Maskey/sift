@@ -6,7 +6,7 @@ const http = httpRouter();
 
 const page = (body: string, status = 200) =>
   new Response(
-    `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiet Deps</title></head><body style="font-family:system-ui,sans-serif;max-width:480px;margin:64px auto;padding:0 16px;color:#211f1c;background:#fbfaf8">${body}</body></html>`,
+    `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sift</title></head><body style="font-family:system-ui,sans-serif;max-width:480px;margin:64px auto;padding:0 16px;color:#211f1c;background:#fbfaf8">${body}</body></html>`,
     { status, headers: { "content-type": "text/html; charset=utf-8" } },
   );
 
@@ -16,7 +16,7 @@ http.route({
   method: "GET",
   handler: httpAction(async (_, request) => {
     const token = new URL(request.url).searchParams.get("token") ?? "";
-    return page(`<h1 style="font-size:22px">Stop all Quiet Deps email?</h1><form method="post" action="/unsubscribe?token=${encodeURIComponent(token)}"><button type="submit" style="font:inherit;padding:8px 16px">Unsubscribe</button></form>`);
+    return page(`<h1 style="font-size:22px">Stop all Sift email?</h1><form method="post" action="/unsubscribe?token=${encodeURIComponent(token)}"><button type="submit" style="font:inherit;padding:8px 16px">Unsubscribe</button></form>`);
   }),
 });
 
@@ -27,7 +27,7 @@ http.route({
   handler: httpAction(async (ctx, request) => {
     const token = new URL(request.url).searchParams.get("token");
     const done = token ? await ctx.runMutation(internal.users.unsubscribe, { token }) : false;
-    return done ? page("<p>You're unsubscribed. Quiet Deps will not email you again.</p>") : page("<p>This unsubscribe link is not valid.</p>", 404);
+    return done ? page("<p>You're unsubscribed. Sift will not email you again.</p>") : page("<p>This unsubscribe link is not valid.</p>", 404);
   }),
 });
 

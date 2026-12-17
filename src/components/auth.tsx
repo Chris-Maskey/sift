@@ -93,14 +93,15 @@ function AccountMenu() {
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner side="bottom" align="end" sideOffset={6}>
-          <Menu.Popup className="menu-popup w-64 rounded-card border border-border bg-surface p-1 shadow-popup">
+          <Menu.Popup className="menu-popup w-max min-w-56 max-w-[min(20rem,calc(100vw-2rem))] rounded-card border border-border bg-surface p-1 shadow-popup">
             <Menu.Group>
               <Menu.GroupLabel className="block px-3 py-2">
                 <span className="block font-medium text-body">{user.fullName ?? login}</span>
                 {email ? (
-                  <span className="block text-meta text-muted">
-                    Digest goes to <span className="break-all">{email}</span>
-                  </span>
+                  <>
+                    <span className="mt-0.5 block text-meta text-muted">Digest goes to</span>
+                    <span className="block truncate text-meta" title={email}>{email}</span>
+                  </>
                 ) : null}
               </Menu.GroupLabel>
               <Menu.Separator className="my-1 h-px bg-border" />

@@ -11,3 +11,6 @@ skills-lock.json
 # Research, kept local
 reports/
 research_notes/
+
+# pnpm emails output
+emails-preview/

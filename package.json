@@ -7,7 +7,8 @@
     "build": "tsc && vite build",
     "test": "vitest run",
     "typecheck": "tsc",
-    "check": "node scripts/check.ts"
+    "check": "node scripts/check.ts",
+    "emails": "node scripts/emails.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

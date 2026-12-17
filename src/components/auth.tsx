@@ -13,7 +13,7 @@ function useGitHubSignIn() {
   const [failed, setFailed] = useState(() => new URLSearchParams(location.search).has("sign_in"));
   async function start() {
     setFailed(false);
-    const { error } = await signIn.sso({ strategy: "oauth_github", redirectUrl: "/", redirectCallbackUrl: "/sso-callback" });
+    const { error } = await signIn.sso({ strategy: "oauth_github", redirectUrl: "/connect", redirectCallbackUrl: "/sso-callback" });
     if (error) setFailed(true);
   }
   return { failed, start: () => void start() };
@@ -64,8 +64,8 @@ export function TopBar() {
 }
 
 const slug = import.meta.env.VITE_GITHUB_APP_SLUG;
-// The App's own page: pick repos, or install it if it isn't installed yet.
-const MANAGE_REPOS_URL = typeof slug === "string" && slug ? `https://github.com/apps/${slug}/installations/new` : "https://github.com/settings/installations";
+/** The App's own page: install it, or change the repos it can read. */
+export const INSTALL_URL = typeof slug === "string" && slug ? `https://github.com/apps/${slug}/installations/new` : "https://github.com/settings/installations";
 
 /** Once Convex accepts the Clerk session, create or update the user's row (convex/users.ts). */
 function useStoreUser() {
@@ -104,7 +104,7 @@ function AccountMenu() {
                 ) : null}
               </Menu.GroupLabel>
               <Menu.Separator className="my-1 h-px bg-border" />
-              <Menu.LinkItem href={MANAGE_REPOS_URL} className={MENU_ITEM}>
+              <Menu.LinkItem href={INSTALL_URL} className={MENU_ITEM}>
                 Manage repos on GitHub
               </Menu.LinkItem>
               <Menu.Item onClick={() => void signOut()} className={MENU_ITEM}>
@@ -127,7 +127,7 @@ export function SsoCallback() {
         Back to Quiet Deps
       </a>
       <HandleSSOCallback
-        navigateToApp={({ decorateUrl }) => location.replace(decorateUrl("/"))}
+        navigateToApp={({ decorateUrl }) => location.replace(decorateUrl("/connect"))}
         navigateToSignIn={() => location.replace(FAILED)}
         navigateToSignUp={() => {
           // A sign-up that Protect gated during the transfer: run once more as a sign-up, so Clerk solves that gate first.

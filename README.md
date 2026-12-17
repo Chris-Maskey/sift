@@ -10,7 +10,7 @@ Status: steps 1 to 4 built and tested (core, paste box, Convex scans, email). Em
 
 1. The user signs in with GitHub through Clerk. Identity scopes only. We never request the OAuth `repo` scope.
 2. The user installs the Quiet Deps GitHub App on the repos they choose. Permissions: **Contents read** and **Metadata read**. Nothing else.
-3. A weekly cron finds the lockfiles in each repo, parses them, matches the packages against OSV.dev, joins CISA KEV and EPSS, applies five rules, and sends one email.
+3. A daily cron (05:30 UTC) reads the lockfiles whose blob SHA changed in each picked repo and parses them. A weekly cron matches the packages against OSV.dev, joins CISA KEV and EPSS, applies five rules, and sends one email.
 4. A daily cron re-checks the stored package lists and sends an alert immediately for rules 1 and 2 only (malicious package, known exploited).
 
 A paste box on the landing page parses a lockfile in the browser and shows a one-time verdict. No account. The lockfile never leaves the browser. The browser calls OSV.dev directly (OSV allows cross-origin calls, checked 2026-12-16). The browser also calls the FIRST EPSS API directly (it allows cross-origin calls). CISA KEV does not, so for KEV the browser calls a public Convex query (`kev.lookup`) with CVE IDs only. Package names never reach our server.
@@ -122,6 +122,12 @@ Set with `npx convex env set NAME value`.
 | `APP_URL` | The web app's origin, for links in email (`http://localhost:5173` on dev) |
 | `EMAIL_FROM` | Sender, for example `Quiet Deps <digest@mail.example.com>`. Default: Resend's test sender |
 | `RESEND_TEST_MODE` | `false` to send to real addresses. Default: test mode, which delivers only to Resend's test addresses |
+| `CLERK_JWT_ISSUER_DOMAIN` | Clerk's Frontend API URL. Convex accepts its session tokens (`convex/auth.config.ts`) |
+| `CLERK_SECRET_KEY` | Clerk Backend API: the user's verified email, and their GitHub token for the installation ownership check |
+| `GITHUB_APP_ID` | The GitHub App's ID, the issuer of its JWT |
+| `GITHUB_APP_PRIVATE_KEY` | The App's private key, as GitHub gives it (PKCS#1 PEM). Set it with `-- "$(cat key.pem)"` |
+
+The frontend reads `VITE_CONVEX_URL`, `VITE_CLERK_PUBLISHABLE_KEY` and `VITE_GITHUB_APP_SLUG` from `.env.local`.
 
 ### Tables
 

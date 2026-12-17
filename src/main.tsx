@@ -1,9 +1,10 @@
-import { AuthenticateWithRedirectCallback, ClerkProvider, useAuth } from "@clerk/react";
+import { ClerkProvider, useAuth } from "@clerk/react";
 import { ConvexReactClient } from "convex/react";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
+import { SsoCallback } from "./components/auth.tsx";
 import "./index.css";
 
 const url = import.meta.env.VITE_CONVEX_URL;
@@ -15,7 +16,7 @@ createRoot(root).render(
   <StrictMode>
     <ClerkProvider afterSignOutUrl="/">
       <ConvexProviderWithClerk client={new ConvexReactClient(url)} useAuth={useAuth}>
-        {location.pathname === "/sso-callback" ? <AuthenticateWithRedirectCallback /> : <App />}
+        {location.pathname === "/sso-callback" ? <SsoCallback /> : <App />}
       </ConvexProviderWithClerk>
     </ClerkProvider>
   </StrictMode>,

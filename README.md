@@ -4,7 +4,7 @@ A calm weekly email that answers one question: **do I need to act on my dependen
 
 For solo and indie developers on GitHub. Quiet Deps does not compete on detection. It gives a verdict: at most three items to fix, each with an exact command, a list of what is fine and why, and an explicit all-clear with proof of what was scanned.
 
-Status: steps 1 to 3 built and tested (core, paste box, Convex scans). Run `pnpm test`, `pnpm typecheck`, or `pnpm check <lockfile>` for a live verdict. Research lives in `reports/` and `research_notes/`, which are kept local and not in git. Decisions: [`docs/adr/`](docs/adr/). UI, UX and email design: [`docs/ui.md`](docs/ui.md). Where this README and the report differ, this README is correct.
+Status: steps 1 to 4 built and tested (core, paste box, Convex scans, email). Email still uses Resend test mode until the sending domain is set (Open questions). Run `pnpm test`, `pnpm typecheck`, or `pnpm check <lockfile>` for a live verdict. Research lives in `reports/` and `research_notes/`, which are kept local and not in git. Decisions: [`docs/adr/`](docs/adr/). UI, UX and email design: [`docs/ui.md`](docs/ui.md). Where this README and the report differ, this README is correct.
 
 ## How it works
 
@@ -112,19 +112,30 @@ src/         React app: landing (paste box), /connect, /app (see docs/ui.md)
 
 `src/core/` is plain TypeScript. It imports nothing from Convex or the DOM, so the browser and Convex run the same code.
 
+### Deployment environment
+
+Set with `npx convex env set NAME value`.
+
+| Name | Use |
+|---|---|
+| `RESEND_API_KEY` | Resend API key |
+| `APP_URL` | The web app's origin, for links in email (`http://localhost:5173` on dev) |
+| `EMAIL_FROM` | Sender, for example `Quiet Deps <digest@mail.example.com>`. Default: Resend's test sender |
+| `RESEND_TEST_MODE` | `false` to send to real addresses. Default: test mode, which delivers only to Resend's test addresses |
+
 ### Tables
 
 | Table | Fields |
 |---|---|
-| `users` | Clerk user ID, email, `allClearEmails` (default true) |
+| `users` | Clerk user ID, email, `allClearEmails` (default true), unsubscribe token, `unsubscribedAt` |
 | `installations` | userId, GitHub installationId |
 | `projects` | installationId, repo, lockfile path, ecosystem, blob SHA, status (`ok` / `not_scanned` + reason), lastScannedAt |
 | `packages` | projectId, purl, name, version, scope, direct, parents (name, and the npm range when the lockfile records it) |
 | `vulns` | Not built yet: the OSV record cache (Scaling, lever 3). Scans fetch records live until volume needs it |
-| `findings` | projectId, purl, osvId, bucket, reason, firstSeen, resolvedAt |
+| `findings` | projectId, purl, name, version, osvId, rule, bucket, reason, firstSeen, resolvedAt |
 | `kev` | cveId, dateAdded |
 | `epss` | Not built yet: scans fetch EPSS live, which is always current. Add the daily copy when volume needs it |
-| `digests` | userId, sentAt, counts per rule, Resend email ID |
+| `digests` | userId, createdAt, verdict (counts per rule) or no verdict (the failed source), Resend email ID |
 
 ## Checks
 

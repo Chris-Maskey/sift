@@ -113,22 +113,23 @@
     transform: scale(0.97);
   }
 
-  .verdict-enter {
+  /* Only when data-enter is set: after a paste, or a new scan on Home. Never on a first load. */
+  .verdict[data-enter] {
     transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
     @starting-style {
       opacity: 0;
       transform: translateY(8px);
     }
   }
-  .verdict-enter .card-enter {
+  .verdict[data-enter] .card-enter {
     transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
     @starting-style {
       opacity: 0;
       transform: translateY(4px);
     }
   }
-  .verdict-enter .card-enter:nth-child(2) { transition-delay: 40ms; }
-  .verdict-enter .card-enter:nth-child(n + 3) { transition-delay: 70ms; }
+  .verdict[data-enter] .card-enter:nth-child(2) { transition-delay: 40ms; }
+  .verdict[data-enter] .card-enter:nth-child(n + 3) { transition-delay: 70ms; }
 
   .collapsible-panel {
     overflow: hidden;
@@ -180,11 +181,13 @@
   .menu-popup[data-ending-style] {
     transition-duration: 120ms;
   }
+  /* Opens in 200ms; the rule of the state being entered sets the time, so closing takes 160ms. */
   .chevron {
-    transition: transform 200ms var(--ease-out);
+    transition: transform 160ms var(--ease-out);
   }
   [data-panel-open] .chevron {
     transform: rotate(90deg);
+    transition-duration: 200ms;
   }
   /* "Show N more": points down, then up when open. */
   .chevron.more-chevron {
@@ -192,6 +195,7 @@
   }
   [aria-expanded="true"] > .chevron.more-chevron {
     transform: rotate(-90deg);
+    transition-duration: 200ms;
   }
 
   .copy-icon > * {
@@ -220,7 +224,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .press:active { transform: none; }
-  .verdict-enter, .verdict-enter .card-enter {
+  .verdict[data-enter], .verdict[data-enter] .card-enter {
     transition: opacity 150ms ease;
     transition-delay: 0ms !important;
     @starting-style { transform: none; }

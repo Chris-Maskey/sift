@@ -1,7 +1,7 @@
 import { useConvex } from "convex/react";
 import { useRef, useState } from "react";
 import { api } from "../convex/_generated/api";
-import { SignInWithGitHub, TopBar } from "./components/auth.tsx";
+import { TopBar } from "./components/auth.tsx";
 import { DotmSquare3 } from "./components/dotmatrix/dotm-square-3.tsx";
 import { type Input, PasteBox, type Summary } from "./components/paste-box.tsx";
 import { Button } from "./components/primitives.tsx";
@@ -106,7 +106,7 @@ export function App() {
 
       <header className="space-y-5">
         <TopBar />
-        <h1 className="text-[32px] leading-[38px] sm:text-hero">Do I need to fix anything this week?</h1>
+        <h1 className="text-hero max-[480px]:text-[32px] max-[480px]:leading-[38px]">Do I need to fix anything this week?</h1>
         <p className="text-lead text-muted">
           Sift checks your lockfiles every week and sends one calm email: what to fix, with the exact command, and why the rest is probably fine.
         </p>
@@ -139,7 +139,7 @@ export function App() {
           </div>
         )}
 
-        {state.kind === "done" && <VerdictView key={state.proof.sha256} view={pasteView(state.verdict)} footer={<PasteProof proof={state.proof} />} announce={announce} />}
+        {state.kind === "done" && <VerdictView key={state.proof.sha256} enter view={pasteView(state.verdict)} footer={<PasteProof proof={state.proof} />} announce={announce} />}
       </section>
 
       <section className="space-y-4">
@@ -158,7 +158,6 @@ export function App() {
         </p>
       </section>
 
-      <SignInWithGitHub />
     </main>
   );
 }

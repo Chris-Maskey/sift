@@ -47,7 +47,8 @@ const itemKey = (item: Item) => `${item.project ?? ""} ${item.pkg.purl}`;
 
 const MAX_CARDS = 3;
 
-export function VerdictView({ view, footer, announce }: { view: View; footer: ReactNode; announce: Announce }) {
+/** `enter` plays the entrance (docs/ui.md, Motion): after a paste, or a new scan on Home. */
+export function VerdictView({ view, footer, announce, enter = false }: { view: View; footer: ReactNode; announce: Announce; enter?: boolean }) {
   const { actions, watching, fine } = view;
   const [lead, rest] = splitHeadline(view.headline);
   // Every act-now item is a full card; fix-week items fill the cards up to 3 in total.
@@ -57,7 +58,7 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
   const more = fixWeek.slice(cards.length - actNow.length);
 
   return (
-    <section className="verdict-enter space-y-10" aria-labelledby="verdict-headline">
+    <section className="verdict space-y-10" data-enter={enter || undefined} aria-labelledby="verdict-headline">
       <div className="space-y-2">
         <h2 id="verdict-headline" className="text-headline max-[480px]:text-[26px] max-[480px]:leading-8">
           {lead}
@@ -164,7 +165,7 @@ function Section({ title, why, children }: { title: string; why: string; childre
 function Group({ title, count, children }: { title: string; count?: string; children: ReactNode }) {
   return (
     <Collapsible.Root>
-      <Collapsible.Trigger className="flex h-11 w-full items-center gap-2 rounded-control px-5 text-left text-body hover:bg-surface-2 active:bg-border">
+      <Collapsible.Trigger className="flex h-11 w-full items-center gap-2 rounded-control px-5 text-left text-body transition-colors duration-150 ease-[ease] hover:bg-surface-2 active:bg-border active:transition-none">
         <ChevronRight size={16} trigger="none" aria-hidden="true" className="chevron text-muted" />
         {title}
         {count && <span className="text-muted">{count}</span>}
@@ -234,7 +235,7 @@ function ProjectPackages({ project, packages, metric, muteMetric }: { project: s
           type="button"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className="-mx-2 flex h-8 w-[calc(100%+16px)] items-center gap-1.5 rounded-control px-2 text-left text-meta font-medium hover:bg-surface-2 active:bg-border"
+          className="-mx-2 flex h-8 w-[calc(100%+16px)] items-center gap-1.5 rounded-control px-2 text-left text-meta font-medium transition-colors duration-150 ease-[ease] hover:bg-surface-2 active:bg-border active:transition-none"
         >
           {open ? "Show fewer" : `Show ${packages.length - ROWS_SHOWN} more`}
           <ChevronRight size={14} trigger="none" aria-hidden="true" className="chevron more-chevron text-muted" />

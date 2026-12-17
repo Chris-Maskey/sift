@@ -51,6 +51,9 @@ export function HomePage() {
   const ready = home && home.installations > 0 && !home.reading && !home.syncFailed;
   // Re-check only when a lockfile changes, not when the email setting does.
   const key = home?.projects.map((p) => (p.kind === "ok" ? p.blobSha : p.name)).join(" ");
+  // The verdict of the first scan seen renders still; a new scan (a changed lockfile) plays the entrance.
+  const firstKey = useRef(key);
+  firstKey.current ??= key;
 
   useEffect(() => {
     if (home && home.installations === 0) location.replace("/connect");
@@ -107,12 +110,12 @@ export function HomePage() {
       <header className="space-y-5">
         <TopBar />
       </header>
-      {home && <Body home={home} check={check} retry={() => void start(home.projects)} announce={setAnnouncement} />}
+      {home && <Body home={home} check={check} scan={key ?? ""} enter={key !== firstKey.current} retry={() => void start(home.projects)} announce={setAnnouncement} />}
     </main>
   );
 }
 
-function Body({ home, check, retry, announce }: { home: Home; check: Check | undefined; retry: () => void; announce: (m: string) => void }) {
+function Body({ home, check, scan, enter, retry, announce }: { home: Home; check: Check | undefined; scan: string; enter: boolean; retry: () => void; announce: (m: string) => void }) {
   if (home.installations === 0) return null;
   if (home.reading) return <LoaderLine text="Reading your lockfiles from GitHub" />;
   if (home.syncFailed) return <p className="text-body">We couldn't read lockfiles from GitHub, so there is no verdict this week. We'll try again tomorrow.</p>;
@@ -137,6 +140,8 @@ function Body({ home, check, retry, announce }: { home: Home; check: Check | und
   return (
     <>
       <VerdictView
+        key={scan}
+        enter={enter}
         view={projectsView(check.projects, check.notScanned)}
         footer={<ProjectsProof projects={check.projects} notScanned={check.notScanned} checkedAt={check.checkedAt} kevRefreshedAt={check.kevRefreshedAt} />}
         announce={announce}

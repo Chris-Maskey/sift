@@ -71,7 +71,8 @@ export function PasteBox({ summary, onInput, onTooLarge, onClear, textareaRef }:
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
       />
-      <label className="inline-block text-meta text-muted">
+      {/* The input is visually hidden, so keyboard focus shows on its label. */}
+      <label className="inline-block rounded-badge text-meta text-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
         Or <span className="cursor-pointer text-accent underline underline-offset-2">choose a file</span>
         <input type="file" className="sr-only" onChange={(event) => void readFile(event.target.files?.[0])} />
       </label>

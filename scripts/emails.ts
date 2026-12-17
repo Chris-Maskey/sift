@@ -9,7 +9,7 @@ import { checkLockfile } from "../src/core/check.ts";
 import { alertEmail, type Email, emailText, type NotScanned, noVerdictEmail, type ProjectVerdict, weeklyEmail } from "../src/core/email.ts";
 import { emailHtml } from "../src/core/email-html.ts";
 import { KEV_URL, parseKev } from "../src/core/sources.ts";
-import { summarize } from "../src/core/verdict.ts";
+import { formatDate, summarize } from "../src/core/verdict.ts";
 
 const { positionals: files, values } = parseArgs({ allowPositionals: true, options: { out: { type: "string", default: "emails-preview" } } });
 if (files.length === 0) {
@@ -37,11 +37,12 @@ for (const file of files) {
   projects.push({ name, lockfile: basename(file), blobSha, packages: result.packages.length, verdict: summarize({ manager: result.manager, findings: result.findings }) });
 }
 
+const shownAt = formatDate(checkedAt); // convex/scan.ts formats dates the same way
 const urls = { appUrl: "http://localhost:5173/app", unsubscribeUrl: "http://localhost:5173/unsubscribe-preview" };
 const emails: [string, Email | undefined][] = [
-  ["weekly", weeklyEmail({ projects, notScanned, changed: [], checkedAt })],
-  ["alert", alertEmail({ projects, isNew: () => true, checkedAt })],
-  ["no-verdict", noVerdictEmail({ failed: "osv", lastVerdictAt: checkedAt })],
+  ["weekly", weeklyEmail({ projects, notScanned, changed: [], checkedAt: shownAt })],
+  ["alert", alertEmail({ projects, isNew: () => true, checkedAt: shownAt })],
+  ["no-verdict", noVerdictEmail({ failed: "osv", lastVerdictAt: shownAt })],
 ];
 
 mkdirSync(values.out, { recursive: true });

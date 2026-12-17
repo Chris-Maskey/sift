@@ -1,10 +1,9 @@
 import { Collapsible } from "@base-ui/react/collapsible";
 import { ChevronRight } from "kubai-icons-react/line";
 import { type ReactNode, useState } from "react";
-import { type NotScanned, type ProjectVerdict, projectsHeadline } from "../core/email.ts";
+import { DEV_WHY, FINE_WHY, LOW_WHY, type NotScanned, type ProjectVerdict, projectsHeadline, WATCHING_WHY } from "../core/email.ts";
 import type { Finding } from "../core/findings.ts";
-import { EPSS_THRESHOLD } from "../core/rules.ts";
-import { type ActionItem, advisoryId, epssMetric, splitHeadline, formatDate, groupRows, maxEpss, type PackageRow, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
+import { type ActionItem, ADVISORIES_SHOWN, advisoryId, epssMetric, splitHeadline, formatDate, groupRows, maxEpss, type PackageRow, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
 import { CommandBlock, StatusBadge } from "./primitives.tsx";
 
 export type Proof = {
@@ -89,7 +88,7 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
       )}
 
       {watching.length > 0 && (
-        <Section title="Watching" why="No fix is out yet, or the risk isn't scored yet. We check every week and tell you when that changes.">
+        <Section title="Watching" why={WATCHING_WHY}>
           <div className="px-5">
             <PackageList rows={watching} metric={(fs) => [...new Set(fs.map((f) => f.reason.replace(/\.$/, "")))].join(" · ")} muteMetric />
           </div>
@@ -97,12 +96,12 @@ export function VerdictView({ view, footer, announce }: { view: View; footer: Re
       )}
 
       {(fine.dev.length > 0 || fine.lowLikelihood.length > 0) && (
-        <Section title="Fine, and why" why="These packages have advisories, but none needs your time this week.">
-          {fine.dev.length > 0 && <FineGroup title="Dev-only. Not shipped." why="Used only to build and test, so they never reach your users." rows={fine.dev} />}
+        <Section title="Fine, and why" why={FINE_WHY}>
+          {fine.dev.length > 0 && <FineGroup title="Dev-only. Not shipped." why={DEV_WHY} rows={fine.dev} />}
           {fine.lowLikelihood.length > 0 && (
             <FineGroup
               title="Low exploit likelihood."
-              why={`Shipped, but each has under a ${EPSS_THRESHOLD * 100}% chance of being exploited in the next 30 days (EPSS), and none is on the known-exploited list.`}
+              why={LOW_WHY}
               rows={fine.lowLikelihood}
               metric={epssMetric}
               byEpss
@@ -177,7 +176,6 @@ function Group({ title, count, children }: { title: string; count?: string; chil
   );
 }
 
-const ADVISORIES_SHOWN = 3;
 
 /** Rows shown per project before "Show N more". A list one row longer than this shows whole. */
 const ROWS_SHOWN = 5;

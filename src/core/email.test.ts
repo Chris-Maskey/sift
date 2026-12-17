@@ -51,11 +51,29 @@ describe("weeklyEmail", () => {
     expect(email.subject).toBe("Quiet Deps: Act now: 2 issues in api-server. 3 more things to fix.");
   });
 
+  it("groups Fine rows by project and package, highest EPSS first, like the app", () => {
+    const email = weeklyEmail({
+      projects: [project("api", [f("a", { epss: 0.01, ids: ["CVE-1"] }), f("b", { epss: 0.05 }), f("a", { osvId: "GHSA-a2", ids: ["CVE-2"], epss: 0.02 })])],
+      notScanned: [], changed: [], checkedAt: "now",
+    });
+    if (email.kind !== "weekly") throw new Error(email.kind);
+    expect(email.fine).toEqual([
+      expect.objectContaining({
+        title: "Low exploit likelihood.",
+        count: 2,
+        projects: [{ project: "api", packages: [
+          { name: "b", version: "1.0.0", ids: ["GHSA-b"], note: "EPSS 5.0%" },
+          { name: "a", version: "1.0.0", ids: ["CVE-1", "CVE-2"], note: "EPSS 2.0%" },
+        ] }],
+      }),
+    ]);
+  });
+
   it("keeps at most 10 rows per Fine group and counts the rest", () => {
     const email = weeklyEmail({ projects: [project("api-server", Array.from({ length: 12 }, (_, i) => f(`p${i}`, {})))], notScanned: [], changed: [], checkedAt: "now" });
     if (email.kind !== "weekly") throw new Error(email.kind);
     expect(email.fine).toEqual([expect.objectContaining({ title: "Low exploit likelihood.", count: 12, more: 2 })]);
-    expect(email.fine[0]?.rows).toHaveLength(10);
+    expect(email.fine[0]?.projects.flatMap((p) => p.packages)).toHaveLength(10);
     expect(email.preheader).toBe("Nothing to do. 1 project checked.");
   });
 });

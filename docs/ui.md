@@ -281,14 +281,15 @@ The email is the product. It is the same verdict as the app, made for email clie
   | text | `#211f1c` | accent | `#0f6355` |
   | text-muted | `#66635f` | | |
 
-- **Weekly digest.** Subject: "Quiet Deps: " + the headline. Preheader: the first finding, or "Nothing to do. 12 projects checked." Body, in the verdict order:
+- **Weekly digest.** Subject: "Quiet Deps: " + the headline. Preheader: the first finding, or "Nothing to do. 12 projects checked." Body, in the verdict order. The headline's first sentence is the heading and the rest a muted line under it, as in the app:
   - **Needs action:** every Act now item is a full card. Fix this week items fill the cards up to 3 in total; the rest are "and N more, see them in Quiet Deps" with a link to `/app`.
-  - **Watching:** one row per item, as in the app.
-  - **Fine:** no collapsibles in email. One line per group with its count ("Dev-only. Not shipped. 14 packages"), then up to 10 rows, then "and N more in Quiet Deps".
+  - **Watching:** as in the app: a 17px heading with the package count and its sentence, then packages under their project, each a two-line row (name and version; then up to 3 advisory IDs, CVE first, then "+N more") with the reason at the right.
+  - **Fine:** no collapsibles in email. "Fine, and why" and its sentence, then each group as a 15px heading with its package count and its reason, then its packages as in Watching (EPSS at the right, highest first), at most 10 packages per group, then "And N more packages in Quiet Deps". IDs never break across lines.
   - **Changed since last week:** one row per item: package, project, "Resolved" or "Withdrawn".
 - **Immediate alert (rules 1 and 2).** Subject: "Quiet Deps: Act now: malicious package in api-server." (the headline template). One `FindingCard` per alert item and the proof. No Fine section.
 - **No verdict.** See States: "Weekly email, no verdict".
-- The `FindingCard` becomes a table with a 3px left border in the status color. Commands use a mono font stack on `surface-2`.
+- The `FindingCard` becomes a table: a white surface with a 1px neutral border, no colored edge. The status word is in its color and comes first. Each advisory: its summary, then the reason and the OSV ID on one small line. Commands use a mono font stack on `surface-2`.
+- Preview: `pnpm emails <lockfile>...` checks the lockfiles live and writes the emails to `emails-preview/`. It sends nothing.
 - **Status in email is the word plus color, with no icon** (no images). The status word always comes first in its row, so status never depends on color.
 - A plain-text part is always sent with the HTML.
 - Footer: the proof, "Change email settings", the data we read and store, the CC-BY credits, and **Unsubscribe**.

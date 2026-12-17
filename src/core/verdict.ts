@@ -114,6 +114,9 @@ export function epssMetric(findings: Finding[]): string {
 }
 
 /** CVE IDs first, as people search for them; otherwise the OSV ID. */
+/** Advisory IDs shown per package before "+N more", in the app and the email. */
+export const ADVISORIES_SHOWN = 3;
+
 export const advisoryId = (f: Finding) => f.ids.find((id) => id.startsWith("CVE-")) ?? f.osvId;
 
 /**

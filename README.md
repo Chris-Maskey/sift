@@ -4,7 +4,7 @@ A calm weekly email that answers one question: **do I need to act on my dependen
 
 For solo and indie developers on GitHub. Sift does not compete on detection. It gives a verdict: at most three items to fix, each with an exact command, a list of what is fine and why, and an explicit all-clear with proof of what was scanned.
 
-Status: steps 1 to 4 built and tested (core, paste box, Convex scans, email). Email still uses Resend test mode until the sending domain is set (Open questions). Run `pnpm test`, `pnpm typecheck`, or `pnpm check <lockfile>` for a live verdict. Research lives in `reports/` and `research_notes/`, which are kept local and not in git. Decisions: [`docs/adr/`](docs/adr/). UI, UX and email design: [`docs/ui.md`](docs/ui.md). Where this README and the report differ, this README is correct.
+**Status:** all five build steps work end to end on a dev deployment: the core, the paste box, Convex scans, email, and GitHub sign-in with the GitHub App. Email still uses Resend's test sender until a sending domain is set (see Open questions). Decisions are in [`docs/adr/`](docs/adr/). UI, UX and email design are in [`docs/ui.md`](docs/ui.md).
 
 ## How it works
 
@@ -15,12 +15,106 @@ Status: steps 1 to 4 built and tested (core, paste box, Convex scans, email). Em
 
 A paste box on the landing page parses a lockfile in the browser and shows a one-time verdict. No account. The lockfile never leaves the browser. The browser calls OSV.dev directly (OSV allows cross-origin calls, checked 2026-12-16). The browser also calls the FIRST EPSS API directly (it allows cross-origin calls). CISA KEV does not, so for KEV the browser calls a public Convex query (`kev.lookup`) with CVE IDs only. Package names never reach our server.
 
+## Architecture
+
+One Convex app serves everything. The browser and Convex run the same plain TypeScript core (`src/core/`), so the paste box, the `/app` page and the weekly email give the same verdict for the same lockfile.
+
+```mermaid
+flowchart LR
+  subgraph Browser["Browser (React + Vite)"]
+    Paste["/ paste box"]
+    App["/app verdict"]
+    Core1["src/core"]
+  end
+  subgraph Convex["Convex"]
+    Q["queries and mutations<br/>app.home, kev.lookup, users"]
+    A["actions<br/>github.connect, github.sync, scan"]
+    Crons["crons"]
+    DB[("tables<br/>users, installations, projects,<br/>packages, findings, kev, digests")]
+    Core2["src/core"]
+  end
+  Clerk["Clerk<br/>GitHub sign-in"]
+  GH["GitHub App API<br/>Contents read, Metadata read"]
+  OSV["OSV.dev"]
+  EPSS["FIRST EPSS"]
+  KEV["CISA KEV"]
+  Resend["Resend"]
+
+  Paste --> Core1
+  App --> Core1
+  Core1 --> OSV
+  Core1 --> EPSS
+  Core1 -- "CVE IDs only" --> Q
+  App -- "session token" --> Q
+  Browser -- "sign in" --> Clerk
+  Q --> DB
+  A --> DB
+  Crons --> A
+  A --> Core2
+  A --> GH
+  Core2 --> OSV
+  Core2 --> EPSS
+  A --> KEV
+  A --> Resend
+  A -- "verified email,<br/>GitHub user token" --> Clerk
+```
+
+### The flows
+
+1. **Paste box (`/`, no account).** The browser reads the lockfile, parses it, asks OSV.dev and EPSS directly, and asks Convex `kev.lookup` with CVE IDs only. It applies the five rules and shows the verdict. The lockfile and the package names never reach our server.
+2. **Sign in.** "Sign in with GitHub" goes straight to GitHub through Clerk (identity scopes only). Clerk sends a session token that Convex accepts (`convex/auth.config.ts`). The action `users.store` creates the user row with the verified primary email from Clerk's Backend API.
+3. **Connect (`/connect`).** The user installs the GitHub App on the repos they pick. GitHub returns to `/connect?installation_id=…`. The action `github.connect` checks with the user's own GitHub token (from Clerk) that the installation belongs to them, saves it, and schedules the first sync.
+4. **Sync (daily, 05:30 UTC).** For each installation, Convex signs a short JWT with the App's private key (Web Crypto, ADR 0003), gets an installation token, lists the repos, and finds lockfiles in each repo tree. It reads a lockfile only when its blob SHA changed, parses it in memory, and stores only the package list and the blob SHA (ADR 0002). It removes projects whose lockfile is gone. A failed sync is recorded, so the next email says "no verdict" and never a wrong all-clear.
+5. **Scans and email.** A daily scan (06:00 UTC) checks every stored package list and sends an immediate alert for new Act now items only (rules 1 and 2). The weekly scan (Monday 07:00 UTC) sends the digest: the verdict for all of the user's projects, or "No verdict this week" when OSV, KEV, EPSS or the GitHub sync failed. Every 6 hours a cron refreshes CISA KEV into the `kev` table.
+6. **Home (`/app`).** The query `app.home` returns the user's stored package lists, and the browser checks them with the same core as the scan. It shows one verdict for all projects, the proof of what was scanned, and the "Email me when all is clear" switch.
+
+### Code layout
+
+```
+src/core/        plain TypeScript, shared by the browser and Convex
+  npm.ts, pnpm.ts, uv.ts, lockfile.ts    lockfile parsers and format detection
+  graph.ts, purl.ts                      prod/dev scope and package URLs
+  sources.ts                             OSV, EPSS and KEV clients (one retry on 5xx)
+  findings.ts, rules.ts, commands.ts     alias merging, the five rules, fix commands
+  check.ts, verdict.ts                   a whole check, and the verdict view of it
+  email.ts, email-html.ts                headlines, email content, HTML and text
+  github.ts                              App JWT, installation token, repo trees, project names
+src/components/  React UI: paste box, verdict, top bar and account menu, /connect, /app
+convex/          schema, crons, GitHub sync, scans, email sending, users, unsubscribe page
+scripts/         pnpm check (live verdict for a lockfile), pnpm emails (email preview)
+docs/            ui.md (UI, motion, email) and adr/ (decisions)
+```
+
+`src/core/` imports nothing from Convex or the DOM. That rule keeps one engine for every surface.
+
+## Run it locally
+
+Needs Node 22+ and pnpm.
+
+```sh
+pnpm install
+pnpm test                 # offline tests: fixture lockfiles and recorded API responses
+pnpm typecheck
+pnpm check <lockfile>     # a live verdict for one lockfile (OSV.dev, CISA KEV, EPSS)
+pnpm emails <lockfile>... # write the emails for these lockfiles to emails-preview/ (sends nothing)
+```
+
+To run the whole app:
+
+1. `npx convex dev` creates a dev deployment and writes `VITE_CONVEX_URL` to `.env.local`. Keep it running.
+2. Create a Clerk application with GitHub sign-in, activate its Convex integration, and put `VITE_CLERK_PUBLISHABLE_KEY` in `.env.local`.
+3. Create a GitHub App with **Contents read** and **Metadata read** only, and its setup URL set to `<your origin>/connect`. Put its slug in `VITE_GITHUB_APP_SLUG`.
+4. Set the Convex environment variables in the table below.
+5. `pnpm dev` and open http://localhost:5173.
+
+The paste box works with step 1 only.
+
 ## Supported lockfiles (v1)
 
 | Ecosystem | File | Versions | Scope source |
 |---|---|---|---|
 | npm | `package-lock.json` | lockfileVersion 2 and 3 | `dev: true` flag per package |
-| pnpm | `pnpm-lock.yaml` | lockfile v6 and v9 | v6: `dev` flag. v9: walk the graph from each importer's `dependencies` |
+| pnpm | `pnpm-lock.yaml` | lockfile v6 and v9 (pnpm 8 and later; pnpm 11+ files with two YAML documents too) | v6: `dev` flag. v9: walk the graph from each importer's `dependencies` |
 | uv | `uv.lock` | current format | Walk the graph from the root package's non-dev dependencies |
 
 - **Scope rule:** a package is `prod` if any path from a prod root reaches it. Otherwise it is `dev`. Optional dependencies count as `prod`.
@@ -102,15 +196,9 @@ Sent through the [Convex Resend component](https://www.convex.dev/components/res
 
 ## Stack and layout
 
-One Convex app: pnpm, React, Vite, Tailwind, Convex, Clerk, the Convex Resend component, and `@octokit/auth-app`. Tests use Vitest.
+One Convex app: pnpm, React 19, Vite, Tailwind 4, Base UI, Convex, Clerk, and the Convex Resend component. The GitHub App JWT is signed with Web Crypto, with no GitHub SDK. Tests use Vitest and `convex-test`.
 
-```
-convex/      schema, crons, actions, email
-src/core/    lockfile parsers, OSV/KEV/EPSS clients, rules, email content
-src/         React app: landing (paste box), /connect, /app (see docs/ui.md)
-```
-
-`src/core/` is plain TypeScript. It imports nothing from Convex or the DOM, so the browser and Convex run the same code.
+See Architecture for the code layout.
 
 ### Deployment environment
 
@@ -134,12 +222,13 @@ The frontend reads `VITE_CONVEX_URL`, `VITE_CLERK_PUBLISHABLE_KEY` and `VITE_GIT
 | Table | Fields |
 |---|---|
 | `users` | Clerk user ID, email, `allClearEmails` (default true), unsubscribe token, `unsubscribedAt` |
-| `installations` | userId, GitHub installationId |
+| `installations` | userId, GitHub installationId, syncedAt, syncFailedAt |
 | `projects` | installationId, repo, lockfile path, ecosystem, blob SHA, status (`ok` / `not_scanned` + reason), lastScannedAt |
 | `packages` | projectId, purl, name, version, scope, direct, parents (name, and the npm range when the lockfile records it) |
 | `vulns` | Not built yet: the OSV record cache (Scaling, lever 3). Scans fetch records live until volume needs it |
 | `findings` | projectId, purl, name, version, osvId, rule, bucket, reason, firstSeen, resolvedAt |
-| `kev` | cveId, dateAdded |
+| `kev` | cveId |
+| `feeds` | the KEV catalog's release and when we last refreshed it |
 | `epss` | Not built yet: scans fetch EPSS live, which is always current. Add the daily copy when volume needs it |
 | `digests` | userId, createdAt, verdict (counts per rule) or no verdict (the failed source), Resend email ID |
 
@@ -175,4 +264,4 @@ Each layer works end to end before the next starts.
 ## Open questions
 
 1. **The EPSS API terms of use** are not confirmed. Check before launch. If the API terms are a problem, use FIRST's daily CSV of all scores instead.
-2. **The Resend sending domain.** Use a subdomain such as `mail.<domain>`. Until step 4, use Resend's test sender.
+2. **The Resend sending domain.** Use a subdomain such as `mail.<domain>`. Until it is set, email uses Resend's test sender.

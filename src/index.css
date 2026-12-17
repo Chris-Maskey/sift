@@ -186,6 +186,13 @@
   [data-panel-open] .chevron {
     transform: rotate(90deg);
   }
+  /* "Show N more": points down, then up when open. */
+  .chevron.more-chevron {
+    transform: rotate(90deg);
+  }
+  [aria-expanded="true"] > .chevron.more-chevron {
+    transform: rotate(-90deg);
+  }
 
   .copy-icon > * {
     grid-area: 1 / 1;

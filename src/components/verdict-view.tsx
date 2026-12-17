@@ -4,7 +4,7 @@ import { type ReactNode, useState } from "react";
 import { type NotScanned, type ProjectVerdict, projectsHeadline } from "../core/email.ts";
 import type { Finding } from "../core/findings.ts";
 import { type ActionItem, advisoryId, epssMetric, formatDate, groupRows, maxEpss, type PackageRow, plural, type Row, type Verdict, viaLine } from "../core/verdict.ts";
-import { Button, CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
+import { CommandBlock, StatusBadge, statusRule } from "./primitives.tsx";
 
 export type Proof = {
   filename: string;
@@ -211,9 +211,15 @@ function ProjectPackages({ project, packages, metric }: { project: string | unde
         })}
       </ul>
       {capped && (
-        <Button size="sm" aria-expanded={open} onClick={() => setOpen(!open)} className="mt-2">
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="-mx-2 flex h-8 w-[calc(100%+16px)] items-center gap-1.5 rounded-control px-2 text-left text-meta font-medium hover:bg-surface-2 active:bg-border"
+        >
           {open ? "Show fewer" : `Show ${packages.length - ROWS_SHOWN} more`}
-        </Button>
+          <ChevronRight size={14} trigger="none" aria-hidden="true" className="chevron more-chevron text-muted" />
+        </button>
       )}
     </section>
   );

@@ -28,9 +28,11 @@ export type Source = "osv" | "kev" | "epss" | "github";
 /** A failed or stale external source. The UI shows "no verdict" and names the source. */
 export class SourceError extends Error {
   readonly source: Source;
-  constructor(source: Source, message: string) {
+  readonly status: number | undefined;
+  constructor(source: Source, message: string, status?: number) {
     super(message);
     this.source = source;
+    this.status = status;
   }
 }
 
@@ -42,7 +44,7 @@ export async function getJson({ fetch, url, init }: { fetch: Fetch; url: string;
   } catch (error) {
     throw new SourceError(source, `${init?.method ?? "GET"} ${url} failed: ${String(error)}`);
   }
-  if (!response.ok) throw new SourceError(source, `${init?.method ?? "GET"} ${url} failed: HTTP ${response.status}`);
+  if (!response.ok) throw new SourceError(source, `${init?.method ?? "GET"} ${url} failed: HTTP ${response.status}`, response.status);
   return response.json();
 }
 
